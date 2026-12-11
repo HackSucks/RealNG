@@ -16259,7 +16259,18 @@ def build_tile(frame, tx, ty, cells, elev, urban_fn=None, walks=None, bridges=No
                     frame, roads, own_box, ground=ground, obstacles=sign_obstacles, decks=sign_decks,
                     names=street_names, bands=bands)
                 if st_mesh is not None:
-                    signs.append((st_mesh, st_records))
+                    if signs:       # (the tile writes one signs shape: merge into the regional kit's mesh)
+                        base, base_records = signs[0]
+                        k = len(base.p)
+                        base.p.extend(st_mesh.p)
+                        base.uv.extend(st_mesh.uv)
+                        for tri, mat in zip(st_mesh.t, st_mesh.tm):
+                            base.t.append((tri[0] + k, tri[1] + k, tri[2] + k))
+                            base.tm.append(mat)
+                        if isinstance(base_records, list):
+                            base_records.extend(st_records)
+                    else:
+                        signs.append((st_mesh, st_records))
                 props.extend(st_posts)
             except Exception as ex:
                 log.warning("street-name signs: tile %s_%s: %s: %s", tx, ty, type(ex).__name__, ex)
