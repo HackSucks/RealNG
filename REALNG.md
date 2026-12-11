@@ -22,9 +22,10 @@ to ~1.6 km, packs past ~1 km draw sky-style walls, and the skyline past ~4.8 km 
 `SKY_WALL` boxes. Buildings are not a "new provider" problem first; they are a far-LOD
 detail problem.
 
-**Next:** add a measurable far-building detail path (skyline windows and simple roofs, and a
-setting for the detailed pack style), then check it at the reported place. A screenshot or
-the in-game building-distance/object-detail settings are needed to choose the right LOD.
+**Done in RealNG:** far packs use the lite mesh (`BNE_FARPACK_STYLE=lite`) and the near detailed
+mesh is kept farther out (`BNE_BLD_LOD_PX=1600` instead of 2700). **Next:** add skyline windows
+and simple roofs, then check it at the reported place. A screenshot or the in-game
+building-distance/object-detail settings are still needed to tune the LOD.
 
 ### 2. Sulaymaniah Heights (Sulaymaniyah, Iraq) missing or misplaced
 
@@ -115,6 +116,7 @@ unless the player set them by hand:
 | `BNE_NODE_MARKINGS` | `on` | mapped stop / give-way / zebra paint at the same OSM nodes |
 | `BNE_FARPACK_STYLE` | `lite` | far building packs use the lite mesh (windows, roofs, porches) instead of flat sky boxes |
 | `BNE_STREET_NAMES` | `on` | street-name blades at junctions in every country (new, `server/streetnames.py`) |
+| `BNE_BLD_LOD_PX` | `1600` | near building meshes keep windows/porches/roof detail farther out (upstream 2700) |
 
 These are the same switches the upstream settings page exposes (the first two only by
 environment today). They are in the plan/tile cache keys, so the first start after switching

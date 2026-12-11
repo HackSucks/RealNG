@@ -5739,7 +5739,7 @@ def garage_sound_boxes(items, x0, y0, kind):
 # whole shape at once. Calibrated in game (2026-10-18, 1440p, the game's mesh detail at its default 2): a 21 m radius
 # probe switched between 450 and 550 m, so a tile of ~190 m radius switches ~500 m from its centre (less with a lower
 # mesh detail or screen resolution, as the stock shapes do).
-BLD_LOD_PX = 2700.0
+BLD_LOD_PX = float(os.environ.get("BNE_BLD_LOD_PX", "2700"))     # (RealNG: 1600, more detailed near meshes farther out)
 
 
 def write(path, mesh, collision_only=False):

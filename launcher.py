@@ -60,6 +60,7 @@ REALNG_ENV = {
     "BNE_NODE_MARKINGS": "on",      # mapped stop / give-way / zebra paint
     "BNE_FARPACK_STYLE": "lite",    # the lite far-building mesh (windows, roofs, porches) instead of flat sky boxes
     "BNE_STREET_NAMES": "on",       # street-name blades at junctions, every country
+    "BNE_BLD_LOD_PX": "1600",       # near building meshes keep their detail farther out (upstream: 2700)
 }
 
 

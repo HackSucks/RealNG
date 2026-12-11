@@ -31,6 +31,7 @@ REALNG_ENV = {
     "BNE_NODE_MARKINGS": "on",
     "BNE_FARPACK_STYLE": "lite",
     "BNE_STREET_NAMES": "on",
+    "BNE_BLD_LOD_PX": "1600",       # near building meshes keep their detail farther out (upstream: 2700)
 }
 
 
