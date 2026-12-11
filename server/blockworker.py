@@ -1954,7 +1954,8 @@ def _tile_parts(mark, frame, tile, zoom, g, buildings, left_hand, mph, gas_stati
     _bridge_ends = {}
     box = roadsmod.tile_bbox(tx, ty)
     frontage_country = streetfront.country_at_tile(frame, box) if buildings else None
-    if frontage_country == "FR" and signs is None:
+    import streetnames                # (RealNG: street-name blades need the tile's signs list even without the regional kit)
+    if (frontage_country == "FR" or streetnames.enabled()) and signs is None:
         signs = []
     side = roadsmod.tile_side(tx, ty)
     if buildings:

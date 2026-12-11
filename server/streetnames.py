@@ -104,7 +104,7 @@ def place(frame, roads, box, ground=None, obstacles=None, decks=(), names=None, 
         for arm in sorted(arms, key=lambda a: str(a[0])):
             fid, spec, u, c, *_rest = arm
             name = _name(names, fid)
-            if (not name or spec.cls not in CLASSES or spec.link or not spec.urban):
+            if not name or spec.cls not in CLASSES or spec.link:
                 continue
             key = (round(float(c[0]), 1), round(float(c[1]), 1), name.casefold())
             if key in used:

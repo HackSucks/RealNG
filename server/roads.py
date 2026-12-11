@@ -16185,6 +16185,8 @@ def build_tile(frame, tx, ty, cells, elev, urban_fn=None, walks=None, bridges=No
     # (signs is a list in France with PR #505's European street details on even without the regional kit, for the
     # island markers below: the kit's own town and direction signs only with the kit)
     bands = getattr(elev, "content_bands", None)
+    # (the street names are read once: the regional kit's town boards and RealNG's street-name blades both use them)
+    street_names = {fid: str(f.attrs.get('name', [''] * len(f))[i] or '') for fid, (f, i, sp) in seen.items()}
     if signs is not None and props is not None and poleprofiles.kit_enabled(pole_profile):
         import townsigns
         import osmtags
@@ -16240,7 +16242,6 @@ def build_tile(frame, tx, ty, cells, elev, urban_fn=None, walks=None, bridges=No
                                 line, lon) for fid, sp, line, lon in extra]
         else:
             roundabouts = ring_dir
-        street_names = {fid: str(f.attrs.get('name', [''] * len(f))[i] or '') for fid, (f, i, sp) in seen.items()}
         # (PR #597's town signs on, BNE_TOWNSIGNS: theirs, everywhere, instead of these boards)
         sign_mesh, sign_posts, sign_records = (None, [], []) if towns is not None else townsigns.place(frame, roads, own_box, pole_profile,
                                                            ground=ground, urban=urban_fn, way_ids=way_ids,
@@ -16251,29 +16252,6 @@ def build_tile(frame, tx, ty, cells, elev, urban_fn=None, walks=None, bridges=No
         if sign_mesh is not None:
             signs.append((sign_mesh, sign_records))
         props.extend(sign_posts)
-        # RealNG: street-name blades at junctions in every country (BNE_STREET_NAMES, on in RealNG's launcher).
-        import streetnames
-        if streetnames.enabled():
-            try:
-                st_mesh, st_posts, st_records = streetnames.place(
-                    frame, roads, own_box, ground=ground, obstacles=sign_obstacles, decks=sign_decks,
-                    names=street_names, bands=bands)
-                if st_mesh is not None:
-                    if signs:       # (the tile writes one signs shape: merge into the regional kit's mesh)
-                        base, base_records = signs[0]
-                        k = len(base.p)
-                        base.p.extend(st_mesh.p)
-                        base.uv.extend(st_mesh.uv)
-                        for tri, mat in zip(st_mesh.t, st_mesh.tm):
-                            base.t.append((tri[0] + k, tri[1] + k, tri[2] + k))
-                            base.tm.append(mat)
-                        if isinstance(base_records, list):
-                            base_records.extend(st_records)
-                    else:
-                        signs.append((st_mesh, st_records))
-                props.extend(st_posts)
-            except Exception as ex:
-                log.warning("street-name signs: tile %s_%s: %s: %s", tx, ty, type(ex).__name__, ex)
     if signs is not None and european_walks and (isl or any(w.get("median") for w in runs_near)):
         lat, lon, _ = frame.enu_to_geodetic((x0 + x1) / 2, (y0 + y1) / 2, 0.)
         if europewalks.country_for(float(lon), float(lat)) == "FR":
@@ -16292,6 +16270,33 @@ def build_tile(frame, tx, ty, cells, elev, urban_fn=None, walks=None, bridges=No
                     signs.append((sign_mesh, sign_records))
                 sign_mesh.island_marker((*point, z), into)
                 sign_records.append({"kind": "island_keep_right", "xy": point.tolist(), "into": into.tolist()})
+    # RealNG: street-name blades at junctions in every country (BNE_STREET_NAMES, on in RealNG's launcher). This is
+    # outside the regional-kit block: Iraq has no European kit, but its named streets still get their blades.
+    import streetnames
+    if streetnames.enabled():
+        try:
+            st_mesh, st_posts, st_records = streetnames.place(
+                frame, roads, own_box, ground=ground, obstacles=sign_obstacles, decks=sign_decks,
+                names=street_names, bands=bands)
+            if st_mesh is not None:
+                if signs is None:
+                    signs = []
+                if signs:       # (the tile writes one signs shape: merge into the kit's or the island markers' mesh)
+                    base, base_records = signs[0]
+                    k = len(base.p)
+                    base.p.extend(st_mesh.p)
+                    base.uv.extend(st_mesh.uv)
+                    for tri, mat in zip(st_mesh.t, st_mesh.tm):
+                        base.t.append((tri[0] + k, tri[1] + k, tri[2] + k))
+                        base.tm.append(mat)
+                    if isinstance(base_records, list):
+                        base_records.extend(st_records)
+                else:
+                    signs.append((st_mesh, st_records))
+            if props is not None:
+                props.extend(st_posts)
+        except Exception as ex:
+            log.warning("street-name signs: tile %s_%s: %s: %s", tx, ty, type(ex).__name__, ex)
     if detailed_signs:
         def finish_roadside(guardrail_rows, extra_pavement=()):
             import frgore
