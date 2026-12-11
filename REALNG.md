@@ -73,8 +73,10 @@ portals, no walls derived from the cut, and the clearance is guessed for unmeasu
 `LEVEL_SPACING` (real per-class clearance) is off by default. Long/multi-part viaducts are
 skipped by design unless chained.
 
-**Next:** start with correct clearance and a visible cut/retaining wall at the dip, then add
-portal geometry. Validate on the 65-site drivability gate.
+**Done in RealNG:** an underpass dip now inherits the dip's full depth as its cutting-wall
+height and is re-cut against the lowered profile (`BNE_UNDER_WALLS=on`), so the lower road
+sits in a trench with retaining walls instead of a bare trough. **Next:** correct clearance
+(`LEVEL_SPACING`) and portal geometry; validate on the 65-site drivability gate.
 
 ### 5. Roads are unrecognizable because immersive pieces are missing
 
@@ -117,6 +119,7 @@ unless the player set them by hand:
 | `BNE_FARPACK_STYLE` | `lite` | far building packs use the lite mesh (windows, roofs, porches) instead of flat sky boxes |
 | `BNE_STREET_NAMES` | `on` | street-name blades at junctions in every country (new, `server/streetnames.py`) |
 | `BNE_BLD_LOD_PX` | `1600` | near building meshes keep windows/porches/roof detail farther out (upstream 2700) |
+| `BNE_UNDER_WALLS` | `on` | an underpass dip is re-cut as a full-depth trench with retaining walls |
 
 These are the same switches the upstream settings page exposes (the first two only by
 environment today). They are in the plan/tile cache keys, so the first start after switching

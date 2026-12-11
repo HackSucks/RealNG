@@ -487,6 +487,10 @@ CHAIN_LOOK_M = 10.0         # m along each part its direction at the node is tak
 # removes bridges and interpolates across the gap, at about the deck's height: the road under ran 0.7-2.5 m under the
 # girders (A28 near Zwolle, I-84 over NE 181st Ave in Portland, I-395 in Springfield VA, 2026-10-22). Never raises.
 UNDER_ON = os.environ.get("BNE_UNDERPASS", "on") != "off"
+# RealNG: an underpass dip is a cutting, so its retaining walls get the dip's full depth and are re-cut after the
+# lower road is lowered (the first cut ran on the un-dipped plan and capped walls at WALL_MAX_H_M). Off by default;
+# RealNG's launcher/start.py turn it on. Keyed by BNE_UNDER_WALLS like every build switch.
+UNDER_WALLS_ON = os.environ.get("BNE_UNDER_WALLS", "off").strip().lower() in ("on", "1", "true", "yes")
 # Rounded junction corners (roadcorners.py, from PR #363): the fan of asphalt between a curbless corner's arc and its
 # roads' old square corner graded at the roads' heights (Grader._make_cell)
 CORNERS_ON = os.environ.get("BNE_GRADE_CORNERS", "on") != "off"
@@ -4517,6 +4521,16 @@ class _Planner:
                 z1 = np.where(z0 >= UNDER_POLDER_M, np.maximum(z1, np.minimum(z0, floor)), z1)
             np_ = Plan(p.xy, z1, p.half, p.abut, p.cut, p.road_half)
             np_.rid, np_.max_wall, np_.bank = p.rid, p.max_wall, getattr(p, "bank", None)
+            if UNDER_WALLS_ON and len(z0):
+                depth = float(np.max(z0 - z1))
+                if depth > 0.05:
+                    # (a dip is a cutting: let its wall reach the dip's depth, and cut the raw ground again against
+                    # the lowered profile, so the underpass reads as a trench with retaining walls, not a bare trough)
+                    np_.max_wall = max(float(np_.max_wall), depth + 0.5)
+                    try:
+                        _add_cuts(self.frame, [np_], self.elev_raw)
+                    except Exception as ex:
+                        log.debug("grading: underpass walls for %s: %s: %s", p.rid, type(ex).__name__, ex)
             # (a road dipped under a deck crosses the roads there, it does not join them: no grade rank, the plain blend
             # (grade_rank's side ease pulled Perth's Tonkin Highway out of its dip toward the road over it, a 3.4 m step
             # in 4 m where it met the dipped roads, test_interchanges, PR #1050))
