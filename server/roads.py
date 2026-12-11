@@ -16240,17 +16240,29 @@ def build_tile(frame, tx, ty, cells, elev, urban_fn=None, walks=None, bridges=No
                                 line, lon) for fid, sp, line, lon in extra]
         else:
             roundabouts = ring_dir
+        street_names = {fid: str(f.attrs.get('name', [''] * len(f))[i] or '') for fid, (f, i, sp) in seen.items()}
         # (PR #597's town signs on, BNE_TOWNSIGNS: theirs, everywhere, instead of these boards)
         sign_mesh, sign_posts, sign_records = (None, [], []) if towns is not None else townsigns.place(frame, roads, own_box, pole_profile,
                                                            ground=ground, urban=urban_fn, way_ids=way_ids,
                                                            context_roads=sign_context,
                                                            sign_obstacles=sign_obstacles, decks=sign_decks,
                                                            local_directions=detailed_signs, bands=bands,
-                                                           street_names={fid:str(f.attrs.get('name',['']*len(f))[i]or'')
-                                                                         for fid,(f,i,sp)in seen.items()})
+                                                           street_names=street_names)
         if sign_mesh is not None:
             signs.append((sign_mesh, sign_records))
         props.extend(sign_posts)
+        # RealNG: street-name blades at junctions in every country (BNE_STREET_NAMES, on in RealNG's launcher).
+        import streetnames
+        if streetnames.enabled():
+            try:
+                st_mesh, st_posts, st_records = streetnames.place(
+                    frame, roads, own_box, ground=ground, obstacles=sign_obstacles, decks=sign_decks,
+                    names=street_names, bands=bands)
+                if st_mesh is not None:
+                    signs.append((st_mesh, st_records))
+                props.extend(st_posts)
+            except Exception as ex:
+                log.warning("street-name signs: tile %s_%s: %s: %s", tx, ty, type(ex).__name__, ex)
     if signs is not None and european_walks and (isl or any(w.get("median") for w in runs_near)):
         lat, lon, _ = frame.enu_to_geodetic((x0 + x1) / 2, (y0 + y1) / 2, 0.)
         if europewalks.country_for(float(lon), float(lat)) == "FR":

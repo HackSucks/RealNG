@@ -53,6 +53,20 @@ GCPATCH_NAME = "libbngearth_gcpatch.so"
 # to start.py only, and the app's server never allowed them)
 RECOMMENDED = ["--deshadow", "full", "--near-visual", "detail", "--airports", "on", "--sea", "on", "--trees", "on",
                "--buildings", "on", "--gas-stations", "on"]
+# RealNG's own defaults, on top of the settings page's switches (start.py's REALNG_ENV: kept the same here). A
+# variable already set by hand wins, so each stays reversible.
+REALNG_ENV = {
+    "BNE_ROAD_BARRIERS": "on",      # gated entrances and mapped gates/bollards (the "missing entrance" report)
+    "BNE_NODE_MARKINGS": "on",      # mapped stop / give-way / zebra paint
+    "BNE_FARPACK_STYLE": "lite",    # the lite far-building mesh (windows, roofs, porches) instead of flat sky boxes
+    "BNE_STREET_NAMES": "on",       # street-name blades at junctions, every country
+}
+
+
+def realng_env(env):
+    for name, value in REALNG_ENV.items():
+        if not any(k.casefold() == name.casefold() for k in env):
+            env[name] = value
 SERVER_PORT = 47613         # earthd's default
 GAME_GONE_S = 30            # no game process this long: the game closed (wait_for_game) ...
 GAME_RESTART_WINDOW_S = 120  # ... while it starts (Steam's container restarts it then); after that GAME_CLOSED_S:
@@ -1004,6 +1018,7 @@ def start_server(user_dir, extra, log_path, game_running=None, restart_times=(),
         if sq:
             env["BNGE_GROUND_SQUARE"] = sq
     experimental_env(user_dir, env, settings)   # the settings page's Experimental switches (server/experimental.py)
+    realng_env(env)                             # RealNG's defaults (a variable set by hand wins)
     ground_source_env(user_dir, env, settings)  # ... its Ground: the aerial photos' BNE_GEN_GROUND=off (srvrestart.py)
     # (dev: BNGE_SERVER_ENV="LD_PRELOAD=/usr/lib/libjemalloc.so MALLOC_CONF=prof:true": variables for the server
     # alone, not the game, e.g. a heap profiler)

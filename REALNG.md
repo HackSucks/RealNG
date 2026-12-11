@@ -28,21 +28,27 @@ the in-game building-distance/object-detail settings are needed to choose the ri
 
 ### 2. Sulaymaniah Heights (Sulaymaniyah, Iraq) missing or misplaced
 
-**Finding:** the server sees the development. An audit at `35.6109, 45.4627`:
+**Finding:** the server sees the development. There are three OSM polygons called "Sulaimani
+Heights": the **residential/gated complex** `way/1189138511` at **`35.6069, 45.4518`**, and two
+`landuse=construction` extensions around `35.6109, 45.4627`. The coordinates used in the report
+were the construction extensions, not the complex. Audits:
 
-- owner cell `14/10261/6455`: 22 roads (primary/service/track), 54 buildings (all Microsoft ML),
-  two `landuse=construction` polygons named **Sulaimani Heights**;
-- neighbouring cell `14/10260/6455`, only **115 m** away and inside the 640 m road-streaming
-  radius: 392 roads (144 residential, 49 service), 90 buildings, including the `C1-C10`,
-  `E33-E107`, `H476-H510` residential grid and the `D1`/`A` 22-storey OSM buildings.
+- `35.6109, 45.4627` (the construction polygons): owner cell `14/10261/6455` has 22 roads and
+  54 buildings, **all Microsoft ML** (the plain boxes seen there); the residential grid is in
+  the neighbour `14/10260/6455`, 115 m away.
+- **`35.6069, 45.4518` (the complex's centroid): owner cell `14/10260/6455` has 392 roads
+  (144 residential, 49 service), 90 buildings (44 OSM + 46 ML), including the `C1-C10`,
+  `E33-E107`, `H476-H510` grid and the `D1`/`A` 22-storey OSM buildings.**
 
 A road tile built at `35.6047, 45.4653` reports 42 ground lines, 2,072 m of road, 4 junctions
-and no errors. So this is not missing Overture data. It is a streaming/render or cell-boundary
-problem, or the coordinate used in game is not the one being audited. The audit tool below
-prints exactly which cell owns a point and whether the development is in a streamed neighbour.
+and no errors. So this is not missing Overture data and not a projection bug: the complex is at
+`35.6069, 45.4518`. The entrance is a `barrier=gate`/gated-community entrance, and mapped
+gates/barriers were **off by default** (`BNE_ROAD_BARRIERS=off`), so even the correct complex
+had no gate. RealNG now turns mapped barriers on for normal launcher/`start.py` runs.
 
-**Next:** reproduce with the player's server log (`~/.cache/beamng-earth/logs/server.log`) and
-a screenshot. A cell-boundary streaming regression test is the likely fix.
+**Next:** use the complex centroid `35.6069, 45.4518` (not the construction extensions), and
+check the server log if the grid still fails to stream. The audit tool below prints exactly
+which cell owns a point and whether the development is in a streamed neighbour.
 
 ### 3. Road geometry clips and destroys low-suspension cars
 
@@ -80,9 +86,10 @@ US/FR/German Autobahn, town entry signs mostly Europe (not the US or Iraq). **St
 signs are not implemented at all.** Mapped zebra/stop-line paint, gates/bollards, traffic
 calming and railway signals are env-only and off.
 
-**Next (in order):** street-name blades at junctions (the single biggest recognisability
-win), expose the env-only furniture in settings, then widen the sign-country coverage /
-add a generic international fallback.
+**Done in RealNG:** street-name blades at junctions in every country (`server/streetnames.py`,
+`BNE_STREET_NAMES=on`), and mapped gates/barriers + stop/give-way/zebra paint on by default for
+launcher/`start.py` runs. **Next:** expose the remaining env-only furniture in the settings
+page, then widen the sign-country coverage / add a generic international fallback.
 
 ### 6. `texfast` (texkeep/terfast) does not apply on Linux native 0.40.1
 
@@ -96,6 +103,22 @@ the locator fail and the status read `not applied: another game build (...)`.
 **Next:** run the new scan tool against the player's binary, then add a 0.40.1 signature set
 (or a structural locator) keyed by the ELF build id. The scan tool prints the failing function
 and its match count, which is exactly what a new signature set needs.
+
+## RealNG defaults
+
+The normal entry points (`start.py`, `launcher.py`) now set these before the server starts,
+unless the player set them by hand:
+
+| Variable | Value | Why |
+|---|---|---|
+| `BNE_ROAD_BARRIERS` | `on` | mapped gates, lift gates, bollards and gated-community entrances |
+| `BNE_NODE_MARKINGS` | `on` | mapped stop / give-way / zebra paint at the same OSM nodes |
+| `BNE_FARPACK_STYLE` | `lite` | far building packs use the lite mesh (windows, roofs, porches) instead of flat sky boxes |
+| `BNE_STREET_NAMES` | `on` | street-name blades at junctions in every country (new, `server/streetnames.py`) |
+
+These are the same switches the upstream settings page exposes (the first two only by
+environment today). They are in the plan/tile cache keys, so the first start after switching
+to RealNG rebuilds the affected tiles once.
 
 ## Diagnostics added in RealNG
 

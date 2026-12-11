@@ -21,6 +21,25 @@ ROOT = install.ROOT
 EARTHD = os.path.join(ROOT, "server", "earthd.py")
 
 # The recommended options. Ones the server does not know (an older or newer server) are left out.
+# RealNG's own defaults, on top of the settings page's switches. A variable already set by hand (or by the
+# player's environment) wins, so each one stays reversible:
+#   BNE_ROAD_BARRIERS   gated entrances and mapped gates/bollards (the "missing entrance" report)
+#   BNE_NODE_MARKINGS   mapped stop / give-way / zebra paint (reads the same OSM nodes)
+#   BNE_FARPACK_STYLE   the lite far-building mesh (windows, roofs, porches) instead of the flat sky boxes
+REALNG_ENV = {
+    "BNE_ROAD_BARRIERS": "on",
+    "BNE_NODE_MARKINGS": "on",
+    "BNE_FARPACK_STYLE": "lite",
+    "BNE_STREET_NAMES": "on",
+}
+
+
+def realng_env(env):
+    for name, value in REALNG_ENV.items():
+        if not any(k.casefold() == name.casefold() for k in env):
+            env[name] = value
+
+
 RECOMMENDED = [
     ("--deshadow", "full"),
     ("--near-visual", "detail"),
@@ -277,6 +296,7 @@ def server_env(user_dir, base_env, times=(), overture_release=None):
         settings = {}
         childenv.put(env, "BNGEARTH_SETTINGS_SNAPSHOT", "{}")
     ids = experimental_env(user_dir, env, settings)
+    realng_env(env)                     # RealNG's defaults (a variable set by hand wins)
     try:
         if experimental is None:        # (the restart button's status, apart from the snapshot)
             raise ValueError("the settings reader did not load")
