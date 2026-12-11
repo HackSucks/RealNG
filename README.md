@@ -1,5 +1,11 @@
 # BeamNG.Earth
 
+> **RealNG fork:** this repository is [HackSucks/RealNG](https://github.com/HackSucks/RealNG), a fork of
+> BeamNG.Earth that fixes reported road, building, streaming and engine-patch problems. See
+> [REALNG.md](REALNG.md) for the issue log, the RealNG defaults and the diagnostics. The mod, level and
+> cache identifiers still use the upstream BeamNG.Earth names so an existing install keeps working; the
+> upstream project is [TecnaGamer/BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth).
+
 A 1:1 scale, streamed Earth for [BeamNG.drive](https://www.beamng.com/): drive anywhere on the
 planet on real elevation data and satellite imagery, with distance-based level of detail and the
 real curvature of the Earth.
