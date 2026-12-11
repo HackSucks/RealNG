@@ -121,7 +121,8 @@ def place(frame, roads, box, ground=None, obstacles=None, decks=(), names=None, 
             if point is None or mesh.excluded(point, width):
                 continue
             point[2] = obstacles.z(point, point[2])
-            # One board body, lettered on both faces (a driver reaches it from either direction).
+            # One board body at the post, lettered on both faces (a driver reaches it from either direction).
+            mesh.transform(point, -tangent)
             mesh.panel_body(width, HEIGHT, CENTRE_Z, 0.045)
             for direction in (-tangent, tangent):
                 mesh.transform(point, direction)
