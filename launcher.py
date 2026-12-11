@@ -2501,6 +2501,18 @@ def watch_patch_status(user_dir, since, names=tuple(ENGINE_PATCHES), optional=No
                             "back. (Status: temp/beamngEarth_%s.txt in the game's user folder.)" % name)
                 else:
                     row("Engine patch", text)
+        # A patch with no status file at all was not loaded: the game may have been started without the preload
+        # library (Flatpak/snap Steam, a Steam-only start, --no-gcpatch) or wrote into another user folder. Say it
+        # rather than staying silent (a 0.40.1 player otherwise cannot tell this from a signature mismatch).
+        for name in sorted(left):
+            switched = (optional or {}).get(name)
+            if switched is not None and not switched():
+                row("Engine patch", f"{name}: off (not switched on)")
+                continue
+            problem(f"Engine patch {name} ({ENGINE_PATCHES[name]}) was not loaded: no status file",
+                    "The game was probably started without the patch library (Flatpak/snap Steam, a Steam-only "
+                    "start or --no-gcpatch), or the game's user folder is not the one this launcher used. Start the "
+                    "game through BeamNG.Earth (or set BNGEARTH_USER_DIR with a manual preload).")
 
     threading.Thread(target=run, name="watch-patch-status", daemon=True).start()
 
