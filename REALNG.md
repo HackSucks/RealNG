@@ -133,7 +133,15 @@ to RealNG rebuilds the affected tiles once.
 
 # do the Linux engine patches match this game binary? (build id + every locator)
 python3 tools/gcpatch/scan.py
+
+# road geometry around a reported spot: clearance, deck ends, spikes, underpasses
+.venv/bin/python tools/roadcorpus/probe.py --server server --cache /tmp/realng-cache \
+    --lat 45.283144 --lon 25.060636 --r 300 --json /tmp/realng-probe.json
 ```
+
+The probe writes one JSON file: `summary.clearance` (blockers under 2.5 m),
+`summary.end_step`, `summary.spikes`, `summary.humps`, `summary.tunnels`. A clipping report
+with that file and the coordinates is directly actionable.
 
 Both are read-only and use the same cache / Overture release as the server.
 
