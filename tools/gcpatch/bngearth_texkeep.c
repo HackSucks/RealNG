@@ -39,6 +39,8 @@
 //   locking a second time.
 #include "bngearth_common.h"
 #include "bngearth_sigs.h"
+#include "bngearth_sigs_0401.h"     /* the same texkeep functions in BeamNG.drive 0.40.1 (its whole-function
+                                       signatures differ; terfast's already match 0.40.6) */
 #include <pthread.h>
 #include <stdatomic.h>
 #include <sys/mman.h>
@@ -380,13 +382,15 @@ static const char *found_once(const struct bnge_main *m, const struct bnge_sig *
     return why;
 }
 
-static const char *tk_locate(const struct bnge_main *m, struct tk_targets *t, char *why, size_t n) {
+static const char *tk_locate_set(const struct bnge_main *m, const struct bnge_sig *create,
+                                 const struct bnge_sig *loader, const struct bnge_sig *request,
+                                 const struct bnge_sig *destroy, struct tk_targets *t, char *why, size_t n) {
     memset(t, 0, sizeof *t);
-    if (found_once(m, &tk_create, &t->create, why, n) || found_once(m, &tk_loader, &t->loader, why, n) ||
-        found_once(m, &tk_destroy_self, &t->destroy_self, why, n)) return why;
+    if (found_once(m, create, &t->create, why, n) || found_once(m, loader, &t->loader, why, n) ||
+        found_once(m, destroy, &t->destroy_self, why, n)) return why;
     t->request_delete = bnge_rel_target(t->destroy_self, DESTROY_REQ_REL);
-    if (!bnge_mapped(m, t->request_delete - m->base, tk_request_delete.len, PF_X) ||
-        !bnge_sig_at(&tk_request_delete, (const unsigned char *)t->request_delete))
+    if (!bnge_mapped(m, t->request_delete - m->base, request->len, PF_X) ||
+        !bnge_sig_at(request, (const unsigned char *)t->request_delete))
         return "requestDeleteTexture (destroySelf's call) differs";
     uintptr_t c = t->loader + SITE_CACHED_OFF, p = t->loader + SITE_PACKED_OFF;
     if (memcmp((const void *)(c + 7), SITE_CACHED_TAIL, 8) != 0 || memcmp((const void *)(p + 7), SITE_PACKED_TAIL, 8) != 0)
@@ -405,6 +409,23 @@ static const char *tk_locate(const struct bnge_main *m, struct tk_targets *t, ch
     return NULL;
 }
 
+static const char *tk_locate(const struct bnge_main *m, struct tk_targets *t, const char **set,
+                             char *why, size_t n) {
+    char why1[144];
+    if (!tk_locate_set(m, &tk_create, &tk_loader, &tk_request_delete, &tk_destroy_self, t, why1, sizeof why1)) {
+        *set = "0.40.6";
+        return NULL;
+    }
+    char why2[144];
+    if (!tk_locate_set(m, &tk_create_0401, &tk_loader_0401, &tk_request_delete_0401, &tk_destroy_self_0401,
+                       t, why2, sizeof why2)) {
+        *set = "0.40.1";
+        return NULL;
+    }
+    snprintf(why, n, "0.40.6: %s; 0.40.1: %s", why1, why2);
+    return why;
+}
+
 #ifndef BNGE_SIGTEST
 __attribute__((constructor)) static void bngearth_texkeep(void) {
     if (!bnge_is_main_game()) return;
@@ -419,10 +440,11 @@ __attribute__((constructor)) static void bngearth_texkeep(void) {
     struct bnge_main m;
     bnge_find_main(&m);
     if (!m.seen) { bnge_report_sticky(TAG, STATUS_FILE, "not applied: the game's code was not found"); return; }
-    char why[160], msg[400], build[48];
+    char why[320], msg[480], build[48];
+    const char *set = "";
     bnge_build_id(build, sizeof build);
     struct tk_targets t;
-    if (tk_locate(&m, &t, why, sizeof why)) {
+    if (tk_locate(&m, &t, &set, why, sizeof why)) {
         snprintf(msg, sizeof msg, "not applied: another game build (%s; build id %s); stock", why, build);
         bnge_report_sticky(TAG, STATUS_FILE, msg);
         return;
@@ -433,8 +455,9 @@ __attribute__((constructor)) static void bngearth_texkeep(void) {
     g_destroy_self = t.destroy_self;
     g_ret_cached = t.ret_cached;
     g_ret_packed = t.ret_packed;
-    snprintf(g_found, sizeof g_found, "found by signature: createTexture %#lx, pack loader %#lx, %d vtable slots; build id %s",
-             (unsigned long)(t.create - m.base), (unsigned long)(t.loader - m.base), t.nslots, build);
+    snprintf(g_found, sizeof g_found, "found by signature: createTexture %#lx, pack loader %#lx, %d vtable slots; "
+             "build id %s; signature set %s",
+             (unsigned long)(t.create - m.base), (unsigned long)(t.loader - m.base), t.nslots, build, set);
     g_dry = getenv("BNGEARTH_TEXKEEP_DRY") && strcmp(getenv("BNGEARTH_TEXKEEP_DRY"), "0") && *getenv("BNGEARTH_TEXKEEP_DRY");
     g_log = getenv("BNGEARTH_TEXKEEP_LOG") && strcmp(getenv("BNGEARTH_TEXKEEP_LOG"), "0") && *getenv("BNGEARTH_TEXKEEP_LOG");
 

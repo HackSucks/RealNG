@@ -30,6 +30,14 @@ REF = {"terfast": {"bounds": "0x1735dc0", "mats": "0x1735c00", "vb": "0x1734b30"
                    "vb_body": "0x1734c61", "vb_after": "0x1734d72"},
        "texkeep": {"create": "0xc6ece0", "loader": "0x173ec40", "request_delete": "0xc6a630",
                    "destroy_self": "0xc7d4d0", "ret_cached": "0x173f2ee", "ret_packed": "0x173f71e"}}
+# BeamNG.drive 0.40.1 Linux: texkeep's whole-function signatures differ (bngearth_sigs_0401.h); terfast's 0.40.6
+# signatures already match. The addresses are the ones the 0.40.1 locator finds.
+REF_0401_BUILD_ID = "cc4c5e66c1f13e3b7bfea866834789eaa196b5e2"
+REF_0401 = {"terfast": {"bounds": "0x172fb70", "mats": "0x172f9b0", "vb": "0x172e8e0", "xform": "0x12abcf0",
+                        "mats_tail": "0x172d9e0", "get_transform": "0x80a8b0", "vb_scan": "0x172ea05",
+                        "vb_body": "0x172ea11", "vb_after": "0x172eb22"},
+            "texkeep": {"create": "0xc6c1c0", "loader": "0x17389f0", "request_delete": "0xc67b10",
+                        "destroy_self": "0xc7a9b0", "ret_cached": "0x173909e", "ret_packed": "0x17394ce"}}
 
 
 def game_binary():
@@ -68,17 +76,19 @@ class LinuxSignatures(unittest.TestCase):
         return r.returncode, r.stdout.strip()
 
     def test_found(self):
-        ref = build_id(self.bin) == REF_BUILD_ID
+        bid = build_id(self.bin)
+        ref = REF if bid == REF_BUILD_ID else REF_0401 if bid == REF_0401_BUILD_ID else None
         for patch in ("terfast", "texkeep"):
             code, out = self.run_sig(patch)
             self.assertEqual(code, 0, out)
             self.assertTrue(out.startswith(patch + ":"), out)
             words = out.split()
-            got = {words[i]: words[i + 1] for i in range(1, len(words) - 1, 2) if words[i] in REF[patch]}
+            wanted = (ref or REF)[patch]
+            got = {words[i]: words[i + 1] for i in range(1, len(words) - 1, 2) if words[i] in wanted}
             if ref:       # (another build: found is all that can be said; the addresses may have moved)
-                self.assertEqual(got, REF[patch])
-            if patch == "texkeep":
-                self.assertEqual(len(out.split("slots")[1].split()), 3 if ref else len(out.split("slots")[1].split()))
+                self.assertEqual(got, wanted)
+            if patch == "texkeep" and ref:
+                self.assertEqual(len(out.split("slots")[1].split()), 5)     # (3 slots + "set" + its build)
 
     def test_refused(self):
         for patch in ("terfast", "texkeep"):
@@ -99,6 +109,19 @@ class LinuxSignatures(unittest.TestCase):
         out = subprocess.run([sys.executable, str(GCPATCH / "mksigs.py"), self.bin], capture_output=True, text=True,
                              check=True, timeout=600).stdout
         self.assertEqual(out, (GCPATCH / "bngearth_sigs.h").read_text())
+
+    @unittest.skipUnless(shutil.which("objdump"), "needs objdump")
+    def test_header_0401_is_current(self):
+        if build_id(self.bin) != REF_0401_BUILD_ID:
+            self.skipTest("not the 0.40.1 build")
+        try:
+            import elftools  # noqa: F401
+        except ImportError:
+            self.skipTest("needs pyelftools")
+        out = subprocess.run([sys.executable, str(GCPATCH / "mksigs.py"), self.bin, "--build", "0.40.1",
+                              "--only", "tk_create,tk_loader,tk_request_delete,tk_destroy_self",
+                              "--suffix", "_0401"], capture_output=True, text=True, check=True, timeout=600).stdout
+        self.assertEqual(out, (GCPATCH / "bngearth_sigs_0401.h").read_text())
 
 
 class StaleLibrary(unittest.TestCase):

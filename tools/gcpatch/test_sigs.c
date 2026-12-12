@@ -74,8 +74,10 @@ int main(int argc, char **argv) {
     const char *mode = argc > 2 ? argv[2] : "ok";
     struct bnge_main m;
     if (!load(argv[1], &m)) return 2;
-    char why[160];
+    char why[320];
     const char *r;
+    const char *set = "";
+    (void)set;
 #if IS_TERFAST
     struct tf_targets t;
     const struct bnge_sig *sig0 = &tf_bounds;
@@ -88,7 +90,10 @@ int main(int argc, char **argv) {
 #endif
     if (strcmp(mode, "ok") != 0) {
         uintptr_t at;
-        if (bnge_sig_find(&m, sig0, &at) != 1) { printf("FAIL: %s not found before the change\n", sig0->name); return 1; }
+        #ifdef PATCH_TEXKEEP
+    if (bnge_sig_find(&m, sig0, &at) != 1) sig0 = &tk_create_0401;     /* the 0.40.1 texkeep set */
+#endif
+    if (bnge_sig_find(&m, sig0, &at) != 1) { printf("FAIL: %s not found before the change\n", sig0->name); return 1; }
         if (!strcmp(mode, "flip")) {
             uint32_t i = sig0->len / 2;
             while (!((sig0->mask[i >> 3] >> (i & 7)) & 1)) i++;
@@ -119,13 +124,14 @@ int main(int argc, char **argv) {
         printf("cloudctl: singleton %#lx id %#lx vtable %#lx\n", t.layer - m.base, t.id - m.base, t.vtable - m.base);
     }
 #else
-    r = tk_locate(&m, &t, why, sizeof why);
+    r = tk_locate(&m, &t, &set, why, sizeof why);
     if (!r) {
-        printf("texkeep: create %#lx loader %#lx request_delete %#lx destroy_self %#lx ret_cached %#lx ret_packed %#lx slots",
+        printf("texkeep: create %#lx loader %#lx request_delete %#lx destroy_self %#lx ret_cached %#lx "
+               "ret_packed %#lx slots",
                t.create - m.base, t.loader - m.base, t.request_delete - m.base, t.destroy_self - m.base,
                t.ret_cached - m.base, t.ret_packed - m.base);
         for (int i = 0; i < t.nslots; i++) printf(" %#lx", (uintptr_t)t.slots[i] - m.base);
-        printf("\n");
+        printf(" set %s\n", set);
     }
 #endif
     if (r) printf("refused: %s\n", r);
