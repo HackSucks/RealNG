@@ -339,6 +339,17 @@ def match(q, name, detail=""):
     return max(part, 0.85 * dnp.sq(difflib.SequenceMatcher(None, cq, cn).ratio()))
 
 
+def fuzzy(q, name):
+    """A looser match for the map data's own names, 0..1: the spelling variants the outside sources do not share
+    ("Sulaimani" for Sulaymaniyah, "Cöln" for Köln). Pure."""
+    fq, fn = fold(q).replace(" ", ""), fold(name).replace(" ", "")
+    if not fq or not fn:
+        return 0.0
+    if fn.startswith(fq) or fq.startswith(fn):
+        return 0.95
+    return difflib.SequenceMatcher(None, fq, fn).ratio()
+
+
 def fits(q, r):
     """match of q and result r, with all r says about where it is."""
     return match(q, r["name"], " ".join(v for v in (r.get("detail"), r.get("where")) if v))
@@ -767,6 +778,17 @@ def _ask(jobs, deadline):
     return results, errors, len(late)
 
 
+# RealNG: the map data's own places (Overture towns/villages and nearby POIs), searched locally so a town or a
+# named place is found without the outside geocoders. The server sets this (earthd.Server.local_search).
+LOCAL = None
+
+
+def set_local(fn):
+    """The local search hook: fn(q, lat, lon, full) -> [{name, detail, kind, lat, lon, ...}] or []. None clears it."""
+    global LOCAL
+    LOCAL = fn
+
+
 def search(q, lat=None, lon=None, net=None, country=None, full=False):
     """Results for q (blocking; [] for a short query), best first: [{name, detail, kind, lat, lon, score}]. full: the
     player pressed Enter, so the sources that may not be asked while typing are asked too. Raises what the sources
@@ -800,6 +822,14 @@ def search(q, lat=None, lon=None, net=None, country=None, full=False):
         jobs["wikipedia " + w] = (_wikipedia, (net, q, w))
     results, errors, late = _ask(jobs, deadline)
     asked = len(jobs)
+    # The map data's own towns and places (RealNG): asked whichever outside source answered, so the search still
+    # works when Photon refuses or the machine is offline.
+    local = []
+    if LOCAL is not None and not category:
+        try:
+            local = LOCAL(q, lat, lon, full) or []
+        except Exception:
+            local = []
     if not category and not any(fits(q, r) >= WEAK for r in results):
         more = {}
         for v in variants(q):
@@ -817,7 +847,7 @@ def search(q, lat=None, lon=None, net=None, country=None, full=False):
         errors += e2
         late += late2
         asked += len(more)
-    if not results and errors and len(errors) + late >= asked:
+    if not results and not local and errors and len(errors) + late >= asked:
         raise errors[0]
     normal = merge(q, [r for r in results if not r.get("category")], lat, lon)
     if category:
@@ -825,6 +855,21 @@ def search(q, lat=None, lon=None, net=None, country=None, full=False):
             r.pop("sure", None)  # Enter must discover places rather than teleport to a generic category article.
         if full:
             return merge_categories(q, normal, [r for r in results if r.get("category")])
+    # The map's own towns and places: found without the outside sources (Photon's 403, an offline session). They
+    # come first when they match as well as an outside result, so a village the player typed is the first line.
+    if local:
+        have = {(fold(r.get("name", "")), round(float(r.get("lat", 0.0)), 3),
+                 round(float(r.get("lon", 0.0)), 3)) for r in normal}
+        extra = []
+        for r in local:
+            key = (fold(r.get("name", "")), round(float(r.get("lat", 0.0)), 3),
+                   round(float(r.get("lon", 0.0)), 3))
+            if key in have:
+                continue
+            have.add(key)
+            extra.append(r)
+        if extra:
+            normal = (extra + normal)[:RESULTS]
     return normal
 
 

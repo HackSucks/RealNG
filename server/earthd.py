@@ -181,6 +181,7 @@ import imagery as imagerymod  # noqa: E402
 import matslots as matslotsmod  # noqa: E402
 import maptiles as maptilesmod  # noqa: E402
 import geocode as geocodemod  # noqa: E402
+import localsearch as localsearchmod  # noqa: E402
 import stationindex as stationindexmod  # noqa: E402
 import routing as routingmod  # noqa: E402
 import updates as updatesmod  # noqa: E402
@@ -1520,6 +1521,7 @@ class Server:
         self.ui_pool = ThreadPoolExecutor(2, thread_name_prefix="map-ui")
         # the search box's own: a search can take seconds, and must not hold up a route or the map's tiles
         self.search_pool = ThreadPoolExecutor(4, thread_name_prefix="map-search")
+        geocodemod.set_local(self.local_search)     # RealNG: the map data's own towns and nearby places
         # the status bar's place names (placenames.py): a thread of their own, a region's first fetch takes seconds
         self.place_pool = ThreadPoolExecutor(1, thread_name_prefix="place-names")
         # the modding API's places (places.py): their own thread, so an add-on asking often never holds up the status
@@ -2626,6 +2628,15 @@ class Server:
                     md.cache_dir if md is not None else self.cache_dir, self.net,
                     reader=md.overture if md is not None else None)
             return pn
+
+    def local_search(self, q, lat, lon, full=False):
+        """The search box's local results (localsearch.py): Overture's towns/villages and the named places in the
+        cells around the player. Called by geocode.search (geocodemod.set_local); never raises."""
+        try:
+            return localsearchmod.search(self, q, lat, lon, full)
+        except Exception as ex:
+            log.debug("local search: %s: %s", type(ex).__name__, ex)
+            return []
 
     def build_turbines_geo(self, gx, gy):
         """Mapped wind turbines through the existing geotile tracker, without building distant roads.

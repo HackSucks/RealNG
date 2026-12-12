@@ -12,7 +12,7 @@
     <div class="map-top" @mousedown.stop @wheel.stop>
       <div class="map-title">BeamNG.Earth map <span class="m3-mode" title="The 3D map is new: expect rough edges">3D (experimental)</span></div>
       <div class="search">
-        <input v-model="query" class="search-input" placeholder="Search addresses, places, or lat, lon" maxlength="120"
+        <input v-model="query" class="search-input" placeholder="Search towns, addresses, places, or lat, lon" maxlength="120"
                @focus="typing(true)" @blur="typing(false)" @keydown.stop="onSearchKey" />
         <div v-if="results.length" class="search-results">
           <div v-for="(r, i) in results" :key="'r' + i" class="search-result" :class="{ active: i === resultIndex }"
@@ -20,7 +20,7 @@
             <span class="result-name">{{ r.saved ? "★ " : "" }}{{ r.name }}</span>
             <span class="result-coords">{{ r.detail || fmt(r.lat, r.lon) }}</span>
           </div>
-          <div class="search-credit">Search: © OpenStreetMap contributors (Nominatim, Photon), Wikipedia, Wikidata</div>
+          <div class="search-credit">Search: © OpenStreetMap contributors (Nominatim, Photon), Wikipedia, Wikidata; local towns and places © Overture Maps</div>
         </div>
         <div v-if="searchMsg && !results.length" class="search-msg">{{ searchMsg }}</div>
         <div v-else-if="searching && !results.length" class="search-msg">Searching…</div>

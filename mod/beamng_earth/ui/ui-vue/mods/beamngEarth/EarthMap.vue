@@ -183,7 +183,7 @@
           <input ref="searchEl" v-model="query" class="search-input" role="combobox" aria-autocomplete="list" aria-label="Search places, categories or addresses"
                  aria-controls="earth-search-results" :aria-expanded="!!(searching || results.length || searchMsg)"
                  :aria-activedescendant="resultIndex >= 0 ? 'earth-result-' + resultIndex : undefined"
-                 placeholder="Search a place, category or address"
+                 placeholder="Search a town, place, category or address"
                  @focus="typing(true)" @blur="typing(false)"
                  @keydown.enter.stop.prevent="onSearch" @keydown.down.stop.prevent="moveResult(1)"
                  @keydown.up.stop.prevent="moveResult(-1)" @keydown.esc.stop.prevent="clearSearch" />
@@ -227,7 +227,7 @@
           </div>
           <button v-if="moreFor && !searching" class="search-more" @click="liveSearch(true)">Search wider: categories &amp; addresses ↵</button>
           <div v-if="searchToolsVisible && results.length" class="search-hint">↑ ↓ choose · Enter / A sets GPS, then X teleports</div>
-          <div class="search-credit">Search: © OpenStreetMap contributors (Nominatim, Overpass, Photon), Wikipedia, Wikidata</div>
+          <div class="search-credit">Search: © OpenStreetMap contributors (Nominatim, Overpass, Photon), Wikipedia, Wikidata; local towns and places © Overture Maps</div>
         </div>
       </div>
       <button class="map-btn" @click="nearestStation" title="Route the GPS to the nearest gas station (an EV charger for an electric car)">&#x26FD; Nearest</button>

@@ -308,6 +308,26 @@ class PlaceNames:
                 uniq.append(r)
         return uniq[:limit]
 
+    def search(self, q, lat, lon, radius_m=SEARCH_M, limit=8, fetch=True, kind="background"):
+        """The map's own towns and villages matching q around (lat, lon), best first:
+        [{name, detail, kind, lat, lon, score, local, distance}]. Reads the divisions layer's cells (labels);
+        fetch: missing cells are fetched with kind (a typing search passes False: only what is on disk)."""
+        import geocode
+        if not geocode.fold(q):
+            return []
+        thresh = max(0.62, geocode.WEAK - 0.18)     # (a local town's name in another spelling: Sulaimani/Sulaymaniyah)
+        out = []
+        for name, tlat, tlon, cls, pop in self.labels(lat, lon, radius_m, limit=LABELS_MAX, fetch=fetch, kind=kind):
+            score = max(geocode.match(q, name), geocode.fuzzy(q, name))
+            if score < thresh:
+                continue
+            dist = float(_dist_km(lat, lon, [tlat], [tlon])[0])
+            detail = " · ".join(v for v in ((cls or "place"), f"{dist:.0f} km") if v)
+            out.append({"name": name, "detail": detail, "kind": "Town", "lat": float(tlat), "lon": float(tlon),
+                        "score": score, "local": True, "distance": dist})
+        out.sort(key=lambda r: (-r["score"], r["distance"], r["name"]))
+        return out[:limit]
+
     def cell(self, key, kind="background"):
         """(towns, areas, borders) of one cell: memory, disk, or fetched and written."""
         with self._lock:
