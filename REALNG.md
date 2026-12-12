@@ -9,6 +9,18 @@ real-world road, building, streaming and engine-patch problems found in play.
 - The upstream contributor rules still apply: deterministic output, complete cache keys,
   Rust for new server kernels, no per-frame mod work, no location-specific code.
 
+## Launch
+
+```sh
+./run_realng.sh              # world server + BeamNG.drive (the usual way)
+./run_realng.sh server       # only the world server; start the game yourself
+./run_realng.sh --no-game    # the server through launcher.py
+```
+
+The script makes the server's venv if it is missing, sets RealNG's switches unless you already
+did, and keeps the mod copy in the game. `BNE_ROAD_BARRIERS=off ./run_realng.sh` (and the other
+variables listed in the script) goes back to the upstream behaviour for one switch.
+
 ## Issue log
 
 ### 1. Buildings are in the right place but not detailed
