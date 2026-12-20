@@ -1910,6 +1910,163 @@ def _signs(m, spec, ring, z_top, mat_idx):
                    [float(SIGN_SHOP_M[0]), float(SIGN_SHOP_M[1]), float(SIGN_OUT), float(SIGN_H)])
 
 
+# Street-level details on near buildings: cloth awnings over shopfronts and projecting balconies on apartment blocks.
+# Both are closed boxes/wedges in the building's own materials (so the tile stays a closed solid and the lite/far mesh
+# stays untouched), deterministic from the seed and the walls doors() found facing the street.
+AWNING_SHARE = 0.72         # share of shopfront bays with an awning (hashed)
+AWNING_DEPTH_M = 1.25       # projection from the wall
+AWNING_DROP_M = 0.42        # fall from the wall to the front edge
+AWNING_VALANCE_M = 0.24     # hanging front edge
+AWNING_BAY_M = 3.6          # average shop bay width
+BALCONY_CLASSES = {"apartments", "residential", "dormitory", "hotel"}
+BALCONY_SHARE = 0.62        # share of apartment bays with a balcony on each upper floor
+BALCONY_DEPTH_M = 1.15
+BALCONY_WIDTH_M = 3.2
+BALCONY_SLAB_M = 0.16
+BALCONY_RAIL_M = 0.95
+BALCONY_MAX_FLOORS = 12
+BALCONY_MAX_BAYS = 5
+
+
+def _face(m, pts, outward, mat):
+    """A quad facing outward (the normal compared with a rough outward vector; reversed when it faces in)."""
+    p0, p1, p2 = np.asarray(pts[0]), np.asarray(pts[1]), np.asarray(pts[2])
+    if float(np.dot(np.cross(p1 - p0, p2 - p0), np.asarray(outward, np.float64))) < 0:
+        pts = pts[::-1]
+    uv = (0.0, 0.0)
+    m.quad(tuple(pts[0]), tuple(pts[1]), tuple(pts[2]), tuple(pts[3]), uv, uv, uv, uv, mat)
+
+
+def _wall_frame(spec, ring):
+    """The wall edge whose outward side gets an awning/balcony: (a, d, out, L, edge) on ring (tile-local), or None."""
+    n = len(ring)
+    if n < 3:
+        return None
+    edges = []
+    if spec.sign is not None:
+        edges.append(int(spec.sign))
+    if spec.street:
+        edges.extend(int(e) for e in spec.street)
+    if spec.door:
+        edges.append(int(spec.door[0]))
+    if spec.front is not None:
+        edges.append(int(spec.front))
+    if not edges:
+        Ls = [float(dnp.hypot(*(ring[(i + 1) % n] - ring[i]))) for i in range(n)]
+        edges = [int(np.argmax(Ls))]
+    edge = edges[0]
+    a = np.asarray(ring[edge], np.float64)
+    b = np.asarray(ring[(edge + 1) % n], np.float64)
+    e = b - a
+    L = float(dnp.hypot(*e))
+    if L < 1.0:
+        return None
+    d = e / L
+    out = np.array([d[1], -d[0]])
+    return a, d, out, L, edge
+
+
+def _ext_box(m, a, d, out, u0, u1, d0, d1, z0, z1, mat):
+    """A closed box in a wall's frame: u along the wall, depth out from it, z up."""
+    if u1 - u0 < 1e-3 or d1 - d0 < 1e-3 or z1 - z0 < 1e-3:
+        return
+
+    def pt(u, dep, z):
+        return (a[0] + d[0] * u + out[0] * dep, a[1] + d[1] * u + out[1] * dep, z)
+
+    out3, d3 = (out[0], out[1], 0.0), (d[0], d[1], 0.0)
+    # outer, inner, +u, -u, top, bottom
+    _face(m, [pt(u0, d1, z0), pt(u1, d1, z0), pt(u1, d1, z1), pt(u0, d1, z1)], out3, mat)
+    _face(m, [pt(u1, d0, z0), pt(u0, d0, z0), pt(u0, d0, z1), pt(u1, d0, z1)], (-out3[0], -out3[1], 0.0), mat)
+    _face(m, [pt(u1, d0, z0), pt(u1, d1, z0), pt(u1, d1, z1), pt(u1, d0, z1)], d3, mat)
+    _face(m, [pt(u0, d1, z0), pt(u0, d0, z0), pt(u0, d0, z1), pt(u0, d1, z1)], (-d3[0], -d3[1], 0.0), mat)
+    _face(m, [pt(u0, d0, z1), pt(u1, d0, z1), pt(u1, d1, z1), pt(u0, d1, z1)], (0.0, 0.0, 1.0), mat)
+    _face(m, [pt(u0, d1, z0), pt(u1, d1, z0), pt(u1, d0, z0), pt(u0, d0, z0)], (0.0, 0.0, -1.0), mat)
+
+
+def _awning(m, a, d, out, u0, u1, z_wall, depth, mat):
+    """A sloped cloth awning projecting from the wall, closed (top, underside, valance, two sides)."""
+    z_out = z_wall - AWNING_DROP_M
+
+    def pt(u, dep, z):
+        return (a[0] + d[0] * u + out[0] * dep, a[1] + d[1] * u + out[1] * dep, z)
+
+    up = (out[0] * 0.4, out[1] * 0.4, 1.0)
+    dn = (out[0] * 0.4, out[1] * 0.4, -1.0)
+    _face(m, [pt(u0, 0.0, z_wall), pt(u1, 0.0, z_wall), pt(u1, depth, z_out), pt(u0, depth, z_out)], up, mat)
+    _face(m, [pt(u0, depth, z_out - AWNING_VALANCE_M), pt(u1, depth, z_out - AWNING_VALANCE_M),
+              pt(u1, 0.0, z_wall - 0.07), pt(u0, 0.0, z_wall - 0.07)], dn, mat)
+    _face(m, [pt(u0, depth, z_out - AWNING_VALANCE_M), pt(u1, depth, z_out - AWNING_VALANCE_M),
+              pt(u1, depth, z_out), pt(u0, depth, z_out)],
+          (out[0], out[1], 0.0), mat)
+    _face(m, [pt(u1, 0.0, z_wall - 0.07), pt(u1, depth, z_out - AWNING_VALANCE_M),
+              pt(u1, depth, z_out), pt(u1, 0.0, z_wall)], (d[0], d[1], 0.0), mat)
+    _face(m, [pt(u0, depth, z_out - AWNING_VALANCE_M), pt(u0, 0.0, z_wall - 0.07),
+              pt(u0, 0.0, z_wall), pt(u0, depth, z_out)], (-d[0], -d[1], 0.0), mat)
+
+
+def _awnings(m, spec, ring, z_top, mat_idx):
+    if spec.sign is None or spec.plain or spec.wall:
+        return
+    frame = _wall_frame(spec, ring)
+    if frame is None:
+        return
+    a, d, out, L, edge = frame
+    if L < 1.6:
+        return
+    n = max(1, min(8, int(round(L / AWNING_BAY_M))))
+    bay = L / n
+    for k in range(n):
+        if _hash01(spec.seed, "awning", edge, k) >= AWNING_SHARE:
+            continue
+        w = min(bay * 0.84, 4.2)
+        u = (k + 0.5) * bay
+        u0, u1 = max(0.15, u - w / 2), min(L - 0.15, u + w / 2)
+        if u1 - u0 < 0.9:
+            continue
+        depth = AWNING_DEPTH_M * (0.85 + 0.3 * _hash01(spec.seed, "awning depth", edge, k))
+        tint = int(_hash01(spec.seed, "awning tint", edge, k) * len(SIGN_TINTS))
+        _awning(m, a, d, out, u0, u1, z_top - SIGN_H - 0.12, depth, mat_idx[f"sign|{tint}"])
+
+
+def _balconies(m, spec, ring, gmin, gmax, mat_idx, lite=False):
+    if lite or spec.plain or spec.roof != "flat" or spec.cls not in BALCONY_CLASSES or spec.floors < 2             or spec.floors > BALCONY_MAX_FLOORS or spec.wall:
+        return
+    frame = _wall_frame(spec, ring)
+    if frame is None:
+        return
+    a, d, out, L, edge = frame
+    if L < 3.0:
+        return
+    n = max(1, min(BALCONY_MAX_BAYS, int(L / (BALCONY_WIDTH_M + 1.4))))
+    bay = L / n
+    slab_mat = mat_idx["bne_bld_fac_grey"]
+    rail_mat = mat_idx[spec.facade]
+    z_base = base_z(spec, gmin, gmax) + float(spec.min_h or 0.0)
+    nf = min(int(spec.floors), BALCONY_MAX_FLOORS)
+    for floor in range(1, nf):
+        z_floor = z_base + floor * spec.floor_h
+        for k in range(n):
+            if _hash01(spec.seed, "balcony", edge, floor, k) >= BALCONY_SHARE:
+                continue
+            w = min(BALCONY_WIDTH_M * (0.8 + 0.35 * _hash01(spec.seed, "balcony w", k)), bay * 0.82)
+            if w < 1.6:
+                continue
+            u = (k + 0.5) * bay
+            u0, u1 = max(0.1, u - w / 2), min(L - 0.1, u + w / 2)
+            if u1 - u0 < 1.4:
+                continue
+            depth = BALCONY_DEPTH_M * (0.9 + 0.2 * _hash01(spec.seed, "balcony d", k))
+            z_slab0 = z_floor + 0.03
+            z_slab1 = z_slab0 + BALCONY_SLAB_M
+            _ext_box(m, a, d, out, u0, u1, 0.0, depth, z_slab0, z_slab1, slab_mat)
+            z_rail1 = z_slab1 + BALCONY_RAIL_M
+            t = 0.08
+            _ext_box(m, a, d, out, u0, u1, depth - t, depth, z_slab1, z_rail1, rail_mat)
+            _ext_box(m, a, d, out, u0, u0 + t, 0.0, depth, z_slab1, z_rail1, rail_mat)
+            _ext_box(m, a, d, out, u1 - t, u1, 0.0, depth, z_slab1, z_rail1, rail_mat)
+
+
 PORCH_DEPTH_M = 2.2
 PORCH_H_M = 2.7             # the porch roof's underside above the floor
 PORCH_DECK_M = 0.35         # the deck's top above the ground
@@ -3419,6 +3576,8 @@ def build(specs_and_ground, lite=False):
         if mh > 0.5:                                  # a part standing on another / over a street: its underside
             _bld.bld_lid(m, np.asarray(ring, np.float64), float(z0), None, True, mat_idx[spec.facade])
         _roof(m, spec, ring, z_eave, mat_idx, lite)
+        if not lite and not spec.holes and mh <= 0.5:
+            _balconies(m, spec, ring, gmin, gmax, mat_idx, lite)
         if spec.roof == "flat" and not spec.plain and spec.floors <= 6 and not lite:
             _cornice(m, spec, ring, z_eave, mat_idx)
         if not lite and not spec.holes:               # (roof clutter scattered over a yard would float)
@@ -3435,6 +3594,7 @@ def build(specs_and_ground, lite=False):
             else:
                 z_top = z_eave - (spec.floors - 1) * spec.floor_h if spec.floors > 1 else z_eave
             _signs(m, spec, ring, z_top, mat_idx)
+            _awnings(m, spec, ring, z_top, mat_idx)
     if m.n == 0:
         return None
     P, UV, T, M, C = m.arrays()
