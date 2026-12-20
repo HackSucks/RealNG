@@ -35,7 +35,7 @@ to ~1.6 km, packs past ~1 km draw sky-style walls, and the skyline past ~4.8 km 
 detail problem.
 
 **Done in RealNG:** far packs use the lite mesh (`BNE_FARPACK_STYLE=lite`) and the near detailed
-mesh is kept farther out (`BNE_BLD_LOD_PX=1600` instead of 2700). **Next:** add skyline windows
+mesh is kept farther out (`BNE_BLD_LOD_PX=1200` instead of 2700). **Next:** add skyline windows
 and simple roofs, then check it at the reported place. A screenshot or the in-game
 building-distance/object-detail settings are still needed to tune the LOD.
 
@@ -157,6 +157,17 @@ Existing building-part handling still draws structures that already have detaile
 **Next:** more real-world facade detail and mapped signage for ordinary buildings, plus more
 landmarks as their OSM footprints allow.
 
+### 9. Billboards exist only in southern California
+
+**Finding:** Overture has no billboard class, so `server/billboardsource.py` reads a bundled OSM extract
+(`server/data/billboards.npz`, 445 points, all southern California). Anywhere else there are none.
+
+**Done in RealNG:** `tools/build_billboards.py` pulls `advertising=billboard` nodes and ways for any
+bounding box from Overpass and merges them into the extract (deterministic, de-duplicated, sorted by
+latitude as `billboardsource` expects; a way keeps its centre and a negative id). Offline use:
+`--from-json` with a saved reply. Run it for the places you drive, then clear the tile cache so already
+built tiles pick the boards up. **Next:** a poster/ad texture set (the one mesh is the drag-strip board).
+
 ## RealNG defaults
 
 The normal entry points (`start.py`, `launcher.py`) now set these before the server starts,
@@ -168,7 +179,7 @@ unless the player set them by hand:
 | `BNE_NODE_MARKINGS` | `on` | mapped stop / give-way / zebra paint at the same OSM nodes |
 | `BNE_FARPACK_STYLE` | `lite` | far building packs use the lite mesh (windows, roofs, porches) instead of flat sky boxes |
 | `BNE_STREET_NAMES` | `on` | street-name blades at junctions in every country (new, `server/streetnames.py`) |
-| `BNE_BLD_LOD_PX` | `1600` | near building meshes keep windows/porches/roof detail farther out (upstream 2700) |
+| `BNE_BLD_LOD_PX` | `1200` | near building meshes keep windows/porches/roof detail farther out (upstream 2700) |
 | `BNE_UNDER_WALLS` | `on` | an underpass dip is re-cut as a full-depth trench with retaining walls |
 
 These are the same switches the upstream settings page exposes (the first two only by
