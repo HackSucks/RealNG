@@ -373,59 +373,53 @@ struct tk_targets {
     uintptr_t create, loader, request_delete, destroy_self, ret_cached, ret_packed;
     uintptr_t *slots[MAX_SLOTS];
     int nslots;
+    const char *set;
 };
-
-static const char *found_once(const struct bnge_main *m, const struct bnge_sig *s, uintptr_t *at, char *why, size_t n) {
-    int k = bnge_sig_find(m, s, at);
-    if (k == 1) return NULL;
-    snprintf(why, n, "%s: %d matches of its code", s->name, k);
-    return why;
-}
 
 static const char *tk_locate_set(const struct bnge_main *m, const struct bnge_sig *create,
                                  const struct bnge_sig *loader, const struct bnge_sig *request,
                                  const struct bnge_sig *destroy, struct tk_targets *t, char *why, size_t n) {
     memset(t, 0, sizeof *t);
-    if (found_once(m, create, &t->create, why, n) || found_once(m, loader, &t->loader, why, n) ||
-        found_once(m, destroy, &t->destroy_self, why, n)) return why;
+    if (bnge_found_once(m, create, &t->create, why, n) || bnge_found_once(m, loader, &t->loader, why, n) ||
+        bnge_found_once(m, destroy, &t->destroy_self, why, n)) return why;
     t->request_delete = bnge_rel_target(t->destroy_self, DESTROY_REQ_REL);
     if (!bnge_mapped(m, t->request_delete - m->base, request->len, PF_X) ||
         !bnge_sig_at(request, (const unsigned char *)t->request_delete))
-        return "requestDeleteTexture (destroySelf's call) differs";
+        return bnge_refuse(why, n, "requestDeleteTexture (destroySelf's call) differs");
     uintptr_t c = t->loader + SITE_CACHED_OFF, p = t->loader + SITE_PACKED_OFF;
     if (memcmp((const void *)(c + 7), SITE_CACHED_TAIL, 8) != 0 || memcmp((const void *)(p + 7), SITE_PACKED_TAIL, 8) != 0)
-        return "the pack loader's calls differ";
+        return bnge_refuse(why, n, "the pack loader's calls differ");
     if (bnge_rel_target(c, SITE_DISP, 7) != bnge_rel_target(p, SITE_DISP, 7))
-        return "the pack loader's two calls use different profiles";
+        return bnge_refuse(why, n, "the pack loader's two calls use different profiles");
     t->ret_cached = c + SITE_CALL_LEN;
     t->ret_packed = p + SITE_CALL_LEN;
     // the vtable slots: aligned words of the relocated read-only data (RELRO: .data.rel.ro) equal to createTexture
     for (uintptr_t a = (m->relro_start + 7) & ~(uintptr_t)7; a + 8 <= m->relro_end; a += 8) {
         if (*(const uintptr_t *)a != t->create) continue;
-        if (t->nslots == MAX_SLOTS) return "createTexture is referenced from too many places";
+        if (t->nslots == MAX_SLOTS) return bnge_refuse(why, n, "createTexture is referenced from too many places");
         t->slots[t->nslots++] = (uintptr_t *)a;
     }
-    if (t->nslots == 0) return "no vtable holds createTexture";
+    if (t->nslots == 0) return bnge_refuse(why, n, "no vtable holds createTexture");
     return NULL;
 }
 
-static const char *tk_locate(const struct bnge_main *m, struct tk_targets *t, const char **set,
-                             char *why, size_t n) {
-    char why1[144];
+static const char *tk_locate(const struct bnge_main *m, struct tk_targets *t, char *why, size_t n) {
+    char why1[200], why2[200];
     if (!tk_locate_set(m, &tk_create, &tk_loader, &tk_request_delete, &tk_destroy_self, t, why1, sizeof why1)) {
-        *set = "0.40.6";
+        t->set = "0.40.6";
         return NULL;
     }
-    char why2[144];
+    if (!strstr(why1, "matches of its code"))       // its functions were found; a later consistency check failed
+        return bnge_refuse(why, n, why1);
     if (!tk_locate_set(m, &tk_create_0401, &tk_loader_0401, &tk_request_delete_0401, &tk_destroy_self_0401,
                        t, why2, sizeof why2)) {
-        *set = "0.40.1";
+        t->set = "0.40.1";
         return NULL;
     }
-    snprintf(why, n, "0.40.6: %s; 0.40.1: %s", why1, why2);
-    return why;
+    char detail[440];
+    snprintf(detail, sizeof detail, "0.40.6: %s; 0.40.1: %s", why1, why2);
+    return bnge_refuse(why, n, detail);
 }
-
 #ifndef BNGE_SIGTEST
 __attribute__((constructor)) static void bngearth_texkeep(void) {
     if (!bnge_is_main_game()) return;
@@ -441,11 +435,12 @@ __attribute__((constructor)) static void bngearth_texkeep(void) {
     bnge_find_main(&m);
     if (!m.seen) { bnge_report_sticky(TAG, STATUS_FILE, "not applied: the game's code was not found"); return; }
     char why[320], msg[480], build[48];
-    const char *set = "";
     bnge_build_id(build, sizeof build);
     struct tk_targets t;
-    if (tk_locate(&m, &t, &set, why, sizeof why)) {
-        snprintf(msg, sizeof msg, "not applied: another game build (%s; build id %s); stock", why, build);
+    why[0] = 0;
+    const char *refused = tk_locate(&m, &t, why, sizeof why);     // (NULL or why, written: bnge_refuse)
+    if (refused) {
+        snprintf(msg, sizeof msg, "not applied: another game build (%s; build id %s); stock", refused, build);
         bnge_report_sticky(TAG, STATUS_FILE, msg);
         return;
     }
@@ -457,7 +452,7 @@ __attribute__((constructor)) static void bngearth_texkeep(void) {
     g_ret_packed = t.ret_packed;
     snprintf(g_found, sizeof g_found, "found by signature: createTexture %#lx, pack loader %#lx, %d vtable slots; "
              "build id %s; signature set %s",
-             (unsigned long)(t.create - m.base), (unsigned long)(t.loader - m.base), t.nslots, build, set);
+             (unsigned long)(t.create - m.base), (unsigned long)(t.loader - m.base), t.nslots, build, t.set ? t.set : "?");
     g_dry = getenv("BNGEARTH_TEXKEEP_DRY") && strcmp(getenv("BNGEARTH_TEXKEEP_DRY"), "0") && *getenv("BNGEARTH_TEXKEEP_DRY");
     g_log = getenv("BNGEARTH_TEXKEEP_LOG") && strcmp(getenv("BNGEARTH_TEXKEEP_LOG"), "0") && *getenv("BNGEARTH_TEXKEEP_LOG");
 
