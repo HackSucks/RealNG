@@ -2524,11 +2524,14 @@ def _tile_parts(mark, frame, tile, zoom, g, buildings, left_hand, mph, gas_stati
                 raise
             except Exception as ex:
                 log.warning("rail props: tile %s_%s: %s: %s", tx, ty, type(ex).__name__, ex)
-        if drive is not None and drive.get("infra"):    # (BNE_ROAD_BARRIERS: the mapped gates, bollards ...)
-            try:
+        import communitygates
+        if (drive is not None and drive.get("infra")) or communitygates.ON:    # (BNE_ROAD_BARRIERS: the mapped gates,
+            try:                                                                # bollards ...; BNE_COMMUNITY_GATES)
                 import drivefeat
                 rcells = [cell_fn(k) for k in near_cells]
-                props.extend(drivefeat.barrier_rows(frame, box, drive["infra"], near_roads, elev,
+                infra = list((drive or {}).get("infra") or [])
+                infra += communitygates.gate_points(_s.md, frame, near_cells, near_roads, infra)
+                props.extend(drivefeat.barrier_rows(frame, box, infra, near_roads, elev,
                                                     drivefeat.routed_of(rcells)))
             except fast.NativeMissing:
                 raise

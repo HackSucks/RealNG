@@ -33,6 +33,7 @@ REALNG_ENV = {
     "BNE_STREET_NAMES": "on",
     "BNE_BLD_LOD_PX": "1200",       # near building meshes keep their detail farther out (upstream: 2700; 1600 first, 1200 after)
     "BNE_UNDER_WALLS": "on",        # an underpass dip gets its full-depth retaining walls, not a bare trough
+    "BNE_COMMUNITY_GATES": "names",  # lift gates at gated residential areas' road entrances (tagged, or named compound/heights ...)
 }
 
 

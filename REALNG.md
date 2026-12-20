@@ -181,6 +181,7 @@ unless the player set them by hand:
 | `BNE_STREET_NAMES` | `on` | street-name blades at junctions in every country (new, `server/streetnames.py`) |
 | `BNE_BLD_LOD_PX` | `1200` | near building meshes keep windows/porches/roof detail farther out (upstream 2700) |
 | `BNE_UNDER_WALLS` | `on` | an underpass dip is re-cut as a full-depth trench with retaining walls |
+| `BNE_COMMUNITY_GATES` | `names` | open lift gates where a road enters a gated residential area (`server/communitygates.py`) |
 
 These are the same switches the upstream settings page exposes (the first two only by
 environment today). They are in the plan/tile cache keys, so the first start after switching
