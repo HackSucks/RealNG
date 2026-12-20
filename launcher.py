@@ -61,7 +61,7 @@ REALNG_ENV = {
     "BNE_NODE_MARKINGS": "on",      # mapped stop / give-way / zebra paint
     "BNE_FARPACK_STYLE": "lite",    # the lite far-building mesh (windows, roofs, porches) instead of flat sky boxes
     "BNE_STREET_NAMES": "on",       # street-name blades at junctions, every country
-    "BNE_BLD_LOD_PX": "1600",       # near building meshes keep their detail farther out (upstream: 2700)
+    "BNE_BLD_LOD_PX": "1200",       # near building meshes keep their detail farther out (upstream: 2700; 1600 first, 1200 after)
     "BNE_UNDER_WALLS": "on",        # an underpass dip gets its full-depth retaining walls, not a bare trough
 }
 
