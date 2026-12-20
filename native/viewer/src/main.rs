@@ -1,4 +1,4 @@
-//! BeamNG.Earth viewer (docs/VIEWER.md): a browser view of exactly the files earthd sends the game.
+//! RealNG viewer (docs/VIEWER.md): a browser view of exactly the files earthd sends the game.
 //!
 //! The program is one more client of earthd (protocol 4, 127.0.0.1:47613), never a second
 //! generator: the page speaks the mod's protocol through `/ws` (bridged to earthd's framed TCP,

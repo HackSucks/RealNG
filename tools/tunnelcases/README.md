@@ -99,7 +99,7 @@ Where the maintainer's T1 rules expect something else than the prototype:
 - Map data: Overture roads release 2026-11-18.0 in the scratch cache, OSM tags from the Layercake pin
   `adeb3f6b276284a74b0a2d75f2160714-5555` (the decode-time tag join).
 - The extraction tools are not in this folder: they need the prototype (`BNE_TUNNEL_AS_MAPPED`), which is not on
-  dev. They are on the fork's branch `tunnels-as-mapped` (Tachy/BeamNG.Earth, `tools/tunnelcases/extract/`):
+  dev. They are on the fork's branch `tunnels-as-mapped` (Tachy/RealNG, `tools/tunnelcases/extract/`):
 - `extract/capture.py PLACE LAT LON R OUT.pkl`: runs `tools/tunnelscan.py`'s scan at the place with hooks on
   `roads.TunnelProfiles` (sections, boxes, mouths, pins), `roads.retaining_walls` and the tube rows; samples the
   ground with the scan's own readers. One place at a time, `BNE_TUNNEL_AS_MAPPED=on`, an explicit scratch cache

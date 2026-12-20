@@ -1,6 +1,6 @@
 # wxrelay
 
-Offline replay for BeamNG.Earth radar r1. The crate header in [src/lib.rs](src/lib.rs) lists the Rust entry points.
+Offline replay for RealNG radar r1. The crate header in [src/lib.rs](src/lib.rs) lists the Rust entry points.
 
 ```sh
 wxrelay replay <recording-dir> <output-dir> --unsigned

@@ -201,7 +201,7 @@ class _Stream:
         import osmium
         if self.src.startswith(("http://", "https://", "file://")):
             import subprocess
-            self.proc = subprocess.Popen(["curl", "-sfL", "--retry", "5", "-A", "BeamNG.Earth building colours build",
+            self.proc = subprocess.Popen(["curl", "-sfL", "--retry", "5", "-A", "RealNG building colours build",
                                           self.src], stdout=subprocess.PIPE)
             return osmium.io.File(f"/proc/self/fd/{self.proc.stdout.fileno()}", "pbf")
         if self.src == "-":
@@ -415,7 +415,7 @@ def build_rows(keys, fac, roof, bb, out, source, bbox=None, unread=None, log=pri
         log("not read: " + ", ".join(f"{v!r} {n:,}" for v, n in sorted(unread.items(), key=lambda t: (-t[1], t[0]))
                                      [:UNREAD_LOGGED]))
     return by.write_build(tiles, _encode_packed, out, z=z, part_bytes=part_bytes, bbox=bbox, prefix="osmcolours",
-                          title="BeamNG.Earth OSM building colours", fmt=f"obc{FORMAT}", fmt_num=FORMAT,
+                          title="RealNG OSM building colours", fmt=f"obc{FORMAT}", fmt_num=FORMAT,
                           source=source, source_etag=None, log=log, t0=t0,
                           extra={"facade": int((fac >= 0).sum()), "roof": int((roof >= 0).sum()),
                                  "unread": int(sum(unread.values()))})

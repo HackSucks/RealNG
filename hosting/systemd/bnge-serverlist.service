@@ -1,9 +1,9 @@
-# BeamNG.Earth collector (native/serverlist): server list, anonymous telemetry, player reports and the aerial
+# RealNG collector (native/serverlist): server list, anonymous telemetry, player reports and the aerial
 # on-demand front door. A systemd USER unit: copy it to ~/.config/systemd/user/ (hosting/deploy_serverlist.sh does
 # that when the file is missing) and run `sudo loginctl enable-linger <user>` once, so it starts at boot without a
 # login. Settings live in drop-ins under bnge-serverlist.service.d/, which the deploy script rewrites on every run.
 [Unit]
-Description=BeamNG.Earth collector (server list, telemetry, reports, aerial requests)
+Description=RealNG collector (server list, telemetry, reports, aerial requests)
 After=network-online.target
 Wants=network-online.target
 

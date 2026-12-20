@@ -1,4 +1,4 @@
-"""BNWT: our own prebaked z14 input tiles ("BeamNG.Earth world input tile"; research
+"""BNWT: our own prebaked z14 input tiles ("RealNG world input tile"; research
 .claude/work/expo-input-tiles-2026-11-12.md), read in place of the sources' own reads for the layers an archive holds
 (ARCHIVES): the base theme (water, land use, infrastructure: ~10 MB parquet row groups, a rural place fetched 33.8 MB
 of them for 37 KB of content), transportation (roads, connectors, route numbers), buildings (and their parts), places.

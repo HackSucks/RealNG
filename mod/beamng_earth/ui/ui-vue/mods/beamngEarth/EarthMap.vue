@@ -866,7 +866,7 @@ function loadHighways() {
     hw.value = { interstates: d.interstates, iBoxes: mm.lineBoxes(d.interstates), iNorm: mm.normLines(d.interstates),
                  us: d.us, usBoxes: mm.lineBoxes(d.us), usNorm: mm.normLines(d.us),
                  shields: d.shields, shieldNorm: mm.normPoints(d.shields) }
-  }).catch(e => console.error("BeamNG.Earth: the Highways layer failed to load", e))
+  }).catch(e => console.error("RealNG: the Highways layer failed to load", e))
     .finally(() => { hwLoading = false })
 }
 watch(highwaysOn, on => { if (on) loadHighways() }, { immediate: true })

@@ -51,20 +51,20 @@ class Download(unittest.TestCase):
         blob = b"MZ fake launcher"
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.object(bmplaunch, "_get", self.fake_get(blob, hashlib.sha256(blob).hexdigest())):
-            p = bmplaunch.download(d, "BeamNG.Earth/test", say=lambda m: None)
+            p = bmplaunch.download(d, "RealNG/test", say=lambda m: None)
             self.assertEqual(p, os.path.join(d, "beammp", bmplaunch.EXE))
             self.assertEqual(Path(p).read_bytes(), blob)
 
     def test_checksum_mismatch_keeps_nothing(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(bmplaunch, "_get", self.fake_get(b"x", "0" * 64)):
-            self.assertIsNone(bmplaunch.download(d, "BeamNG.Earth/test", say=lambda m: None))
+            self.assertIsNone(bmplaunch.download(d, "RealNG/test", say=lambda m: None))
             self.assertFalse(os.path.exists(os.path.join(d, "beammp", bmplaunch.EXE)))
 
     def test_no_network(self):
         def boom(*a, **k):
             raise OSError("offline")
         with tempfile.TemporaryDirectory() as d, mock.patch.object(bmplaunch, "_get", boom):
-            self.assertIsNone(bmplaunch.download(d, "BeamNG.Earth/test", say=lambda m: None))
+            self.assertIsNone(bmplaunch.download(d, "RealNG/test", say=lambda m: None))
 
 
 class LinuxBuild(unittest.TestCase):
@@ -108,7 +108,7 @@ class LinuxBuild(unittest.TestCase):
                 returncode, stdout, stderr = 0, "", ""
             return R()
         with tempfile.TemporaryDirectory() as d, mock.patch.object(bmplaunch, "_get", self.fake_get(urls)):
-            p = bmplaunch.build_linux(d, "BeamNG.Earth/test", say=lambda m: None, run=run, tool="/usr/bin/podman")
+            p = bmplaunch.build_linux(d, "RealNG/test", say=lambda m: None, run=run, tool="/usr/bin/podman")
             self.assertEqual(Path(p).read_bytes(), b"\x7fELF built")
             self.assertTrue(os.access(p, os.X_OK))
             self.assertEqual(cmds[0][:3], ["/usr/bin/podman", "run", "--rm"])
@@ -124,7 +124,7 @@ class LinuxBuild(unittest.TestCase):
             return R()
         said = []
         with tempfile.TemporaryDirectory() as d, mock.patch.object(bmplaunch, "_get", self.fake_get([])):
-            self.assertIsNone(bmplaunch.build_linux(d, "BeamNG.Earth/test", say=said.append, run=run, tool="podman"))
+            self.assertIsNone(bmplaunch.build_linux(d, "RealNG/test", say=said.append, run=run, tool="podman"))
             self.assertFalse(os.path.exists(os.path.join(d, "beammp", bmplaunch.EXE)))
             self.assertIn("Error 1", said[-1])
 
@@ -132,7 +132,7 @@ class LinuxBuild(unittest.TestCase):
         said = []
         with tempfile.TemporaryDirectory() as d:
             with mock.patch.object(bmplaunch, "container_tool", lambda: None):
-                self.assertIsNone(bmplaunch.build_linux(d, "BeamNG.Earth/test", say=said.append))
+                self.assertIsNone(bmplaunch.build_linux(d, "RealNG/test", say=said.append))
         self.assertIn("podman or docker", said[0])
 
     @unittest.skipIf(bmplaunch.IS_WIN, "Linux launcher discovery")
@@ -200,7 +200,7 @@ class ChildEnv(unittest.TestCase):
 
 
 class OnLaunch(unittest.TestCase):
-    """The mod's setting "Start BeamMP with BeamNG.Earth" (beammpOnLaunch in settings/beamngEarth.json)."""
+    """The mod's setting "Start BeamMP with RealNG" (beammpOnLaunch in settings/beamngEarth.json)."""
     def test_setting(self):
         with tempfile.TemporaryDirectory() as user, tempfile.TemporaryDirectory() as data:
             self.assertTrue(bmplaunch.on_launch(user, data), "on by default")
@@ -350,7 +350,7 @@ class ProcessCleanup(unittest.TestCase):
 
 
 class StopTiedTest(unittest.TestCase):
-    """GitHub #727: BeamMP's launcher kept running after BeamNG.Earth closed. Windows: stopped with its process tree
+    """GitHub #727: BeamMP's launcher kept running after RealNG closed. Windows: stopped with its process tree
     (taskkill /T), and tied to the app by a job object; a job that can't be made never stops the start."""
 
     def test_windows_stop_kills_the_tree(self):

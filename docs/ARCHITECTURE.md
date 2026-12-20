@@ -1,4 +1,4 @@
-# BeamNG.Earth — Architecture (v1 design)
+# RealNG — Architecture (v1 design)
 
 Target: BeamNG.drive 0.39.4 (native Linux, Vulkan). Research date 2026-10-09.
 Raw research + adversarial verification: `docs/research/2026-10-09-research-raw.json`.
@@ -621,8 +621,8 @@ in 2026-10-10-weather-probe-results.md.
   additive (no protocol bump) and in the agreement table. Fixtures: Baltimore and Whitney, recorded
   2026-10-10.
 - **Mod** `beamngEarth/weather.lua`, its own extension `beamngEarth_weather`
-  (`scripts/beamng_earth_weather/modScript.lua`; core.lua only forwards the message; the BeamNG.Earth
-  window shows a one-line summary). In the BeamNG.Earth level only. Every value approaches its target
+  (`scripts/beamng_earth_weather/modScript.lua`; core.lua only forwards the message; the RealNG
+  window shows a one-line summary). In the RealNG level only. Every value approaches its target
   exponentially (95 % in 60 s), written at 2 Hz (ground wind 1 Hz) and only when it changed, through
   core_environment (the pause menu shows the real values): coverage from max(low, mid) through
   `COVERAGE_CURVE` (probe rows to 19 %, guesses above, retune there), cirrus from high cloud (density
@@ -662,7 +662,7 @@ in 2026-10-10-weather-probe-results.md.
   time, put back as it closes; `onBeforeBigMapActivated` / `onDeactivateBigMapCallback` + 2 s) pause
   it and their changes are not edits. Gravity is its own setting: a gravity change by the game (the
   menu's presets) is kept until `setMode('real')`, as before, and does not switch the weather.
-  sky.lua does the same for the time: in the BeamNG.Earth level, after its own 20 s level-start
+  sky.lua does the same for the time: in the RealNG level, after its own 20 s level-start
   grace, outside missions and the big map, a `time` more than 0.002 day (~3 min) off both the
   TimeOfDay and the real clock, another date, `play = false`, a day length other than 86400 s or
   another UTC offset (`sky.timeChanges`) switches the sky to manual (saved as `skyMode`, one toast).
@@ -811,7 +811,7 @@ in 2026-10-10-weather-probe-results.md.
   log). Off by default; off = no per-frame work. Tiles come from `tileindex.lua`, kept current by
   `farfield.setWatcher` only while the tools are on.
 - `settings.lua` (extension `beamngEarth_settings`) + `ui/ui-vue/mods/beamngEarth/` (index.js,
-  EarthSettings.vue): a "BeamNG.Earth" button in the pause menu's Mods tab, values in
+  EarthSettings.vue): a "RealNG" button in the pause menu's Mods tab, values in
   `/settings/beamngEarth.json`, defaults = today's behaviour. With the page, the imgui window is a
   compact HUD hidden at level start (setting "Status HUD").
 - Tests: `mod/tests/test_dev.lua`, `mod/tests/test_settings.lua`. The Vue files are checked
@@ -906,7 +906,7 @@ over to AWS, a 400 wrote a permanent `.404` marker, and the User-Agent lived in 
   (`kind = 'start'`, from `onLevelStart` or the first hello); newest first, an older one within 200 m
   goes (its name stays when the new one has none), at most 10. A refused teleport (no server,
   invalid lat/lon) is not recorded. The recording is a pcall: a file problem never stops a teleport.
-- Go (`places.goTo`): only with `beamngEarth_core` loaded, the server connected and the BeamNG.Earth level
+- Go (`places.goTo`): only with `beamngEarth_core` loaded, the server connected and the RealNG level
   loaded (`_state().inOurLevel`) and the ground where the player is in (`groundReady`: no teleport under way, set
   down, no drop hold; never for good: a failed teleport waiting to be asked again, or one unanswered for
   `GO_WAIT_MAX_S`, lets another place be asked), else the reason (the page shows it and disables Go); then

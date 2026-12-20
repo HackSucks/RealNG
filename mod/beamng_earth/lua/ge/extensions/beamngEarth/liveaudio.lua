@@ -1,4 +1,4 @@
--- BeamNG.Earth: live weather sounds (the user, 2026-11-25: "You can have a setting switch between live and pre-recorded").
+-- RealNG: live weather sounds (the user, 2026-11-25: "You can have a setting switch between live and pre-recorded").
 --
 -- With the Weather page's "Weather sounds: Live" the world server plays the rain and the thunder itself (native/
 -- weathersynth, out of the default audio device, server/liveaudio.py), from what this module tells it: the

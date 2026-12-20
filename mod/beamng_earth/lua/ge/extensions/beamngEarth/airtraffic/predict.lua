@@ -1,4 +1,4 @@
--- From devo343's Live Air Traffic add-on (with permission; CREDITS.md), moved into BeamNG.Earth for the native
+-- From devo343's Live Air Traffic add-on (with permission; CREDITS.md), moved into RealNG for the native
 -- live air traffic (beamngEarth/airtraffic.lua).
 -- Live Air Traffic: the pure parts (no engine calls), so they can be tested outside the game.
 --   classify(type, category)   what class of aircraft it is (its sounds and behaviour)
@@ -279,7 +279,7 @@ function M.contrailAltFt(tempC)
   return math.max(24000, math.min(34000, h))
 end
 
--- Contrails from the real weather (BeamNG.Earth's): the Schmidt-Appleman criterion (Schumann 1996) for the level
+-- Contrails from the real weather (RealNG's): the Schmidt-Appleman criterion (Schumann 1996) for the level
 -- where a jet's exhaust first freezes, with the standard atmosphere's temperature and pressure from the weather's
 -- sea-level temperature and surface pressure, and a humidity aloft guessed from the high cloud (cirrus means moist
 -- air up there). The threshold at liquid saturation:

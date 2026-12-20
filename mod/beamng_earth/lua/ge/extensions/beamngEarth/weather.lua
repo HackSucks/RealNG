@@ -1,4 +1,4 @@
--- BeamNG.Earth: real weather at the player. GE extension 'beamngEarth_weather' (loaded by
+-- RealNG: real weather at the player. GE extension 'beamngEarth_weather' (loaded by
 -- scripts/beamng_earth_weather/modScript.lua). docs/research/2026-10-10-real-weather.md §4.2, measured
 -- facts in docs/research/2026-10-10-weather-probe-results.md.
 --
@@ -28,7 +28,7 @@
 -- until the first message (or with a server without it). Changes are written in steps of at most
 -- GRAVITY_STEP per check, so a new value is approached smoothly. A gravity change by anyone else
 -- (the menu's presets) is kept until setMode('real') (S.gravityOverride); it does not touch the mode.
--- Everything runs in the BeamNG.Earth level only.
+-- Everything runs in the RealNG level only.
 --
 -- Modes (the settings' Weather page; the weather plan 2026-11-24, phase A): 'real' (the default) = drive the real
 -- weather (each of its clouds, fog, wind and rain/snow can be left out: setRealParts, they then stay as on a clear
@@ -1041,7 +1041,7 @@ end
 local function notify(text, key)
   log('W', 'beamngEarth', 'weather: ' .. text)
   local gh = rawget(_G, 'guihooks')
-  if gh and gh.trigger then pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = i18n.literal(i18n.t('weather.menu.title', nil, 'BeamNG.Earth weather')), msg = i18n.literal(i18n.t(key, nil, text)) }) end
+  if gh and gh.trigger then pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = i18n.literal(i18n.t('weather.menu.title', nil, 'RealNG weather')), msg = i18n.literal(i18n.t(key, nil, text)) }) end
 end
 
 local function levelInfo()
@@ -1815,7 +1815,7 @@ local function switchToManual()
   log('I', 'beamngEarth', 'weather: the change came from' .. tostring(p.by))
   notify('Weather set to Off because it was changed'
     .. (p.bwm and ' (BWM_Weather is changing the weather: set it to Clear with automatic weather off to keep real weather)' or '')
-    .. '. Choose Real or a preset on the Weather page of the BeamNG.Earth settings (or Weather in the radial menu) to go back.',
+    .. '. Choose Real or a preset on the Weather page of the RealNG settings (or Weather in the radial menu) to go back.',
     p.bwm and 'weather.menu.changedByBwm' or 'weather.menu.changedExternally')
 end
 
@@ -2436,7 +2436,7 @@ local function choose(id, label)
   if gh and gh.trigger then
     local fallback = 'Weather: ' .. label .. (preset and ' (the server sets the weather in this session)' or '')
     local key = preset and 'weather.menu.serverChoice' or 'weather.menu.choice'
-    pcall(gh.trigger, 'toastrMsg', { type = 'info', title = i18n.literal(i18n.t('weather.menu.title', nil, 'BeamNG.Earth weather')),
+    pcall(gh.trigger, 'toastrMsg', { type = 'info', title = i18n.literal(i18n.t('weather.menu.title', nil, 'RealNG weather')),
       msg = i18n.literal(i18n.t(key, { weather = label }, fallback)) })
   end
 end
@@ -2453,7 +2453,7 @@ function M.onQuickAccessLoaded()
   qa.addEntry({ level = M.RADIAL_PARENT, uniqueID = 'beamngEarthWeatherRing', generator = function(entries)
     if not S.inOurLevel then return end
     table.insert(entries, { title = i18n.t('settings.item.weatherMode.name', nil, 'Weather'), icon = 'weather', ['goto'] = M.RADIAL_LEVEL, uniqueID = 'beamngEarthWeather',
-      categoryOrder = 25, desc = i18n.t('weather.menu.description', nil, 'BeamNG.Earth: real weather, a preset or off') })
+      categoryOrder = 25, desc = i18n.t('weather.menu.description', nil, 'RealNG: real weather, a preset or off') })
   end })
   qa.addEntry({ level = M.RADIAL_LEVEL, uniqueID = 'beamngEarthWeatherChoices', generator = function(entries)
     if not S.inOurLevel then return end
@@ -2466,7 +2466,7 @@ function M.onQuickAccessLoaded()
   end })
 end
 
--- One line for the BeamNG.Earth window (the weather shown, and where it comes from).
+-- One line for the RealNG window (the weather shown, and where it comes from).
 local function sourceText()
   if mode == 'manual' then
     if S.switched then return i18n.t('weather.source.changed', nil, 'off, changed in the game') end

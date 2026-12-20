@@ -1,4 +1,4 @@
-// BeamNG.Earth status bar as a UI app (lua/ge/extensions/beamngEarth/hudapps.lua): street | place, the loading line under it.
+// RealNG status bar as a UI app (lua/ge/extensions/beamngEarth/hudapps.lua): street | place, the loading line under it.
 // A line longer than the app wraps onto more lines, breaking only after a separator (" | ", " · "), and the box grows
 // downward with it (the user, 2026-11-12: "the loading bar gets cut off when to much text is shown": a long loading
 // line ended in "..." at the app's width, losing the parts after it).

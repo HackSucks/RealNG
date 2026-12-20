@@ -39,7 +39,7 @@ local side = vec3(d.y, -d.x, 0)                 -- the row runs across the car's
 local yaw = math.atan2(d.y, d.x)
 local rot = quatFromEuler(0, 0, yaw)
 local ids = {}
-local station = { id = 'bne_ev_probe', name = 'EV probe', description = 'BeamNG.Earth EV probe',
+local station = { id = 'bne_ev_probe', name = 'EV probe', description = 'RealNG EV probe',
   energyTypes = { 'electricEnergy' }, pumps = {} }
 r.shapes = {}
 for i, shape in ipairs(SHAPES) do

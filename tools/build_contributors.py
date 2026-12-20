@@ -17,7 +17,7 @@ import re
 import subprocess
 import sys
 
-REPO = "TecnaGamer/BeamNG.Earth"
+REPO = "TecnaGamer/BeamNG.Earth"   # (PR numbers in the history are upstream's; GitHub forks do not inherit them)
 OWNER = "TecnaGamer"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)

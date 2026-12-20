@@ -2,7 +2,7 @@
 name = "wxrelay"
 version = "0.1.0"
 edition = "2021"
-description = "Offline NOAA MRMS GRIB2 replay and BeamNG.Earth radar r1 writer"
+description = "Offline NOAA MRMS GRIB2 replay and RealNG radar r1 writer"
 license = "MIT"
 
 [dependencies]

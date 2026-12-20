@@ -1,5 +1,5 @@
 -- BeamMP co-op: remote players' vehicle positions made correct across independent floating origins. From Thai-v4's
--- PR #88 (the conversion and the hook are theirs); in BeamNG.Earth's BeamMP support it gets the anchors from the
+-- PR #88 (the conversion and the hook are theirs); in RealNG's BeamMP support it gets the anchors from the
 -- server plugin's bngeAnchors (mpsession.lua) instead of its own relay.
 --
 -- Every player rebases on their own schedule (core.lua, rebase.lua); BeamMP's position sync assumes every client's
@@ -98,7 +98,7 @@ function M.setRemote(pid, lat, lon)
   end
   remote[pid] = { lat = lat, lon = lon }
   expired[pid] = nil
-  -- (known now: its untransformed poses from before (no BeamNG.Earth heard) are in no frame of ours)
+  -- (known now: its untransformed poses from before (no RealNG heard) are in no frame of ours)
   local prefix = tostring(pid) .. '-'
   for sid in pairs(rawSeen) do
     if sid:sub(1, #prefix) == prefix then rawSeen[sid] = nil end
@@ -151,7 +151,7 @@ function M.seen(sid)
   local s = seen[sid]
   if s and s.la == myLat and s.lo == myLon then return s end
 end
--- The latest position packet of a car whose owner's anchor is not known (no BeamNG.Earth), as sent (no conversion:
+-- The latest position packet of a car whose owner's anchor is not known (no RealNG), as sent (no conversion:
 -- BeamMP places it there): { t, x, y, z, rot }; nil: none. (mpdefer: where such a car spawns after its wait)
 function M.rawSeen(sid) return rawSeen[sid] end
 -- Our own anchor (announceOwn): lat, lon (nil before the first).

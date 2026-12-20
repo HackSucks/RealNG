@@ -12,7 +12,7 @@ use crate::urlrule::StreamUrl;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
 
-/// One row from BeamNG.Earth's local place-name/population data. State may
+/// One row from RealNG's local place-name/population data. State may
 /// be empty. Coordinates disambiguate names and locate streams near a town.
 #[derive(Debug, Clone, Copy)]
 pub struct Town<'a> {

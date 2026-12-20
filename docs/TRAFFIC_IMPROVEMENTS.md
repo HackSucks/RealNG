@@ -38,7 +38,7 @@ using cached land cover and building measurements. That sample produced 6,269 no
 compared with 4,601 nodes and 4,871 edges using the previous graph builder on the same source inputs.
 The extra curve detail has a node/memory cost; this is not a claim of improved frame rate.
 
-A temporary candidate graph was loaded into the running BeamNG.Earth level through the game's MCP
+A temporary candidate graph was loaded into the running RealNG level through the game's MCP
 server. New nodes used heights interpolated from the active server's original graded/deck graph,
 so the existing world's physics and rendering were retained. The engine accepted a clipped graph
 of 1,179 nodes and 1,218 edges. Three stock traffic vehicles were observed over ten samples for about
@@ -61,7 +61,7 @@ was not installed. The source environment's `pip check` and `server/earthd.py --
 
 Use the normal source-install workflow in [QUICKSTART.md](QUICKSTART.md). Stop any running companion
 server before starting another one on the same port. Run `install.py` with a compatible Python,
-then `run_server.bat` on Windows or `run_server.sh` on Linux. Reload the BeamNG.Earth level after
+then `run_server.bat` on Windows or `run_server.sh` on Linux. Reload the RealNG level after
 updating the mod so new street-furniture groups are loaded. A packaged executable from an earlier
 release keeps its bundled server and does not automatically use this checkout's changes.
 

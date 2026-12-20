@@ -1,4 +1,4 @@
-// dtsmooth: steady game speed (BeamNG.Earth; README.md). Part of the same preload library as bngearth_gcpatch.c
+// dtsmooth: steady game speed (RealNG; README.md). Part of the same preload library as bngearth_gcpatch.c
 // (one LD_PRELOAD; its own switch and status file).
 //
 // BeamNG's FrameTime::update (Linux 0.40: one caller, the main loop) turns the measured frame time `raw` into the
@@ -11,7 +11,7 @@
 // dtReal and the OpenXR override are stored. Its rel32 is pointed at a 14-byte stub (`jmp [rip]` + our trampoline's
 // address) in a page mapped within +-2 GB of the game's code; the trampoline saves the argument registers, calls
 // bnge_dt_hook(raw) and jumps on to the original target. One 4-byte store at startup (in this constructor, before the
-// game's code runs); the filter itself is switched by g_dtf.enabled (one aligned store) while the BeamNG.Earth level
+// game's code runs); the filter itself is switched by g_dtf.enabled (one aligned store) while the RealNG level
 // flag exists, so other maps keep the stock dtReal.
 //
 // The function is found by the instructions of its start (rip displacements and calls masked; one match only) and
@@ -208,11 +208,11 @@ static void *watch(void *arg) {
             __atomic_store_n(&g_dtf.enabled, mode, __ATOMIC_RELEASE);
             char msg[400], p[200];
             params_text(p, sizeof p);
-            if (want) snprintf(msg, sizeof msg, "applied: steady game speed (BeamNG.Earth level; %s)%s", p, how);
+            if (want) snprintf(msg, sizeof msg, "applied: steady game speed (RealNG level; %s)%s", p, how);
             else if (on) snprintf(msg, sizeof msg, "stock: another level (last level: %llu frames, %llu capped, %.2f s "
                                   "dropped, %.2f s repaid)", (unsigned long long)g_dtf.frames,
                                   (unsigned long long)g_dtf.capped, g_dtf.dropped, g_dtf.repaid);
-            else snprintf(msg, sizeof msg, "ready: applied while the BeamNG.Earth level runs%s", how);
+            else snprintf(msg, sizeof msg, "ready: applied while the RealNG level runs%s", how);
             bnge_report(TAG, STATUS_FILE, msg);
             last_mode = mode;
             on = want;

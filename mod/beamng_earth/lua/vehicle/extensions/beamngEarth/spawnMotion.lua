@@ -1,4 +1,4 @@
--- Synchronise tyre rotation with BeamNG.Earth's one-shot spawn velocity boost.
+-- Synchronise tyre rotation with RealNG's one-shot spawn velocity boost.
 -- (From PR #728 by ProxyFirewall202, "Adaptive Traffic Density and AI Safety Improvements": this module as written
 -- there; navgraph.lua's respawn launch calls it. Ported with the respawn speed, 2026-11-05.)
 --

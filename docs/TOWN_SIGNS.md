@@ -122,7 +122,7 @@ de nuit et lisibilité en mouvement restent à vérifier dans le jeu sous Window
 Les atlas déjà générés sont fournis. Les reconstruire exige Pillow et fontTools,
 uniquement au développement : `python tools/build_town_fonts.py`.
 
-## Avec les panneaux de localité de BeamNG.Earth (Settings > World > Town signs)
+## Avec les panneaux de localité de RealNG (Settings > World > Town signs)
 
 Quand le réglage *Town signs* est actif (par défaut), c'est `server/townentry.py` qui place les panneaux d'entrée
 et de sortie (limites de commune, agglomérations). Avec le kit régional activé, les panneaux français (et

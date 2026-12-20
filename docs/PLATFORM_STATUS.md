@@ -1,7 +1,7 @@
 # Modernization contribution — scope and validation
 
 This separates the work in this contribution from the broader modernization goals. It is not an upstream
-release announcement or a claim that every target is complete. "Existing" means existing BeamNG.Earth code,
+release announcement or a claim that every target is complete. "Existing" means existing RealNG code,
 not a new feature or fresh engine validation in this contribution.
 
 | Target | Current evidence/status |

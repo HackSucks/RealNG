@@ -1,4 +1,4 @@
-// BeamNG.Earth data credits as a UI app (lua/ge/extensions/beamngEarth/hudapps.lua): the sources around the player.
+// RealNG data credits as a UI app (lua/ge/extensions/beamngEarth/hudapps.lua): the sources around the player.
 angular.module('beamng.apps')
 .directive('beamngEarthCredits', [function () {
   return {

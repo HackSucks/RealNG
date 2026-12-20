@@ -67,7 +67,7 @@ end
 
 -- The minimap's label (BeamNG 0.40's navigation app; the user, 2026-10-22: "change the text on top of the minimap"):
 -- the stock app shows the name of the level's city zone the camera is in (gameplay_city.getHighestPrioZone), else the
--- level's title, "BeamNG.Earth" in our level, which has no zones. The town of the status bar's location takes the
+-- level's title, "RealNG" in our level, which has no zones. The town of the status bar's location takes the
 -- zones' place (the street until the town is known): getHighestPrioZone is wrapped while in our level, a level's own
 -- zone still first. Its callers (the minimap, photo mode's speed camera) only read the zone's name.
 -- The label is the car's Earth coordinates (the user, 2026-10-23: "change the info above the minimap to be the earth

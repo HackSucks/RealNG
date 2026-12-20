@@ -1,6 +1,6 @@
 //! Player reports sent from the game's reporter (the user, 2026-11-12: "Could we update the in game reporter to send
 //! reports directly to our mini pc server?"). Private: they are never listed publicly or published anywhere (the
-//! user's call: "sent privately to the BeamNG.Earth developers; not published").
+//! user's call: "sent privately to the RealNG developers; not published").
 //!
 //! POST /report   one report, a JSON body (Content-Type application/json):
 //!                {"install": 32 hex (the app's random install id), "v": the app version,

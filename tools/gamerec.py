@@ -13,7 +13,7 @@ frame times measured while recording are not the game's (record visual runs, not
     ...
     video = rec.stop("out/drive.mp4")    # the file, or None
 
-    python3 tools/gamerec.py --out ~/Videos/BeamNG.Earth/run1 --seconds 60    # record for a while
+    python3 tools/gamerec.py --out ~/Videos/RealNG/run1 --seconds 60    # record for a while
 """
 import argparse
 import json

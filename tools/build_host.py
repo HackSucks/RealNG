@@ -36,11 +36,11 @@ MAX_DOWNLOAD = 128 * 1024 * 1024
 CONFIG = '''[General]
 AuthKey = ""
 Debug = false
-Description = "BeamNG.Earth community server"
+Description = "RealNG community server"
 Map = "/levels/beamng_earth/info.json"
 MaxCars = 2
 MaxPlayers = 8
-Name = "BeamNG.Earth"
+Name = "RealNG"
 Port = 30814
 Private = true
 ResourceFolder = "Resources"
@@ -71,7 +71,7 @@ def fetch(url, tries=FETCH_TRIES, wait=FETCH_WAIT_S, sleep=time.sleep):
 
 
 def _fetch_once(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "BeamNG.Earth-release-builder"})
+    req = urllib.request.Request(url, headers={"User-Agent": "RealNG-release-builder"})
     with urllib.request.urlopen(req, timeout=60) as response:
         if not response.geturl().startswith("https://"):
             raise ValueError("Refused insecure download redirect")
@@ -139,9 +139,9 @@ def build(out_dir, downloader=fetch, platform="windows"):
     finally:
         source_tmp.unlink(missing_ok=True)
     package.beammp_zip(str(out_dir), ver)
-    plugin_path = out_dir / f"BeamNG.Earth-BeamMP-Server-{ver}.zip"
-    host_path = out_dir / f"BeamNG.Earth-Host-{ver}-{platform_name}.zip"
-    notices = (f"BeamNG.Earth {platform_name} host bundle {ver}\n\n"
+    plugin_path = out_dir / f"RealNG-BeamMP-Server-{ver}.zip"
+    host_path = out_dir / f"RealNG-Host-{ver}-{platform_name}.zip"
+    notices = (f"RealNG {platform_name} host bundle {ver}\n\n"
                f"{binary_name} is the unmodified official BeamMP v{BEAMMP_VERSION} release.\n"
                f"Binary source: {binary_url}\nSHA-256: {binary_hash}\n"
                f"Corresponding source and pinned submodules: {source_path.name} (inside this bundle and alongside it).\n"
@@ -156,7 +156,7 @@ def build(out_dir, downloader=fetch, platform="windows"):
                "Configure TCP/UDP 30814 forwarding only when hosting outside your LAN. Do not publish your AuthKey.\n"
                "Windows prerequisite: Microsoft Visual C++ x64 Redistributable, https://aka.ms/vs/17/release/vc_redist.x64.exe\n"
                "Platform dependencies and server setup: https://docs.beammp.com/server/create-a-server/\n"
-               "See BeamNG.Earth-README.md for Earth-specific setup. No Redis or voice service is required.\n")
+               "See RealNG-README.md for Earth-specific setup. No Redis or voice service is required.\n")
     host_tmp = host_path.with_suffix(".zip.tmp")
     try:
         with zipfile.ZipFile(host_tmp, "w", zipfile.ZIP_DEFLATED) as z:

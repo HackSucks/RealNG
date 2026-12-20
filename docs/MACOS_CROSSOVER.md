@@ -1,7 +1,7 @@
-# Running BeamNG.Earth on macOS with CrossOver
+# Running RealNG on macOS with CrossOver
 
 > **Status: community-tested, experimental.** Verified on an Apple M1 Pro Mac (macOS 27.0.1) with
-> CrossOver 26.3 (Wine 11.0), BeamNG.drive 0.40.6.0 from Steam, and BeamNG.Earth 1.10.1-beta.
+> CrossOver 26.3 (Wine 11.0), BeamNG.drive 0.40.6.0 from Steam, and RealNG 1.10.1-beta.
 > Intel Macs are untested.
 
 ## How it works
@@ -29,8 +29,8 @@ brew install python@3.12 rust git
 ## 2. Get the source and set up Python
 
 ```
-git clone https://github.com/TecnaGamer/BeamNG.Earth.git
-cd BeamNG.Earth
+git clone https://github.com/HackSucks/RealNG.git
+cd RealNG
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r server/requirements.txt
@@ -91,9 +91,9 @@ passes the recommended options, including `--buildings on`. Without it there are
 
 Then start BeamNG.drive from **Steam inside the bottle** with the **D3D11** renderer
 (Steam launch option `-gfx dx11`, or choose "Launch (D3D11 renderer)" in BeamNG's launcher window).
-Open **Freeroam > BeamNG.Earth**.
+Open **Freeroam > RealNG**.
 
-Don't run `BeamNG.Earth-<version>.exe`. That's the Windows launcher this guide replaces.
+Don't run `RealNG-<version>.exe`. That's the Windows launcher this guide replaces.
 
 ## Troubleshooting
 

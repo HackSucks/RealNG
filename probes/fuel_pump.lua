@@ -45,7 +45,7 @@ local canopyBox = r.canopy:getObjBox()
 r.canopy = { minExtents = tostring(canopyBox.minExtents), maxExtents = tostring(canopyBox.maxExtents) }
 local pumps = { { -2.92, -7.43 }, { -2.92, 0.03 }, { -2.92, 7.56 }, { 2.87, -7.44 }, { 2.87, 0.08 }, { 2.87, 7.56 } }
 local prot = quatFromEuler(0, 0, yaw + math.pi)
-local station = { id = 'bne_probe', name = 'Probe', description = 'BeamNG.Earth probe',
+local station = { id = 'bne_probe', name = 'Probe', description = 'RealNG probe',
   energyTypes = { 'gasoline', 'diesel' }, pumps = {} }
 r.pump_ms = {}
 for i, lp in ipairs(pumps) do

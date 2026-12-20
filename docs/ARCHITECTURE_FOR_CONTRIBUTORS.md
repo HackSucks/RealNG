@@ -1,4 +1,4 @@
-# BeamNG.Earth code map
+# RealNG code map
 
 For contributors and AI agents who need to find their way around quickly. The long design record is
 [ARCHITECTURE.md](ARCHITECTURE.md) (written as the project grew, so parts are historical); the CDN and backend are in
@@ -6,7 +6,7 @@ For contributors and AI agents who need to find their way around quickly. The lo
 
 ## The big picture
 
-The game's Lua cannot reach the internet, so BeamNG.Earth has two halves:
+The game's Lua cannot reach the internet, so RealNG has two halves:
 
 - **The world server** (`server/`, Python, with the heavy work in Rust in `native/earthfast`) runs on the player's PC.
   It downloads elevation, imagery and map data, builds terrain, roads, buildings, trees and the rest in a local

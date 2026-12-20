@@ -1,4 +1,4 @@
--- Satellite imagery on the vehicle's own BeamNavigator WebView while BeamNG.Earth is active, with the server's road
+-- Satellite imagery on the vehicle's own BeamNavigator WebView while RealNG is active, with the server's road
 -- graph drawn over it as lines (the user, 2026-11-12, London: "Nav screeb blurry mess": the photo alone, 1 m a pixel
 -- from 10 m Sentinel-2 imagery in most of the world, showed no road to follow).
 -- BeamNavigator calls ui_uinavi.requestVehicleDashboardMap with the screen's actual material tag;

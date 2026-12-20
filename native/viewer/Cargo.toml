@@ -2,7 +2,7 @@
 name = "bnge-viewer"
 version = "0.1.0"
 edition = "2021"
-description = "BeamNG.Earth viewer: a browser view of exactly the files earthd sends the game, with the OSM ways and a minimap"
+description = "RealNG viewer: a browser view of exactly the files earthd sends the game, with the OSM ways and a minimap"
 license = "MIT"
 
 [dependencies]

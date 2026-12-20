@@ -879,7 +879,7 @@ class ServerMessagesTest(test_server.ServerHarness):
         c.send({"type": "server_restart", "key": "0" * 32})
         answer = until(lambda m: m["type"] == "server_restart")
         self.assertFalse(answer["ok"])
-        self.assertIn("not started by the BeamNG.Earth app", answer["error"])
+        self.assertIn("not started by the RealNG app", answer["error"])
         c.send({"type": "app_path"})                    # the page's cache folder and BeamMP launcher (no choice made)
         self.assertTrue(until(lambda m: m["type"] == "app_paths")["cacheDir"])
         # (shared world building, commented out 2026-10-27)

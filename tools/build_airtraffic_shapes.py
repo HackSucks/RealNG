@@ -343,7 +343,7 @@ def write_dae(path, name, lods, colours):
                         for k in mats)
     xml = f"""<?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
-<asset><contributor><authoring_tool>BeamNG.Earth tools/build_airtraffic_shapes.py (models: devo343, Live Air Traffic)\
+<asset><contributor><authoring_tool>RealNG tools/build_airtraffic_shapes.py (models: devo343, Live Air Traffic)\
 </authoring_tool></contributor><unit meter="1" name="meter"/><up_axis>Z_UP</up_axis></asset>
 <library_effects>
 {effects}</library_effects>

@@ -1,4 +1,4 @@
--- BeamNG.Earth: the one wet state of the ground (the puddle plan R1, ~/bnge-tests/puddles/PLAN_FINAL.md 1.5 and 1.8,
+-- RealNG: the one wet state of the ground (the puddle plan R1, ~/bnge-tests/puddles/PLAN_FINAL.md 1.5 and 1.8,
 -- decisions D7, D13, D15, D17). Behind the setting "New puddle look" (weatherPuddleLook, default off); wetlook.lua reads
 -- it for the wet look, the grip and the puddles while the setting is on, its own float model otherwise.
 --

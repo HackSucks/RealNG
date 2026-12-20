@@ -382,11 +382,11 @@ do  -- "Update now" downloads only the version the notice shows (PR #1484 slice 
   T.check(not shows('status-of-another-version') and not shows('status-without-a-version'),
     'update notice: statuses of other versions are not shown')
   -- the release changed: the server says so and offers the new one; the notice keeps saying why it changed
-  serverSend({ type = 'update_status', state = 'error', text = 'The available BeamNG.Earth version changed. Review the current update and try again.', offerVersion = '10.0.0',
+  serverSend({ type = 'update_status', state = 'error', text = 'The available RealNG version changed. Review the current update and try again.', offerVersion = '10.0.0',
     reason = 'offer_changed' })
   serverSend({ type = 'update', latest = '10.0.1', current = '1.0.0', url = '', checkedDownload = true })
   frames(3); drawn()
-  T.check(shows('10.0.1') and shows('The available BeamNG.Earth version changed'),
+  T.check(shows('10.0.1') and shows('The available RealNG version changed'),
     'update notice: the new version is shown with the reason it changed')
   T.check(button('###bngeUpdateNow'), 'update notice: the new version can be chosen')
   press = '###bngeUpdateNow'

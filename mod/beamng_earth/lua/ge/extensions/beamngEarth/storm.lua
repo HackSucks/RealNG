@@ -1,4 +1,4 @@
--- BeamNG.Earth: lightning and thunder (the weather plan 2026-11-24, item 10; weather phase B). Driven by
+-- RealNG: lightning and thunder (the weather plan 2026-11-24, item 10; weather phase B). Driven by
 -- beamngEarth_weather (storm.update every frame while the weather's thunder class is above 0 and the setting is on;
 -- nothing at all otherwise, not even this module's state).
 --

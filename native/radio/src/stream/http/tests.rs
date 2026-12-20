@@ -198,7 +198,7 @@ fn icy_status_identity_and_exact_request() {
         .copied()
         .collect();
     assert_eq!(audio, b"abcd");
-    assert_eq!(s.0.requests.borrow().as_slice(), [b"GET /dir/start?sig=%2F HTTP/1.1\r\nHost: radio.example:8443\r\nUser-Agent: BeamNG.Earth\r\nIcy-MetaData: 1\r\n\r\n"]);
+    assert_eq!(s.0.requests.borrow().as_slice(), [b"GET /dir/start?sig=%2F HTTP/1.1\r\nHost: radio.example:8443\r\nUser-Agent: RealNG\r\nIcy-MetaData: 1\r\n\r\n"]);
     assert_eq!(*s.0.names.borrow(), ["radio.example"]);
     assert_eq!(
         s.0.dials.borrow()[0].socket_addr().to_string(),

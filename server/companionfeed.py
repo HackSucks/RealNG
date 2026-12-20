@@ -4,7 +4,7 @@ game and this server as a relay (the game started with -bngeport 47614 so it con
 47613 and reads the mod's pose messages on the way): a launch option to set and undo, and a third-party program in
 the world's connection. The feed gives the same in a supported way.
 
-    GET /v1/info     {"api": 1, "app": "<BeamNG.Earth version>"}
+    GET /v1/info     {"api": 1, "app": "<RealNG version>"}
     GET /v1/pose     the latest pose (below), or {"ok": false} before the first one
     GET /v1/stream   text/event-stream: one "data: <pose>" event per pose the mod sends (about 2 a second), a
                      ": keep-alive" comment every KEEPALIVE_S

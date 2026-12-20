@@ -1,5 +1,5 @@
 """The world server's memory watchdog: the whole server held to its RAM limit (the settings page's "Max RAM for
-BeamNG.Earth"; budget.LIMIT_MB, native membudget.rs).
+RealNG"; budget.LIMIT_MB, native membudget.rs).
 
 Each process's caches have their own caps (budget.apply), but they add up: a 64 GB PC's server reached 29 GB in a
 30-minute drive through three cities (game-less, 2026-11-11), a 16 GB PC's 14.6 GB, and the players' reports show the
@@ -259,7 +259,7 @@ def start(limit_mb=None):
     fast.require(MEMWATCH_KERNEL, "the memory watchdog (ram_counted_mb, ram_burst_room_mb)")
     _thread = threading.Thread(target=_loop, daemon=True, name="memwatch")
     _thread.start()
-    log.info("memory: the server's limit %.1f GB (%s; settings page: Max RAM for BeamNG.Earth), tier %s",
+    log.info("memory: the server's limit %.1f GB (%s; settings page: Max RAM for RealNG), tier %s",
              limit_mb / 1024, f"{_state['setting']:g} GB set" if _state["setting"] else "Auto", budget.TIER)
     if limit_mb < FLOOR_MB:
         log.warning("memory: %.1f GB is less than the %.1f GB the server needs at the least: held to %.1f GB (the "
@@ -401,7 +401,7 @@ class _Watch:
             self.too_low_said = True
             log.warning("memory: the server over its limit of %.0f MB for %.0f s in spite of its sheds and "
                         "replacements (%.0f MB in %d processes): the limit is too low for this place, the world "
-                        "loads slowly (settings page: Max RAM for BeamNG.Earth)", eff, over_s, total, len(mbs))
+                        "loads slowly (settings page: Max RAM for RealNG)", eff, over_s, total, len(mbs))
         elif self.over_since is None and self.too_low_said:
             self.too_low_said = False
             log.info("memory: the server back under its limit (%.0f MB of %.0f)", total, eff)

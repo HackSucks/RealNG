@@ -66,7 +66,7 @@ class _Source:
     def __enter__(self):
         if self.src.startswith(("http://", "https://")):
             import subprocess
-            self.proc = subprocess.Popen(["curl", "-sfL", "--retry", "5", "-A", "BeamNG.Earth rail build",
+            self.proc = subprocess.Popen(["curl", "-sfL", "--retry", "5", "-A", "RealNG rail build",
                                           self.src], stdout=subprocess.PIPE)
             return osmium.io.File(f"/proc/self/fd/{self.proc.stdout.fileno()}", "pbf")
         return _open(self.src)

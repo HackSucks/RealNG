@@ -3,7 +3,7 @@
 Two thunder sets, picked with the Weather page's Thunder sound (storm.lua `THUNDER_SET`), and the rain:
 
 - **Generated (the default): `bne_thunder_<class>1..6.ogg`.** Method B, a physical model of thunder, rendered by
-  BeamNG.Earth's own synthesiser `native/weathersynth` (Rust, MIT, like the rest of the repository). No third-party
+  RealNG's own synthesiser `native/weathersynth` (Rust, MIT, like the rest of the repository). No third-party
   audio. These are the 24 files the user approved on 2026-11-25 (finalB), rendered again by the Rust port: before
   Vorbis every file is within 2e-11 of the approved render (relative to its peak), and the Ogg true peaks are the
   approved ones to 0.01 dB.

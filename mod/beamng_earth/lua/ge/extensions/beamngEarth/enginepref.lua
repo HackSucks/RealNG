@@ -1,4 +1,4 @@
--- BeamNG.Earth: the engine's shape detail in our level (the settings page's objectDetail; the user, 2026-10-28: "give
+-- RealNG: the engine's shape detail in our level (the settings page's objectDetail; the user, 2026-10-28: "give
 -- player much more control in the graphics settings (view distance, LOD quality, ETC.)"). The game's own Mesh Quality
 -- setting sets $pref::TS::detailAdjust (core/settings/meshQuality.lua: Lowest 0.5, Low 0.75, Normal 1, High 1.5, Ultra
 -- 2): the factor on every shape's LOD switch sizes (trees, buildings, props, vehicles; a higher value keeps the finer

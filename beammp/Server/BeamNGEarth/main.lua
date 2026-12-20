@@ -1,6 +1,6 @@
--- BeamNG.Earth's BeamMP server plugin (Resources/Server/BeamNGEarth/main.lua; BeamMP server Lua 5.3).
+-- RealNG's BeamMP server plugin (Resources/Server/BeamNGEarth/main.lua; BeamMP server Lua 5.3).
 --
--- BeamMP sends every car's position in its driver's world coordinates, and BeamNG.Earth's world coordinates are
+-- BeamMP sends every car's position in its driver's world coordinates, and RealNG's world coordinates are
 -- metres from an origin (the "anchor") that each player's game picks for itself and moves as they drive (a rebase
 -- every 15 km). Each client converts the other players' positions from their owner's anchor into its own
 -- (mpanchor.lua, from Thai-v4's PR #88); this plugin tells every client where everyone's anchor is:
@@ -24,9 +24,9 @@ local G = {}
 -- -- others connect to it: over the internet, each player forwards this port to their computer; on one network nothing
 -- -- is needed). Sent to each player when they join. A player whose port is taken uses the next free one (up to 9 more).
 -- G.SHARE_PORT = 47621
--- The BeamNG.Earth server list (the "BeamNG.Earth" tab of BeamMP's server browser, seen only by players with
--- BeamNG.Earth). In ServerConfig.toml, Private = false with your AuthKey puts this server on it; this plugin then keeps
--- it off BeamMP's own public list (every BeamMP player sees that one, with or without BeamNG.Earth) by switching
+-- The RealNG server list (the "RealNG" tab of BeamMP's server browser, seen only by players with
+-- RealNG). In ServerConfig.toml, Private = false with your AuthKey puts this server on it; this plugin then keeps
+-- it off BeamMP's own public list (every BeamMP player sees that one, with or without RealNG) by switching
 -- BeamMP's Private setting on while the server runs (the file is not changed). Private = true, or no AuthKey: on
 -- neither list, players join with Direct Connect. G.LISTED = false keeps a public server off our list too.
 G.LISTED = true
@@ -61,7 +61,7 @@ G.started = os.time()       -- (a running server clock starts here: every player
 G.clock = 0
 
 -- The notice printed when the server starts (the BeamMP team, 2026-10-27: players kept asking them for help with
--- BeamNG.Earth): where to get help, and why players without BeamNG.Earth never see this server.
+-- RealNG): where to get help, and why players without RealNG never see this server.
 G.DISCORD = 'https://discord.gg/tgf'
 function G.supportNotice()
   local bar = string.rep('=', 78)
@@ -71,15 +71,15 @@ function G.supportNotice()
     'report bugs, chat with other players or help develop the mod:',
     '    ' .. G.DISCORD,
     '',
-    'BeamNG.Earth is not like a normal BeamNG mod: it needs its own app running',
+    'RealNG is not like a normal BeamNG mod: it needs its own app running',
     'next to the game. If something is not working, it is almost certainly a',
-    'BeamNG.Earth problem, not a BeamMP one: do NOT contact the BeamMP team or',
+    'RealNG problem, not a BeamMP one: do NOT contact the BeamMP team or',
     'open BeamMP support tickets about it.',
     '',
-    'This server is hidden from players who do not run BeamNG.Earth. BeamMP cannot',
-    'install BeamNG.Earth for players who join (it needs its own app: a launcher and',
+    'This server is hidden from players who do not run RealNG. BeamMP cannot',
+    'install RealNG for players who join (it needs its own app: a launcher and',
     'a world server on each player\'s computer), so BeamMP\'s own server list never',
-    'shows it. Players with the BeamNG.Earth app find it in the "BeamNG.Earth" tab of',
+    'shows it. Players with the RealNG app find it in the "RealNG" tab of',
     'BeamMP\'s server browser, or join by Direct Connect.',
     bar,
   }
@@ -288,7 +288,7 @@ function G.packs()
         local okJ, index = pcall(G.json.decode, G.fs.readAt(path, 18, n) or '')
         if okJ and type(index) == 'table' and type(index.items) == 'table' then
           out[#out + 1] = { path = path, meta = index.meta or {}, items = index.items, base = 18 + n }
-          print(string.format('[BeamNG.Earth] bake pack %s', tostring(name)))
+          print(string.format('[RealNG] bake pack %s', tostring(name)))
         end
       end
     end
@@ -626,7 +626,7 @@ function G.validKey(k)
   return type(k) == 'string' and k:match('^%x+%-%x+%-%x+%-%x+%-%x+$') ~= nil and (k:gsub('[0%-]', '')) ~= ''
 end
 
--- Pure: does this server go on the BeamNG.Earth list? (ServerConfig public with a real key, and G.LISTED)
+-- Pure: does this server go on the RealNG list? (ServerConfig public with a real key, and G.LISTED)
 function G.listable(cfg)
   return G.LISTED ~= false and cfg.private == false and G.validKey(cfg.authKey)
 end
@@ -701,13 +701,13 @@ if MP and MP.RegisterEvent then
     if p and not known then
       MP.TriggerClientEvent(pid, 'bngeConfig', encode(G.config(pid)))
       if G.hostWeather and pid ~= G.hostPid then MP.TriggerClientEvent(pid, 'bngeWeather', encode(G.hostWeather)) end
-      print(string.format('[BeamNG.Earth] %s at %.5f, %.5f (anchor %s)', tostring(p.name), p.lat, p.lon,
+      print(string.format('[RealNG] %s at %.5f, %.5f (anchor %s)', tostring(p.name), p.lat, p.lon,
         G.key(p.aLat, p.aLon)))
     end
     -- (the anchors first: the joiner teleports onto the others' anchor, mpsession.adoptAnchor)
     if moved then MP.TriggerClientEvent(-1, 'bngeAnchors', encode(G.anchors(G.live()))) end
     if place then
-      print(string.format('[BeamNG.Earth] %s sent to the others at %.5f, %.5f', tostring(p and p.name), place.lat,
+      print(string.format('[RealNG] %s sent to the others at %.5f, %.5f', tostring(p and p.name), place.lat,
         place.lon))
       MP.TriggerClientEvent(pid, 'bngeGoTo', encode(place))
     end
@@ -737,7 +737,7 @@ if MP and MP.RegisterEvent then
     G.hostPid = h
     if h then
       MP.TriggerClientEvent(h, 'bngeConfig', encode(G.config(h)))
-      print('[BeamNG.Earth] the weather host is now ' .. tostring(G.players[h] and G.players[h].name))
+      print('[RealNG] the weather host is now ' .. tostring(G.players[h] and G.players[h].name))
     end
   end
 
@@ -791,7 +791,7 @@ if MP and MP.RegisterEvent then
 
   function BNGE_share(pid, data)
     local ok, err = pcall(G.onShare, pid, data)
-    if not ok then print('[BeamNG.Earth] share: ' .. tostring(err)) end
+    if not ok then print('[RealNG] share: ' .. tostring(err)) end
   end
 
   local drainAt = os.clock()
@@ -816,7 +816,7 @@ if MP and MP.RegisterEvent then
     --   if G.sentPeers[pid] ~= sig then
     --     G.sentPeers[pid] = sig
     --     MP.TriggerClientEvent(pid, 'bngePeers', encode(g))
-    --     print(string.format('[BeamNG.Earth] %s shares generation with %d player(s)', tostring(G.players[pid].name),
+    --     print(string.format('[RealNG] %s shares generation with %d player(s)', tostring(G.players[pid].name),
     --       #g.members - 1))
     --   end
     -- end
@@ -829,7 +829,7 @@ if MP and MP.RegisterEvent then
     return cfg
   end
 
-  for _, line in ipairs(G.supportNotice()) do print('[BeamNG.Earth] ' .. line) end
+  for _, line in ipairs(G.supportNotice()) do print('[RealNG] ' .. line) end
 
   -- what BeamMP's heartbeat sends its list besides the config (G.announcement's info): the server version, the
   -- connected players' names and the client mods (<ResourceFolder>/Client/*.zip, as BeamMP's TResourceManager counts)
@@ -868,14 +868,14 @@ if MP and MP.RegisterEvent then
   local startCfg = serverConfig()
   if G.listable(startCfg) then
     local okSet = pcall(MP.Set, MP.Settings.Private, true)
-    print('[BeamNG.Earth] public server: on the BeamNG.Earth server list'
+    print('[RealNG] public server: on the RealNG server list'
       .. (okSet and ', kept off BeamMP\'s public list' or ' (could not keep it off BeamMP\'s public list)'))
   else
-    print('[BeamNG.Earth] not on any server list (Private = true or no AuthKey in ServerConfig.toml): players join with '
+    print('[RealNG] not on any server list (Private = true or no AuthKey in ServerConfig.toml): players join with '
       .. 'Direct Connect')
   end
 
-  -- this server on the BeamNG.Earth list, every ANNOUNCE_MS and at start
+  -- this server on the RealNG list, every ANNOUNCE_MS and at start
   function BNGE_announce()
     local cfg = serverConfig()
     if not cfg.port or not G.listable(cfg) then return end
@@ -902,12 +902,12 @@ if MP and MP.RegisterEvent then
   if cfg.time then
     timeText = tostring(G.TIME) .. (cfg.time.speed > 0 and (' running at x' .. tostring(cfg.time.speed)) or ', fixed')
   end
-  print(string.format('[BeamNG.Earth] plugin loaded (time %s, weather %s)', timeText, cfg.weather or 'real'))
+  print(string.format('[RealNG] plugin loaded (time %s, weather %s)', timeText, cfg.weather or 'real'))
   if tostring(G.TIME or 'real'):lower() ~= 'real' and not cfg.time then
-    print('[BeamNG.Earth] G.TIME "' .. tostring(G.TIME) .. '" is not "real" or HH:MM: the real time is used')
+    print('[RealNG] G.TIME "' .. tostring(G.TIME) .. '" is not "real" or HH:MM: the real time is used')
   end
   if tostring(G.WEATHER or 'real'):lower() ~= 'real' and not cfg.weather then
-    print('[BeamNG.Earth] G.WEATHER "' .. tostring(G.WEATHER) .. '" is not real, real-host or a preset (clear, '
+    print('[RealNG] G.WEATHER "' .. tostring(G.WEATHER) .. '" is not real, real-host or a preset (clear, '
       .. 'fewclouds, cloudy, overcast, drizzle, rain, heavyrain, storm, fog, lightsnow, snow, blizzard, sleet, '
       .. 'freezingrain, hail): the real weather is used')
   end

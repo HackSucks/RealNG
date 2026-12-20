@@ -1,4 +1,4 @@
-//! Earth Radio for BeamNG.Earth (R1): a location-aware car radio built from real station data.
+//! Earth Radio for RealNG (R1): a location-aware car radio built from real station data.
 //!
 //! The plan is `~/bnge-tests/earthradio/R1_PLAN.md`. This crate is the Rust side of it. S0 (2026-11-28) is the
 //! skeleton only: every module below is empty and documents what goes in it and in which slice. Nothing in the

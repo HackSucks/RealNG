@@ -1,4 +1,4 @@
--- From devo343's Live Air Traffic add-on (with permission; CREDITS.md), moved into BeamNG.Earth for the native
+-- From devo343's Live Air Traffic add-on (with permission; CREDITS.md), moved into RealNG for the native
 -- live air traffic (beamngEarth/airtraffic.lua).
 -- Live Air Traffic: aircraft sounds, heard when an aircraft is near enough.
 --

@@ -1,6 +1,6 @@
 # Credits
 
-BeamNG.Earth is built on open data, open-source software and the work of many people. This file
+RealNG is built on open data, open-source software and the work of many people. This file
 lists every data source, service, library, tool and reference the project uses or has used, with
 its licence and the attribution it asks for. In game, the data credits overlay (a small text in a
 screen corner, on by default; docs/DEVTOOLS.md) names the sources of what is around the player right
@@ -171,7 +171,7 @@ work used AI assistance. The Polish in-game check covered the interface and key 
 | Wikipedia and Wikidata search APIs | Wikimedia Foundation; Wikipedia text CC BY-SA, Wikidata CC0 | landmark names and coordinates in the world map's search, and server/superlatives_data.py (server/geocode.py, tools/build_superlatives.py) |
 | OpenStreetMap category search via Overpass (`overpass-api.de`) | OpenStreetMap contributors | Nearby category destinations in the map search on Enter; the player's position, rounded to 0.01° (about 0.7 mi), is sent to Overpass; not terrain streaming (`server/geocode.py`, `server/search_categories.json`) | ODbL 1.0 | "Search: © OpenStreetMap contributors (Nominatim, Overpass, Photon), Wikipedia, Wikidata" (map search results) | in use |
 | Wikidata Query Service (`query.wikidata.org`) | Wikidata contributors / Wikimedia Foundation | Notable category destinations on Enter, class-family instances (P31/P279*) ranked by sitelinks | CC0 1.0 | "Wikidata" (map search results; credit voluntary) | in use |
-| DB-IP IP to Country Lite (download.db-ip.com, monthly CSV) | DB-IP.com | the BeamNG.Earth server list service (`native/serverlist`): the country of each announcing server's address, for the flag in BeamMP's browser; downloaded by the service, never by the game | CC BY 4.0 | "IP Geolocation by DB-IP" (https://db-ip.com), on the BeamNG.Earth category button in BeamMP's browser | in use (2026-10-25) |
+| DB-IP IP to Country Lite (download.db-ip.com, monthly CSV) | DB-IP.com | the RealNG server list service (`native/serverlist`): the country of each announcing server's address, for the flag in BeamMP's browser; downloaded by the service, never by the game | CC BY 4.0 | "IP Geolocation by DB-IP" (https://db-ip.com), on the RealNG category button in BeamMP's browser | in use (2026-10-25) |
 | GitHub raw content (raw.githubusercontent.com) | GitHub (Microsoft) | the update check (server/updates.py): the project's VERSION file on main, a few times a day at most; nothing about the player is sent beyond the request itself | GitHub terms of service | none needed | in use (2026-10-15) |
 | 3D BAG (LoD 2.2 buildings, Netherlands) | 3DBAG (TU Delft 3D geoinformation group and 3DGI) | roof shapes, heights and directions measured from the roof faces (`server/threedbag.py`: the WFS layer BAG3D:lod22, data.3dbag.nl, one request per 250 m square, kept on disk; PR #977 by Vabian124) | CC BY 4.0 | "© 3DBAG by tudelft3d and 3DGI" | in use (2026-11-10) |
 | NYC 3-D Building Model (2014, multipatch, https://s-media.nyc.gov/agencies/oti/DA_WISE_Multipatch.zip) and NYC Building Footprints (NYC Open Data 5zhs-2jue), reduced by `tools/build_nyc_massing.py` to stacked building parts per z14 map cell (`nycmassing/v1/` of BeamNG.Earth-data's Pages) | NYC Office of Technology and Innovation (formerly DoITT) | New York City: the setbacks of buildings 12 m and taller (a part per roof level), on the map's footprints that have no parts of their own; buildings gone, rebuilt since 2014 or of another height today left out (`server/nycmassing.py`, BNE_NYC_MASSING) | NYC Open Data terms of use (free use; the source credited); the records are changed data | "Buildings: NYC Office of Technology and Innovation, 3-D Building Model (2014); NYC Building Footprints" | dev (2026-11-10; shown once the data repo publishes nycmassing/) |
@@ -274,11 +274,11 @@ work used AI assistance. The Polish in-game check covered the interface and key 
   visibility to structural similarity", IEEE Trans. Image Processing 13(4), 2004: the SSIM measure
   `tools/benchmark.py compare` uses (own NumPy implementation).
 
-## User mods mentioned in the docs (not part of BeamNG.Earth)
+## User mods mentioned in the docs (not part of RealNG)
 
 BWM_Weather, TAA Standalone, PerformanceTweaker, Enhanced Vehicle FX, Realistic Driver Camera,
 Dynamic Damage Particles, Dynamic Scratches, SparkMod: other authors' mods the project owner uses;
-BeamNG.Earth only coexists with them (e.g. the weather module backs off when BWM_Weather drives the
+RealNG only coexists with them (e.g. the weather module backs off when BWM_Weather drives the
 weather). The pause-menu integration follows the pattern of the TAA Standalone mod.
 
 - **Clouds seen from space:** We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS) (VIIRS SNPP Corrected Reflectance, true colour; public domain).
@@ -312,7 +312,7 @@ The sounds are in `mod/beamng_earth/levels/beamng_earth/art/sound/weather/`; how
 loudness are in `SOURCES.md` there.
 
 - **The Generated rain and thunder (`bne_rain_<kind>` without `_rec_`, `bne_thunder_<class>N`, the defaults):** generated, no
-  third-party audio. BeamNG.Earth's own synthesiser, `native/weathersynth` (Rust, MIT, like the rest of the
+  third-party audio. RealNG's own synthesiser, `native/weathersynth` (Rust, MIT, like the rest of the
   repository), renders the thunder from a physical model of a lightning channel and the rain from drop impacts and
   bubbles. Its only outside code is the `libm` crate (MIT / Apache-2.0) and ffmpeg's libvorbis encoder for the Ogg
   files.

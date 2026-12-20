@@ -1,6 +1,6 @@
 # Guide for AI coding agents
 
-For AI coding agents (Claude, Codex, Copilot, Gemini and others) working on BeamNG.Earth for a contributor, and for
+For AI coding agents (Claude, Codex, Copilot, Gemini and others) working on RealNG for a contributor, and for
 the person running them. Read [CONTRIBUTING.md](../CONTRIBUTING.md) too; this page adds hard rules and a checklist.
 
 In a fork, you may copy this file to `AGENTS.md` or `CLAUDE.md` at the root so your agent loads it automatically.

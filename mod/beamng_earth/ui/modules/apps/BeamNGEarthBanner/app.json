@@ -10,11 +10,11 @@
     "height": "60px",
     "width": "700px"
   },
-  "author": "BeamNG.Earth",
+  "author": "RealNG",
   "version": "1.0",
   "directive": "beamngEarthBanner",
   "appName": "beamngEarthBanner",
-  "category": "BeamNG.Earth",
+  "category": "RealNG",
   "isAuxiliary": false,
   "interactive": "no"
 }

@@ -1,13 +1,13 @@
 # Security policy
 
-For anyone who finds a security problem in BeamNG.Earth.
+For anyone who finds a security problem in RealNG.
 
 ## Reporting a vulnerability
 
 Please report it privately, not in a public issue, pull request or Discord channel.
 
 Use GitHub's private reporting: the repository's **Security** tab, then **Report a vulnerability**
-([direct link](https://github.com/TecnaGamer/BeamNG.Earth/security/advisories/new)). Only the maintainers can see it.
+([direct link](https://github.com/HackSucks/RealNG/security/advisories/new)). Only the maintainers can see it.
 
 Include what you found, the version or commit, steps to reproduce, and what an attacker could do with it.
 Please give us a reasonable time to fix it before you talk about it in public. We will credit you in the advisory

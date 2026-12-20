@@ -492,12 +492,12 @@ end
 -- Why a teleport cannot be sent now (nil: it can).
 function M.cannotGo()
   local core = rawget(_G, 'beamngEarth_core')
-  if not core or not core.teleport then return 'BeamNG.Earth is not loaded' end
+  if not core or not core.teleport then return 'RealNG is not loaded' end
   if not net.isConnected() then return 'Companion server not connected' end
   -- (no car needed: with none the free camera goes there, core.placePlayer; the user, 2026-10-28: "teleport to
   -- locations without being in a vehicle". The car stood in for a level being loaded)
   local st = core._state and core._state() or nil
-  if not (st and st.inOurLevel) then return 'Load the BeamNG.Earth level first' end
+  if not (st and st.inOurLevel) then return 'Load the RealNG level first' end
   -- (the ground where the player is loaded first: a teleport under way, being set down; core.groundReady)
   if core.groundReady and not core.groundReady() then return 'Loading the ground: wait a moment' end
   return nil
@@ -553,7 +553,7 @@ local function result(ok, err) return M.uiState({ ok = ok and true or false, err
 
 function M.uiAddHere(name)
   local lat, lon = M.here()
-  if not lat then return result(false, 'Position unknown (not in a BeamNG.Earth world yet)') end
+  if not lat then return result(false, 'Position unknown (not in a RealNG world yet)') end
   return result(M.add(name, lat, lon))
 end
 

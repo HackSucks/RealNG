@@ -1,4 +1,4 @@
-"""Germany's official road axes (ATKIS Basis-DLM, basemap.de Open Data GeoPackages) as z10 shards for BeamNG.Earth.
+"""Germany's official road axes (ATKIS Basis-DLM, basemap.de Open Data GeoPackages) as z10 shards for RealNG.
 
     python build_de_roads.py OUT_DIR STATE.gpkg [STATE.gpkg ...]
 

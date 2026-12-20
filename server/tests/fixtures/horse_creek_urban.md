@@ -1,6 +1,6 @@
 # Horse Creek Road classification fixture
 
-Captured read-only from the available BeamNG.Earth map cache on 2026-11-01. No network requests or cache writes
+Captured read-only from the available RealNG map cache on 2026-11-01. No network requests or cache writes
 were used. The fixture replays original source geometry and original land-cover pixels, not a synthesized road
 or an invented development mask.
 

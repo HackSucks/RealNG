@@ -26,7 +26,7 @@ import fast  # noqa: E402
 import snow  # noqa: E402
 import weather  # noqa: E402
 
-UA = "BeamNG.Earth snow replay (https://github.com/TecnaGamer/BeamNG.Earth)"
+UA = "RealNG snow replay (https://github.com/HackSucks/RealNG)"
 HF_API = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 GHCN_API = "https://www.ncei.noaa.gov/access/services/data/v1"
 # (name, GHCN station, lat, lon, first day, last day, Koppen-based regime is looked up; what happened)

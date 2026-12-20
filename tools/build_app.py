@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the one-file player downloads of launcher.py (the mod, the world server and its Python inside):
 
-    Linux:   dist/BeamNG.Earth-<VERSION>-x86_64.AppImage   (PyInstaller one-folder app in an AppImage)
-    Windows: dist/BeamNG.Earth-<VERSION>.exe               (PyInstaller one-file app)
+    Linux:   dist/RealNG-<VERSION>-x86_64.AppImage   (PyInstaller one-folder app in an AppImage)
+    Windows: dist/RealNG-<VERSION>.exe               (PyInstaller one-file app)
 
     python tools/build_app.py [--appimagetool PATH]
 
@@ -31,7 +31,7 @@ except ImportError:     # (loaded by its path into another process, a test: that
     pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAME = "BeamNG.Earth"
+NAME = "RealNG"
 APP_ID = "io.github.tecnagamer.beamng_earth"     # (the AppImage's AppStream component ID and desktop file name)
 IS_WIN = os.name == "nt"
 SEP = ";" if IS_WIN else ":"
@@ -95,10 +95,10 @@ def version_files(work, ver):
     (asInvoker, the supported Windows versions, long paths; it adds Common Controls) with the app's identity."""
     v4 = win_version(ver)
     dotted = ".".join(map(str, v4))
-    strings = {"CompanyName": "TecnaGamer", "FileDescription": "BeamNG.Earth launcher and world server",
+    strings = {"CompanyName": "TecnaGamer", "FileDescription": "RealNG launcher and world server",
                "FileVersion": ver, "InternalName": NAME, "LegalCopyright": "Copyright (c) 2026 TecnaGamer, MIT License",
                "OriginalFilename": f"{NAME}-{ver}.exe", "ProductName": NAME, "ProductVersion": ver,
-               "Comments": "Drive the real world in BeamNG.drive. https://github.com/TecnaGamer/BeamNG.Earth"}
+               "Comments": "Drive the real world in BeamNG.drive. https://github.com/HackSucks/RealNG"}
     vf = os.path.join(work, "version_info.txt")
     with open(vf, "w", encoding="utf-8") as f:
         f.write("VSVersionInfo(\n"
@@ -114,7 +114,7 @@ def version_files(work, ver):
     with open(mf, "w", encoding="utf-8") as f:
         f.write(f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity type="win32" name="BeamNG.Earth.Launcher" version="{dotted}" processorArchitecture="amd64"/>
+  <assemblyIdentity type="win32" name="RealNG.Launcher" version="{dotted}" processorArchitecture="amd64"/>
   <description>{strings["FileDescription"]}</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>
@@ -306,7 +306,7 @@ def appimage(dist, png, out, tool):
     # ID: appimagetool reads usr/share/metainfo/<desktop file name>.appdata.xml, and appstreamcli validate-tree wants
     # that name to be the ID and the desktop file in usr/share/applications too
     desktop = (f"[Desktop Entry]\nType=Application\nName={NAME}\nComment=Drive the real world in BeamNG.drive\n"
-               "Exec=BeamNG.Earth\nIcon=beamng-earth\nCategories=Game;\nTerminal=false\n")
+               "Exec=RealNG\nIcon=beamng-earth\nCategories=Game;\nTerminal=false\n")
     apps, meta = os.path.join(appdir, "usr", "share", "applications"), os.path.join(appdir, "usr", "share", "metainfo")
     os.makedirs(apps)
     os.makedirs(meta)

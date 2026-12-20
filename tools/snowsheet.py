@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "server"))
 
 STAC = "https://earth-search.aws.element84.com/v1/search"
-UA = "BeamNG.Earth-research/1.0"
+UA = "RealNG-research/1.0"
 
 
 def utm_forward(lat, lon, zone, south):

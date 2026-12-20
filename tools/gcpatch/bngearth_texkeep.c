@@ -1,4 +1,4 @@
-// texkeep: keep BeamNG.drive's packed terrain textures across terrain material rebuilds (BeamNG.Earth; README.md).
+// texkeep: keep BeamNG.drive's packed terrain textures across terrain material rebuilds (RealNG; README.md).
 // Part of the same preload library as bngearth_gcpatch.c (one LD_PRELOAD for both; its own switch and status file).
 //
 // Every .ter swap (and every TerrainBlock::updateMaterial, the mod's setBase) makes the engine's next draw drop the
@@ -14,7 +14,7 @@
 // for the same path and profile; otherwise it calls the stock function and keeps the result. The loader's second call
 // (0x173f71e, after it re-packed an outdated or missing cache file) always goes to the stock function and drops a kept
 // texture of that path first. Kept textures are released least-recently-used first beyond MAX_KEEP entries or
-// MAX_KEEP_MB, and all of them when the BeamNG.Earth level ends (the level flag gone). Every other caller and every
+// MAX_KEEP_MB, and all of them when the RealNG level ends (the level flag gone). Every other caller and every
 // other level: the stock function, nothing kept.
 //
 // Found by code, not by address (2026-11-22: BeamNG 0.40.6 moved a vtable by 0x20 and the old exact-address check
@@ -353,8 +353,8 @@ static void *watch(void *arg) {
                                  atomic_load(&st_evicted) + (unsigned long long)g_nkeep;
         if (on != last_on || (++tick % 8 == 0 && sum != last_sum)) {
             char msg[900];
-            status_line(msg, sizeof msg, on ? (g_dry ? "applied (dry run: counting only), BeamNG.Earth level"
-                                                     : "applied: terrain packs kept across rebuilds (BeamNG.Earth level)")
+            status_line(msg, sizeof msg, on ? (g_dry ? "applied (dry run: counting only), RealNG level"
+                                                     : "applied: terrain packs kept across rebuilds (RealNG level)")
                                             : "stock: another level");
             bnge_report(TAG, STATUS_FILE, msg);
             last_on = on;
@@ -476,8 +476,8 @@ __attribute__((constructor)) static void bngearth_texkeep(void) {
         return;
     }
     pthread_detach(th);
-    snprintf(msg, sizeof msg, "%s (%s)", g_dry ? "ready (dry run): counting while the BeamNG.Earth level runs"
-                                               : "ready: applied while the BeamNG.Earth level runs", g_found);
+    snprintf(msg, sizeof msg, "%s (%s)", g_dry ? "ready (dry run): counting while the RealNG level runs"
+                                               : "ready: applied while the RealNG level runs", g_found);
     bnge_report(TAG, STATUS_FILE, msg);
 }
 #endif

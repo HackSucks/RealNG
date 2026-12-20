@@ -35,9 +35,9 @@ class ReleaseNotes(unittest.TestCase):
         out = rn.notes("2.0.1-beta", SAMPLE)
         self.assertTrue(out.startswith("### Fixed\n- Two."))
         self.assertNotIn("One.", out)
-        self.assertIn("## How to launch BeamNG.Earth", out)
+        self.assertIn("## How to launch RealNG", out)
         self.assertGreater(out.index("How to launch"), out.index("Two."))
-        self.assertIn("BeamNG.Earth-2.0.1-beta.exe", out)
+        self.assertIn("RealNG-2.0.1-beta.exe", out)
         self.assertNotIn("{version}", out)
         self.assertNotIn("<!--", out)
 

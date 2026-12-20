@@ -95,7 +95,7 @@ end
 -- Send one stations message; the id, or nil and why.
 function M.send(lat, lon, rKm, kinds, mode)
   local core = M.core()
-  if not core or not core.requestStations then return nil, 'BeamNG.Earth is not loaded' end
+  if not core or not core.requestStations then return nil, 'RealNG is not loaded' end
   local id = M.newId()
   if not core.requestStations(id, lat, lon, rKm, kinds, mode) then return nil, 'Companion server not connected' end
   return id

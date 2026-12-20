@@ -1,4 +1,4 @@
-# BeamNG.Earth v1.3: satellite imagery, unified near/far visuals, no visible terrain updates
+# RealNG v1.3: satellite imagery, unified near/far visuals, no visible terrain updates
 
 Builds on v1.2 (docs/V1_2_DESIGN.md + §12 probe results, server protocol v3). Everything not mentioned
 here stays as in v1.2. Written 2026-10-10 by the lead from user feedback and in-game probes.

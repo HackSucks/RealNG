@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
-<asset><contributor><authoring_tool>BeamNG.Earth tools/build_plume_assets.py (after devo343's Earth Power Plants)</authoring_tool></contributor>
+<asset><contributor><authoring_tool>RealNG tools/build_plume_assets.py (after devo343's Earth Power Plants)</authoring_tool></contributor>
 <unit meter="1" name="meter"/><up_axis>Z_UP</up_axis></asset>
 <library_effects><effect id="bne_plume_c-fx"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.9 0.9 0.9 1</color></diffuse></lambert></technique></profile_COMMON></effect></library_effects>
 <library_materials><material id="bne_plume_c-mat" name="bne_plume_c"><instance_effect url="#bne_plume_c-fx"/></material></library_materials>

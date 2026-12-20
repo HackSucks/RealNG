@@ -1,4 +1,4 @@
-// Data-only volumetric cloud settings while BeamNG.Earth's flag and control record are present.
+// Data-only volumetric cloud settings while RealNG's flag and control record are present.
 // The grass watcher's 250 ms poll runs this too. No calls into the engine or writes to its code.
 #define _GNU_SOURCE
 #include "bngearth_sigs.h"
@@ -88,7 +88,7 @@ static int read_values(uintptr_t addr, uint32_t values[CC_NVALUES]) {
 
 static const char *update(const struct cc_control *ctl, int on) {
     if (!ctl->mask && !g_saved_mask)
-        return on ? "ready (stock; no valid control record)" : "ready (stock outside the BeamNG.Earth level)";
+        return on ? "ready (stock; no valid control record)" : "ready (stock outside the RealNG level)";
     struct cc_layer layer, check;
     if (!read_layer(&layer)) return "ready (waiting for a valid CloudLayer)";
     if (!same_layer(layer, g_owner)) {
@@ -123,7 +123,7 @@ static const char *update(const struct cc_control *ctl, int on) {
         }
         if (!use) g_saved_mask &= ~bit;
     }
-    return ctl->mask ? "applied (BeamNG.Earth level; settings)" : "stock (settings restored)";
+    return ctl->mask ? "applied (RealNG level; settings)" : "stock (settings restored)";
 }
 
 void bnge_cloudctl_poll(int on, int level_changed) {
@@ -181,7 +181,7 @@ void bnge_cloudctl_init(void) {
             snprintf(g_found, sizeof g_found, "; found by signature: singleton %#lx; build id %s",
                      g_targets.layer - m.base, id);
             bnge_temp_path(g_ctl_path, sizeof g_ctl_path, CTL_FILE);
-            g_status = "ready (stock outside the BeamNG.Earth level)";
+            g_status = "ready (stock outside the RealNG level)";
         }
     }
     char msg[480];

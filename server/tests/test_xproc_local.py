@@ -261,7 +261,7 @@ class SwitchTest(unittest.TestCase):
         import ctypes
         with mock.patch.object(ctypes.windll.kernel32, "GetDriveTypeW", return_value=3), \
                 mock.patch.object(xproc, "seek_penalty", return_value=True):
-            self.assertTrue(xproc._apart_and_slow(other + r"\BeamNG.Earth\cache"))       # a hard disk
+            self.assertTrue(xproc._apart_and_slow(other + r"\RealNG\cache"))       # a hard disk
         with mock.patch.object(ctypes.windll.kernel32, "GetDriveTypeW", return_value=3), \
                 mock.patch.object(xproc, "seek_penalty", return_value=None):
             self.assertTrue(xproc._apart_and_slow(other + r"\cache"))       # a USB bridge that does not say
@@ -824,7 +824,7 @@ class SharedDriveTest(_Servers, unittest.TestCase):
         types = {"E:": 3, "F:": 3, "Z:": 4}
         with mock.patch.object(xproc, "_IS_NT", True), mock.patch.object(xproc, "_real", side_effect=lambda p: p), \
                 mock.patch.object(xproc, "_drive_type", side_effect=lambda root: types.get(root[:2].upper(), 0)):
-            for cache, shared, table in ((r"E:\BeamNG.Earth\cache", True, shares),
+            for cache, shared, table in ((r"E:\RealNG\cache", True, shares),
                                          (r"F:\cache", False, shares),
                                          (r"F:\cache", False, {}),
                                          (r"F:\cache", True, None),             # (the list cannot be read)
@@ -1016,7 +1016,7 @@ class AutoDestinationTest(unittest.TestCase):
             return xproc._apart_and_slow(cache)
 
     def test_a_local_hard_disk_and_a_local_temporary_folder(self):
-        self.assertTrue(self.rule(r"E:\BeamNG.Earth\cache", r"C:\Users\u\AppData\Local\Temp", {"E:": 3, "C:": 3}))
+        self.assertTrue(self.rule(r"E:\RealNG\cache", r"C:\Users\u\AppData\Local\Temp", {"E:": 3, "C:": 3}))
         self.assertTrue(self.rule(r"E:\cache", r"C:\Temp", {"E:": 2, "C:": 3}, seek=None))
 
     def test_a_temporary_folder_on_a_mapped_network_drive(self):

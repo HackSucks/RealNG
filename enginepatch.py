@@ -10,7 +10,7 @@ its MainLoopTimer add with xmm0 = raw right after it stored dtReal; that call's 
 near the game's code (tools/gcpatch/win: a trampoline that keeps every argument register, the filter of
 tools/gcpatch/bngearth_dtfilter.h compiled to Win64 machine code, its state), which overwrites dtReal once a frame.
 The code is found by its instructions (displacements masked; one match only), checked against the build's own
-addresses, and patched with the game's threads suspended for the 4-byte write. While the BeamNG.Earth level flag
+addresses, and patched with the game's threads suspended for the 4-byte write. While the RealNG level flag
 (<user>/temp/beamngearth_gcpatch_on, written by the mod) exists the filter runs; otherwise the block leaves dtReal as
 the engine made it. Status: <user>/temp/beamngEarth_dtsmooth.txt (as the Linux library).
 
@@ -200,7 +200,7 @@ def write_status(user_dir, name, msg):
 
 
 def keep_saying(user_dir, name, msg):
-    """A patch that does not act (off, not applied) says so again each time the BeamNG.Earth level starts, so its status
+    """A patch that does not act (off, not applied) says so again each time the RealNG level starts, so its status
     line is as fresh as an acting one's (the mod reads them a few seconds after its level started and warns about one
     not applied: enginepatches.lua; the Linux library does the same, bnge_report_sticky). A daemon thread polling the
     level flag (os.path.exists) every FLAG_POLL_S for as long as the launcher runs."""
@@ -569,7 +569,7 @@ class DtSmoothWin:
                     return
                 mode = self.mode
                 if want and not on:
-                    report(self.user_dir, "applied: steady game speed (BeamNG.Earth level; launcher patch)", self.log)
+                    report(self.user_dir, "applied: steady game speed (RealNG level; launcher patch)", self.log)
                 elif not want and on is not None:
                     try:
                         s = self.stats()
@@ -703,7 +703,7 @@ def attach(user_dir, wait_s=600.0, log=None, block=True, with_cloudctl=False, st
             report_sticky(user_dir, f"not applied: {why}; stock", log)
             d = None
         else:
-            report(user_dir, "ready: applied while the BeamNG.Earth level runs (launcher patch, block at %#x, call at %#x)"
+            report(user_dir, "ready: applied while the RealNG level runs (launcher patch, block at %#x, call at %#x)"
                    % (d.block, d.hook["site"]), log)
     if cloud:
         try:
@@ -714,7 +714,7 @@ def attach(user_dir, wait_s=600.0, log=None, block=True, with_cloudctl=False, st
             keep_saying(user_dir, cloud_status, msg)
             cloud = None
         else:
-            cloud.report("ready (stock until the BeamNG.Earth level and control record)")
+            cloud.report("ready (stock until the RealNG level and control record)")
     image = None            # (tens of MB of code: not kept while the game runs)
 
     def run():

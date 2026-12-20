@@ -1,4 +1,4 @@
-# BeamNG.Earth viewer (`native/viewer`)
+# RealNG viewer (`native/viewer`)
 
 A browser view of exactly what earthd sends the game: the far field with its imagery, the physics
 block's heightmap, the road meshes, sidewalks, buildings, decks and far buildings. It also overlays
@@ -178,7 +178,7 @@ As in the mod, the viewer sends earthd the messages the in-game map and status b
   `placeNamesOnline`.
 
 earthd's geocoder is Photon (`server/geocode.py`), not Nominatim. At the time of writing Photon
-answers HTTP 403 to earthd's `BeamNG.Earth/...` User-Agent (GitHub #602), and the search box says so.
+answers HTTP 403 to earthd's `RealNG/...` User-Agent (GitHub #602), and the search box says so.
 
 **Debug switch:** "Geocode in the viewer" makes the page ask Photon itself. It sends the same URLs
 and parses the answers as `geocode.py` does (a line-for-line port, checked against it). It sends one

@@ -1,5 +1,5 @@
-// BeamNG.Earth's tile on the main menu, in the place of the stock "Quick-Start Experiences" tile (the big top-left
-// one): anyone with BeamNG.Earth has done Quick-Start or never will. A click starts BeamNG.Earth in freeroam at
+// RealNG's tile on the main menu, in the place of the stock "Quick-Start Experiences" tile (the big top-left
+// one): anyone with RealNG has done Quick-Start or never will. A click starts RealNG in freeroam at
 // "Where you left off" (levelinfo.lua's spawn_default), the same call the level list's Start button makes
 // (levelTiles.lua: freeroam_freeroam.startFreeroamByName(levelName, spawnPointName)). Quick-Start stays reachable
 // from the menu's Discover page.
@@ -14,7 +14,7 @@ export const MENU_ROUTES = new Set(["menu", "menu.others", "menu.discover"])
 export const LEVEL = "beamng_earth"
 export const SPAWN = "spawn_default"
 export const PREVIEW = "/levels/beamng_earth/beamng_earth_preview.jpg"
-export const TITLE = "BeamNG.Earth"
+export const TITLE = "RealNG"
 const GLOBE_GLYPH = "\uECA2" // bngIcons "globe" (assets/fonts/bngIcons/bngIcons.js)
 const HIDDEN_ATTR = "data-beamng-earth-hidden"
 
@@ -26,7 +26,7 @@ export const SERVER_LUA = "(function() local ok, up = pcall(function() local n =
   "local s = require('socket').tcp() s:settimeout(0.25) local r = s:connect(n.HOST or '127.0.0.1', n.PORT or 47613) " +
   "s:close() return r == 1 end) return (ok and up == true) and 'up' or 'down' end)()"
 const SERVER_POLL_MS = 15000
-// the setting (Interface: "BeamNG.Earth on the main menu", the user 2026-11-17: the tile as a toggle); on unless it is off
+// the setting (Interface: "RealNG on the main menu", the user 2026-11-17: the tile as a toggle); on unless it is off
 export const SETTING_LUA = "(beamngEarth_settings and beamngEarth_settings.get and " +
   "beamngEarth_settings.get('mainMenuTile') == false) and 'off' or 'on'"
 
@@ -114,7 +114,7 @@ export function makeTile(stock) {
   if (icon) icon.textContent = GLOBE_GLYPH
   const text = t.querySelector(".label-container .text")
   if (text) text.textContent = TITLE
-  t.setAttribute("title", translate("menu.startFreeroam", "Start BeamNG.Earth in freeroam, where you left off"))
+  t.setAttribute("title", translate("menu.startFreeroam", "Start RealNG in freeroam, where you left off"))
   t.addEventListener("click", start)
   t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start() } })
   return t
@@ -175,7 +175,7 @@ function onRoute(route) {
 
 export function refreshTileLanguage() {
   if (!tile) return
-  tile.title = translate("menu.startFreeroam", "Start BeamNG.Earth in freeroam, where you left off")
+  tile.title = translate("menu.startFreeroam", "Start RealNG in freeroam, where you left off")
   paintServer()
 }
 

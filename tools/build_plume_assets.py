@@ -241,7 +241,7 @@ def billow_dae(name, mat, near, far):
         for size in (LOD_NEAR, LOD_FAR))
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
-<asset><contributor><authoring_tool>BeamNG.Earth tools/build_plume_assets.py (after devo343's Earth Power Plants)</authoring_tool></contributor>
+<asset><contributor><authoring_tool>RealNG tools/build_plume_assets.py (after devo343's Earth Power Plants)</authoring_tool></contributor>
 <unit meter="1" name="meter"/><up_axis>Z_UP</up_axis></asset>
 <library_effects><effect id="{mat}-fx"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.9 0.9 0.9 1</color></diffuse></lambert></technique></profile_COMMON></effect></library_effects>
 <library_materials><material id="{mat}-mat" name="{mat}"><instance_effect url="#{mat}-fx"/></material></library_materials>

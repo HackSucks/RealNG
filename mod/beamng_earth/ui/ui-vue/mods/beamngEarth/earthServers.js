@@ -1,10 +1,10 @@
 import { t } from "./i18n.js"
 
-// A "BeamNG.Earth" category in BeamMP's server browser (main menu > More > BeamMP), listing the BeamNG.Earth servers
+// A "RealNG" category in BeamMP's server browser (main menu > More > BeamMP), listing the RealNG servers
 // (the user, 2026-10-24: "you can add it as a new tab that just shows a list of .earth servers"; 2026-10-25: "use the
 // official list (look at the other categories) and make the category have its own unique color and have my official
 // server appear at the top of the list with a special color"). Those servers are Private in BeamMP, so players
-// without BeamNG.Earth never see them; the list comes from our list service through beamngEarth_serverlist (Lua,
+// without RealNG never see them; the list comes from our list service through beamngEarth_serverlist (Lua,
 // polled here).
 //
 // BeamMP's own categories (Official, Featured, Partner, Favorites) are views of one page, its servers view
@@ -76,7 +76,7 @@ function toBeamMP(s, i) {
   return {
     ip: s.ip, port: s.port, sname: name, name, strippedName: stripped,
     sortName: (s.official ? "0 " : "1 ") + stripped.toLowerCase(),
-    map: "BeamNG.Earth", mapName: "BeamNG.Earth",
+    map: "RealNG", mapName: "RealNG",
     players: s.players, maxplayers: s.maxPlayers, playerslist: s.playerslist || "",
     version: s.version || "", location: s.location || "", owner: "",
     // the server's own description (ServerConfig.toml), else where its players are
@@ -125,7 +125,7 @@ async function poll(request) {
     officialNames = new Set(ours.filter(s => s.bngeOfficial).map(s => s.strippedName))
     place()
   } catch (e) {
-    console.error("BeamNG.Earth: the server list", e)
+    console.error("RealNG: the server list", e)
   }
 }
 
@@ -194,7 +194,7 @@ function inject() {
   if (!after && !spacer) return
   const button = document.createElement("button")
   button.className = "nav-btn bnge-earth-tab"
-  button.textContent = "BeamNG.Earth"
+  button.textContent = "RealNG"
   button.title = t("multiplayer.tabHelp")
   // BeamMP's styles are scoped to its own elements (Vue's data-v-* marks): the same marks give ours its look
   const sample = sidebar.querySelector(".nav-btn")
@@ -229,13 +229,13 @@ export function start() {
   observer = new MutationObserver(() => {
     if (!active || !document.querySelector(".beammp-route")) return
     inject()
-    if (!bmp && document.querySelector(".beammp-route .sidebar")) hook().catch(e => console.error("BeamNG.Earth: BeamMP's state", e))
+    if (!bmp && document.querySelector(".beammp-route .sidebar")) hook().catch(e => console.error("RealNG: BeamMP's state", e))
     mark()
   })
   // (class changes too: Vue sets a row's whole class list again when its selection changes)
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] })
   inject()
-  if (document.querySelector(".beammp-route .sidebar")) hook().catch(e => console.error("BeamNG.Earth: BeamMP's state", e))
+  if (document.querySelector(".beammp-route .sidebar")) hook().catch(e => console.error("RealNG: BeamMP's state", e))
 }
 
 export function stop() {

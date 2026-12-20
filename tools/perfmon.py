@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live performance monitor for a BeamNG.Earth session.
+"""Live performance monitor for a RealNG session.
 
 Every INTERVAL s: frame stats from beamngEarth_perfmon, mod status, server CPU/RSS, new
 server log lines. Every sample goes to a JSONL file; stdout (one line = one event) only

@@ -1,4 +1,4 @@
-# BeamNG.Earth v1 — build spec
+# RealNG v1 — build spec
 
 Read `docs/ARCHITECTURE.md` first (especially "Phase 0 probe results"). This
 file is the contract between the companion server (`server/`) and the mod
@@ -98,11 +98,11 @@ file is the contract between the companion server (`server/`) and the mod
   (256 px, z≤15, global).
 - Both are Web Mercator (±85.05°). Beyond that, v1 returns sea level 0 (polar sources come later).
 - Disk cache: `~/.cache/beamng-earth/dem/<source>/<z>/<x>/<y>.<ext>`. Concurrent fetches go through a small
-  thread pool. Send a polite User-Agent "BeamNG.Earth/0.1 (+personal mod)".
+  thread pool. Send a polite User-Agent "RealNG/0.1 (+personal mod)".
 - Attribution text (show in the mod UI): "Elevation: Mapterhorn (CC-BY etc., see mapterhorn.com), AWS Terrain Tiles / Mapzen".
 
 ## Mod UI (v1)
-- An imgui window "BeamNG.Earth" showing:
+- An imgui window "RealNG" showing:
   - Connection status, current anchor lat/lon, player lat/lon, and distance to the rebase threshold.
   - Lat/lon input fields (default 36.5785, -118.2923, near Mt Whitney/Lone Pine, CA) and a **Teleport** button.
     Teleport = prepare_anchor at that position, then on anchor_ready commit and place the player vehicle at

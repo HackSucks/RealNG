@@ -6,7 +6,7 @@ puis le lancement décrit dans [FRANCE_ROADS.md](FRANCE_ROADS.md). La section
 d'installation `_173` ci-dessous documente l'étape historique précédente.
 
 Cet ajout construit de nouveaux modèles de maisons à partir des emprises réelles
-déjà utilisées par BeamNG.Earth. Il choisit leur apparence à la position de
+déjà utilisées par RealNG. Il choisit leur apparence à la position de
 chaque maison, dans toute la France métropolitaine. Les immeubles et les types
 connus de commerces, bureaux, écoles, églises, entrepôts, garages et autres
 bâtiments continuent d'utiliser le générateur précédent.
@@ -36,7 +36,7 @@ génération ; les téléchargements peuvent être conservés.
 
 Fermer le jeu et l'ancien serveur. Remplacer le fichier
 `build/ajouter_routes_panneaux_france_173.py` par le nouveau, puis, depuis
-`BeamNG.Earth-PR` :
+`RealNG-PR` :
 
 ```powershell
 py -3.12 .\build\ajouter_routes_panneaux_france_173.py
@@ -51,7 +51,7 @@ départ ainsi que les versions précédentes de cette extension. Si un fichier a
 `tester_france.bat` active les routes françaises, les maisons régionales et la
 détection prudente des maisons sans type, puis lance le serveur Python. Accepter
 la synchronisation du mod si `start.py` la demande, puis ouvrir le niveau
-BeamNG.Earth. Le lanceur officiel `.exe` ne charge pas ce code Python.
+RealNG. Le lanceur officiel `.exe` ne charge pas ce code Python.
 
 Réglages équivalents pour un lancement manuel :
 

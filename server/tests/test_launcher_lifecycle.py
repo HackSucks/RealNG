@@ -1746,7 +1746,7 @@ class SpawnedChildTest(unittest.TestCase):
     spawn_main (Windows: OSError, winerror 5): one line and exit code ORPHAN_EXIT, not a traceback. Only that case
     (Codex r248a P2-5): winerror 5, raised by the handle copy, the parent process gone. Everything else is raised."""
 
-    ARGV = ["BeamNG.Earth.exe", "--multiprocessing-fork", "parent_pid=4242", "pipe_handle=2"]
+    ARGV = ["RealNG.exe", "--multiprocessing-fork", "parent_pid=4242", "pipe_handle=2"]
 
     @staticmethod
     def denied(winerror=5):
@@ -1814,18 +1814,18 @@ class SpawnedChildTest(unittest.TestCase):
 
     def test_not_a_worker_raises(self):
         with self.assertRaises(PermissionError):
-            self.call(self.handle_copy(self.denied()), argv=["BeamNG.Earth.exe"])
+            self.call(self.handle_copy(self.denied()), argv=["RealNG.exe"])
         with self.assertRaises(PermissionError):
             self.call(self.handle_copy(self.denied()), gone=False,
-                      argv=["BeamNG.Earth.exe", "--multiprocessing-fork", "pipe_handle=2"])
+                      argv=["RealNG.exe", "--multiprocessing-fork", "pipe_handle=2"])
         with mock.patch.object(launcher.multiprocessing, "freeze_support") as fs, \
-                mock.patch.object(sys, "argv", ["BeamNG.Earth.exe"]):
+                mock.patch.object(sys, "argv", ["RealNG.exe"]):
             launcher.spawned_child()
         fs.assert_called_once()
 
     def test_fork_parent_pid(self):
         self.assertEqual(launcher._fork_parent_pid(self.ARGV), 4242)
-        self.assertIsNone(launcher._fork_parent_pid(["BeamNG.Earth.exe"]))
+        self.assertIsNone(launcher._fork_parent_pid(["RealNG.exe"]))
         self.assertIsNone(launcher._fork_parent_pid(["x", "--multiprocessing-fork", "pipe_handle=2"]))
         self.assertIsNone(launcher._fork_parent_pid(["x", "--multiprocessing-fork", "parent_pid=abc"]))
         self.assertIsNone(launcher._fork_parent_pid(["x", "--multiprocessing-fork", "parent_pid=0"]))
@@ -2287,7 +2287,7 @@ class SpawnSitesTest(unittest.TestCase):
 class ServerStoppedMessageTest(unittest.TestCase):
     """The stop line names a crash kind from a fixed table; the log's own text (player names, paths, places,
     addresses, ids) is never shown."""
-    TAIL = " See its log for details; restart BeamNG.Earth to reconnect."
+    TAIL = " See its log for details; restart RealNG to reconnect."
     MAX = 260
 
     def say_for(self, code, log_text, path=None):

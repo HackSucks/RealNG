@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BeamNG.Earth performance</title>
+<title>RealNG performance</title>
 <style>
 :root { --bg:#f6f7f9; --card:#fff; --fg:#1b1f24; --mut:#5c6670; --line:#d9dee4; --a:#2f7de1; --b:#20a36b; --w:#d9822b; --sel:#e8f0fc; }
 @media (prefers-color-scheme: dark) { :root { --bg:#111418; --card:#1a1f25; --fg:#e8ecf0; --mut:#98a3ad; --line:#2c333b; --a:#5aa0ff; --b:#3ccf8e; --w:#f0a050; --sel:#1d2c42; } }
@@ -33,7 +33,7 @@ td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; white-space:no
 </head>
 <body>
 <main>
-<h1>BeamNG.Earth performance</h1>
+<h1>RealNG performance</h1>
 <p class="sub">How smoothly the game runs and how well the world keeps up, from players who chose to send anonymous
   performance data. <a href="players">Players online</a></p>
 <div class="ranges" id="ranges">
@@ -91,7 +91,7 @@ td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; white-space:no
   totals and then discarded; a group (a GPU model, a CPU model, a preset, ...) is shown only when at least <span id="k">5</span>
   installs are behind it, the rest are summed as "other". "1% low of a typical 5 minutes" is the median of every
   5-minute window's own 1% low, so one slow machine does not set everyone's figure. What is collected and why:
-  <a href="https://github.com/TecnaGamer/BeamNG.Earth/blob/main/TELEMETRY.md">TELEMETRY.md</a>.</p>
+  <a href="https://github.com/HackSucks/RealNG/blob/realng/TELEMETRY.md">TELEMETRY.md</a>.</p>
 </main>
 <script>
 const base = location.pathname.replace(/performance\/?$/, "");
@@ -172,7 +172,7 @@ function draw() {
     else c1s.innerHTML = `<tr><th>Part</th><th class="r">Freezes</th></tr>` + c.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="r">${n1(v)}</td></tr>`).join("");
     const m = a.machine || {}, s = a.server || {}, l = a.loaded || {};
     const mr = [["Game process memory (most in 5 min)", mb(m.gameMB)], ["Free system memory (least in 5 min)", mb(m.freeMB)],
-      ["VRAM in use (most in 5 min)", mb(m.vramMB)], ["BeamNG.Earth server memory", mb(s.memMB)],
+      ["VRAM in use (most in 5 min)", mb(m.vramMB)], ["RealNG server memory", mb(s.memMB)],
       ["Server CPU cores used", n1(s.cores)], ["Server worker processes", n1(s.workers)], ["Game Lua memory", mb(a.luaHeapMB)],
       ["Lua garbage per minute", mb(a.luaGarbageMB)], ["Road tiles waiting", n1(a.roadsQueued)], ["Trees loaded", n1(l.trees)],
       ["Buildings loaded", n1(l.buildings)], ["Far tiles loaded", n1(l.farTiles)], ["Traffic cars", n1(l.traffic)],

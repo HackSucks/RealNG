@@ -1010,7 +1010,7 @@ def ask_build(cache_dir, vk, bx, by):
         import urllib.request
         body = json.dumps({"v": 1, "vkey": vk, "block": [int(bx), int(by)]}, separators=(",", ":")).encode()
         req = urllib.request.Request(REQUEST_URL, body, {"Content-Type": "application/json",
-                                                         "User-Agent": "BeamNG.Earth"})
+                                                         "User-Agent": "RealNG"})
         try:
             with urllib.request.urlopen(req, timeout=8.0, context=netfetch.windows_ssl_context()) as r:
                 r.read(4096)

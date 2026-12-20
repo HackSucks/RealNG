@@ -8,10 +8,10 @@ starting. Its own update or download can stall before the game opens.
 Close the waiting Earth window, then start single-player immediately:
 
 ```powershell
-& ".\BeamNG.Earth-<VERSION>.exe" --no-beammp
+& ".\RealNG-<VERSION>.exe" --no-beammp
 ```
 
-Linux: `./BeamNG.Earth-<VERSION>-x86_64.AppImage --no-beammp`. Replace `<VERSION>`
+Linux: `./RealNG-<VERSION>-x86_64.AppImage --no-beammp`. Replace `<VERSION>`
 with the downloaded filename's version. This skips BeamMP for one launch without
 uninstalling it or changing saved settings.
 

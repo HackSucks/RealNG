@@ -1,4 +1,4 @@
--- BeamNG.Earth core: GE extension 'beamngEarth_core' (lua/ge/extensions/beamngEarth/core.lua).
+-- RealNG core: GE extension 'beamngEarth_core' (lua/ge/extensions/beamngEarth/core.lua).
 -- Ties together the server connection, the two world-moving mechanisms - terrain-follow (frequent,
 -- same anchor) and origin rebase (rare, new anchor) - the far field, the sky location and the UI.
 -- Contract: docs/V1_3_SPEC.md (protocol 4) over docs/V1_2_DESIGN.md (its section 12 wins), over
@@ -1593,7 +1593,7 @@ local function onMessage(msg)
       local gh = rawget(_G, 'guihooks')
       if gh and gh.trigger then
         local i18n = require('beamngEarth/i18n')   -- (literal: a toast is BBCode + a Vue template)
-        pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = i18n.literal(i18n.critical('hud.memoryWarning.title', nil, 'BeamNG.Earth: not enough memory')), msg = i18n.literal(msg.memoryNote),
+        pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = i18n.literal(i18n.critical('hud.memoryWarning.title', nil, 'RealNG: not enough memory')), msg = i18n.literal(msg.memoryNote),
           config = { timeOut = 30000 } })
       end
     end
@@ -1724,10 +1724,10 @@ local function onMessage(msg)
   elseif t == 'user_dir_mismatch' then  -- the server writes its files where this game does not look (GitHub #770)
     st.userDirMismatch = msg
     log('E', 'beamngEarth', 'the world server writes to ' .. tostring(msg.server) .. ' but the game uses '
-      .. tostring(msg.game) .. ': close BeamNG.Earth and the game and start it again (it uses the game\'s folder then)')
+      .. tostring(msg.game) .. ': close RealNG and the game and start it again (it uses the game\'s folder then)')
     guihooks.trigger('Message', { ttl = 60, category = 'bngEarthUserDir', icon = 'warning',
-      msg = 'BeamNG.Earth is writing the world to a different BeamNG user folder than the game uses, so the map '
-        .. 'cannot load. Close the game and BeamNG.Earth and start BeamNG.Earth again: it will use the game\'s folder '
+      msg = 'RealNG is writing the world to a different BeamNG user folder than the game uses, so the map '
+        .. 'cannot load. Close the game and RealNG and start RealNG again: it will use the game\'s folder '
         .. '(' .. tostring(msg.game) .. ').' })
   elseif t == 'load_progress' then      -- the loading line's counts (server Connection.send_progress)
     st.loadProgress = msg
@@ -1904,7 +1904,7 @@ local function onMessage(msg)
     local w = rawget(_G, 'beamngEarth_weather')
     if w and w.onGravity then w.onGravity(msg) end
   elseif t == 'server_list' then
-    -- the BeamNG.Earth servers for the tab in BeamMP's server browser (serverlist.lua)
+    -- the RealNG servers for the tab in BeamMP's server browser (serverlist.lua)
     local sl = rawget(_G, 'beamngEarth_serverlist')
     if sl and sl.onList then sl.onList(msg) end
   elseif t == 'snow' then
@@ -2881,7 +2881,7 @@ end
 -- releases page (hidden for this session) or dismisses it (hidden until a newer version; settings updateDismissed). It was
 -- a 15 s toast (the user, 2026-10-18: "Make it persistant and add a dismiss buttion or a buttion to open the releases
 -- page").
-M.RELEASES_URL = 'https://github.com/TecnaGamer/BeamNG.Earth/releases/latest'
+M.RELEASES_URL = 'https://github.com/HackSucks/RealNG/releases/latest'
 -- A web page in the player's browser through the server (updates.open_page: only this project's pages, its Discord and
 -- Ko-fi, a GitHub profile): the game's openWebBrowser refuses every site outside its own domain filter, and does
 -- nothing in the native Linux build. Without a server, the game's own call. The settings page's About links.
@@ -2899,8 +2899,8 @@ function M._updateNoticeCopy(info)
   if not copy or copy.revision ~= i18n.revision or copy.latest ~= info.latest or copy.current ~= info.current
     or copy.dev ~= info.dev then
     local versions = { latest = tostring(info.latest), current = tostring(info.current) }
-    local fallback = string.format(info.dev and 'BeamNG.Earth development build %s is available (you have %s).'
-      or 'BeamNG.Earth %s is available (you have %s).', versions.latest, versions.current)
+    local fallback = string.format(info.dev and 'RealNG development build %s is available (you have %s).'
+      or 'RealNG %s is available (you have %s).', versions.latest, versions.current)
     copy = { revision = i18n.revision, latest = info.latest, current = info.current, dev = info.dev,
       release = i18n.critical(info.dev and 'update.devAvailable' or 'update.available', versions, fallback),
       update = i18n.label('update.now', nil, 'Update now') .. '###bngeUpdateNow',
@@ -2938,7 +2938,7 @@ local function drawUpdateNotice()
   end
   local flags = im.WindowFlags_AlwaysAutoResize + im.WindowFlags_NoCollapse + im.WindowFlags_NoSavedSettings
     + im.WindowFlags_NoTitleBar
-  if im.Begin('BeamNG.Earth update##beamngEarthUpdate', nil, flags) then
+  if im.Begin('RealNG update##beamngEarthUpdate', nil, flags) then
     local copy = M._updateNoticeCopy(updateInfo)
     im.TextUnformatted(copy.release)
     local us = updateInfo.status
@@ -3458,7 +3458,7 @@ local function onUpdate(dtReal, dtSim)
   if not st.inOurLevel and not st.active then
     -- Other levels and the menus: nothing but the connection to the world server, kept open (on Linux the
     -- launcher's sign that the game still runs, launcher.game_connected; its messages only store what the
-    -- server is). The user, 2026-10-20: the mod should be effectively off when not playing the BeamNG.Earth map.
+    -- server is). The user, 2026-10-20: the mod should be effectively off when not playing the RealNG map.
     for _, msg in ipairs(net.update(dtReal)) do
       local ok, err = pcall(onMessage, msg)
       if not ok then log('E', 'beamngEarth', 'message ' .. tostring(msg.type) .. ' failed: ' .. tostring(err)) end
@@ -4525,7 +4525,7 @@ function M._releaseMismatch(serverRelease)
   if gh and gh.trigger and M._releaseToasted ~= st.sessionId then
     M._releaseToasted = st.sessionId
     local i18n = require('beamngEarth/i18n')
-    pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = i18n.literal(i18n.critical('hud.mapDataChanged.title', nil, 'BeamNG.Earth: map data changed')),
+    pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = i18n.literal(i18n.critical('hud.mapDataChanged.title', nil, 'RealNG: map data changed')),
       msg = i18n.literal(i18n.critical('hud.mapDataChanged.reload', nil, 'The world server now uses other map data than this level was built with. Load the level again to '
         .. 'continue building the world.')), config = { timeOut = 30000 } })
   end
@@ -4545,10 +4545,10 @@ function M.restartServer()
   if sr.BUSY[r.phase] then return false, 'a restart is under way' end
   if not (net.isConnected() and st.sessionId) then return false, 'the world server is not connected' end
   if not st.restartable then
-    return false, 'this world server was not started by the BeamNG.Earth app: restart it by hand'
+    return false, 'this world server was not started by the RealNG app: restart it by hand'
   end
   -- (the server reads a different user folder's settings file: a restart would start it with that file again, so a
-  -- choice made here stays pending; close the game and BeamNG.Earth and start again, Codex r277 #6)
+  -- choice made here stays pending; close the game and RealNG and start again, Codex r277 #6)
   if st.userDirMismatch then return false, M.RELAUNCH_TEXT end
   -- (the key the server wrote in our own folder: only the game can ask, server srvrestart.write_key)
   local key = M.restartKey()
@@ -4560,7 +4560,7 @@ function M.restartServer()
   log('I', 'beamngEarth', 'world server restart asked (the settings page)')
   return true
 end
-M.RELAUNCH_TEXT = 'The world server uses a different BeamNG user folder: close the game and BeamNG.Earth and start BeamNG.Earth again.'
+M.RELAUNCH_TEXT = 'The world server uses a different BeamNG user folder: close the game and RealNG and start RealNG again.'
 -- For the settings page (settings.uiState): the settings waiting for a restart (values: the player's, as in effect;
 -- order: theirs; needs: settings.NEEDS),
 -- whether the button can be offered (never while this connection's server reads another user folder's settings file:

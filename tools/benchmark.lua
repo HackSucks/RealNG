@@ -1,4 +1,4 @@
--- BeamNG.Earth visual benchmark: the GE side of tools/benchmark.py (docs/DEVTOOLS.md "Visual
+-- RealNG visual benchmark: the GE side of tools/benchmark.py (docs/DEVTOOLS.md "Visual
 -- benchmark"). The tool sends this chunk through the game's MCP run_lua; there is no mod file.
 -- Loading it defines the global BNGE_BENCH and returns 'ok'. Every function takes one JSON string
 -- (or nothing) and returns JSON:

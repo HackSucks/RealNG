@@ -1,5 +1,5 @@
 <template>
-  <!-- One page of BeamNG.Earth's settings in the pause menu: its BeamNG.Earth tab lists the pages down the side
+  <!-- One page of RealNG's settings in the pause menu: its RealNG tab lists the pages down the side
        (index.js registerModTab / registerModButton, the way BeamMP adds its tab: the user, 2026-10-28) and shows the
        page picked here; EarthSettingsSide.vue is the tab's second card. -->
   <EarthSettingsBody :page="page" />

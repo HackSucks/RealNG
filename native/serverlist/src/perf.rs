@@ -1,6 +1,6 @@
 //! The anonymous performance data (TELEMETRY.md sections 2-5; the app's server/perfstats.py and the mod's
 //! perfsummary.lua): a report's "perf" section is folded into daily totals per group (everyone, an app version, a GPU
-//! model, a CPU model, a BeamNG.Earth quality preset, a screen class, an OS, a RAM size, the window's main scene, VRAM,
+//! model, a CPU model, a RealNG quality preset, a screen class, an OS, a RAM size, the window's main scene, VRAM,
 //! graphics API, vsync, refresh rate, other mods, frame pacing, the window's memory state, the server's size ...) and
 //! then dropped: no report is kept. An install's setup (its machine and settings, sent once a session) is held in
 //! memory only, to know which groups its windows count for; the install id is never written next to the numbers (a

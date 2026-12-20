@@ -1,4 +1,4 @@
--- BeamNG.Earth: the whole earth for the 3D map's far-out views (server globe.py; the user, 2026-11-07: "zoom out far
+-- RealNG: the whole earth for the 3D map's far-out views (server globe.py; the user, 2026-11-07: "zoom out far
 -- enough to view the entire earth like on google earth"). The far tiles reach 2600 km and the game's sky goes wrong
 -- above ~600 km (objects black over its shell), so far out the 3D map draws one sphere of the world: asked once per
 -- anchor while the map's camera is high, shown above SHOW_M (hidden again under HIDE_M), lit by its own texture

@@ -1,4 +1,4 @@
--- BeamNG.Earth: the wet look of our meshes (the weather plan 4.4 item 6; weather phase B): sidewalks, curbs, markings,
+-- RealNG: the wet look of our meshes (the weather plan 4.4 item 6; weather phase B): sidewalks, curbs, markings,
 -- mesh roads and bridge decks, buildings and roofs go darker and glossier while the ground is wet (Lagarde's wet
 -- surfaces: a porous surface darkens as water fills its pores, every surface's roughness falls as a water film forms;
 -- screen-space reflections, where the player has them, then show the lamps and the sky in it).

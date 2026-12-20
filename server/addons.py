@@ -1,10 +1,10 @@
-"""Add-ons: third-party mods and tools for BeamNG.Earth, browsed and installed from the in-game Add-ons page (the user,
+"""Add-ons: third-party mods and tools for RealNG, browsed and installed from the in-game Add-ons page (the user,
 2026-11-05: "add a add-ons page that people can browse, install, run, and manage 3rd party addons for beamng.earth ...
 use the git readme to load an in game description ... git releases to download the latest version and also display a
 change log using previous releases"). docs/ADDONS.md has the design, the add-on authors' side and the modding API.
 
 The registry (data/addons.json, REGISTRY_PATH): the curated list. Only its repos can be installed; nothing of an
-add-on's is bundled with BeamNG.Earth (their licences forbid redistribution): the player's own server downloads each
+add-on's is bundled with RealNG (their licences forbid redistribution): the player's own server downloads each
 from its author's GitHub releases. Per entry: id, name, author, repo, kind, summary, licence, asset (a pattern for
 the release file), and for kind "beamng-mod" the mod's zip name in the game's mods folder (modFile), older names it
 replaces (oldFiles) and its UI apps (uiApps, a hint for the player). trust: "latest" (any release of the author's) or
@@ -31,8 +31,8 @@ sends addon_applied after each, logged here). Never while a BeamMP server is joi
 after the player agreed to that add-on (consent, the page's dialog naming the author).
 
 Kind "companion" (a program beside the game, Live GPS): its release's Python file installed into <data>/addons/<id>/
-and run by BeamNG.Earth's own Python with the companion feed's address (addonrun.Runner: Start / Stop, "Start with
-BeamNG.Earth"); its entry's run: {args, page (its local web page, opened from the card), port, lan (it serves the
+and run by RealNG's own Python with the companion feed's address (addonrun.Runner: Start / Stop, "Start with
+RealNG"); its entry's run: {args, page (its local web page, opened from the card), port, lan (it serves the
 player's Wi-Fi: a phone)}. Kind "link": README, changelog and downloads only.
 
 The local list (<data>/addons/local.json, LOCAL_NAME; same format, entries with local: {file, tag}): add-ons from a
@@ -742,7 +742,7 @@ class Addons:
             if e["minEarth"] and self.version:
                 import updates
                 if updates.newer(e["minEarth"], self.version):
-                    raise AddonError(f"needs BeamNG.Earth {e['minEarth']} or newer")
+                    raise AddonError(f"needs RealNG {e['minEarth']} or newer")
             a = best["asset"]
             if a["size"] > DL_MAX:
                 raise AddonError("the file is too large")
@@ -861,7 +861,7 @@ class Addons:
             raise AddonError(str(err)) from err
 
     def autostart(self):
-        """The companions set to start with BeamNG.Earth, started (the server's start)."""
+        """The companions set to start with RealNG, started (the server's start)."""
         for e in self.entries:
             if e["kind"] == "companion" and (self.runner.state(e["id"]) or {}).get("autostart") is True:
                 try:

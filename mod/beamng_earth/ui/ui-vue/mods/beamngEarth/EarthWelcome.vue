@@ -13,7 +13,7 @@
                 stroke-linecap="round"/>
         </svg>
         <div>
-          <div class="title">{{ welcomeTitle || "Welcome to BeamNG.Earth" }}</div>
+          <div class="title">{{ welcomeTitle || "Welcome to RealNG" }}</div>
           <div v-if="welcomeTitle" class="sub">{{ t('welcome.driveAnywhereOnTheReal') }}</div>
         </div>
       </div>
@@ -44,7 +44,7 @@
             <li><b>{{ t('welcome.ctrlShiftY') }}</b>{{ t('welcome.recordA30SecondPerformance') }}</li>
           </ul>
           <div class="h">{{ t('welcome.settings') }}</div>
-          <p>{{ t('welcome.pauseMenuMods') }} <b>BeamNG.Earth</b>{{ t('welcome.viewDistanceWeatherAndSky') }}</p>
+          <p>{{ t('welcome.pauseMenuMods') }} <b>RealNG</b>{{ t('welcome.viewDistanceWeatherAndSky') }}</p>
           <div class="h">{{ t('welcome.data') }}</div>
           <p class="small">{{ t('welcome.imageryElevationAndMapData') }}</p>
           <p class="small preview">{{ t('welcome.aBetaExpectSomeRough') }}</p>
@@ -81,7 +81,7 @@ import { t, direction, confirmationShown, readable } from "./i18n.js"
 import { ref, reactive, computed, onMounted, onUnmounted, nextTick, watchPostEffect } from "vue"
 import { openLink } from "./earthSettingsStore.js"
 
-const DOC_URL = "https://github.com/TecnaGamer/BeamNG.Earth/blob/main/TELEMETRY.md"
+const DOC_URL = "https://github.com/HackSucks/RealNG/blob/realng/TELEMETRY.md"
 const rootEl = ref(null)
 const connected = ref(null)
 const privacy = reactive({ needed: false, telemetry: false, perf: false, net: false })
@@ -102,7 +102,7 @@ const welcomeTitle = computed(() => translated("welcome.welcomeToBeamNGEarth"))
 const consentCopy = computed(() => ({
   heading: translated("welcome.anonymousStatistics") || "Anonymous statistics",
   summary: translated("welcome.beamNGEarthCanSendSmall") ||
-    "BeamNG.Earth can send small anonymous reports to our server every 5 minutes. " +
+    "RealNG can send small anonymous reports to our server every 5 minutes. " +
     "They never say who or where you are: no name, account, address, coordinates or places. " +
     "They show how many people play, keep the free map services from being overloaded, and tell us what makes the game slow or crash. " +
     "Choose whether and what to send. You can change it any time in settings.",

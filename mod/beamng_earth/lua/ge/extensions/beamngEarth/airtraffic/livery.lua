@@ -1,4 +1,4 @@
--- From devo343's Live Air Traffic add-on (with permission; CREDITS.md), moved into BeamNG.Earth for the native
+-- From devo343's Live Air Traffic add-on (with permission; CREDITS.md), moved into RealNG for the native
 -- live air traffic (beamngEarth/airtraffic.lua).
 -- Live Air Traffic: how each aircraft looks: its colour scheme (tail, winglets, stripe, engine covers: one of the
 -- PALETTES in tools/build_aircraft_models.py, by airline) and its length (a stretched or shortened version of its

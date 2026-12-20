@@ -84,7 +84,7 @@ def fetch_route(name, cache):
             return json.load(f)["points"]
     (la0, lo0), (la1, lo1) = ROUTES[name]
     req = urllib.request.Request(routing.url(la0, lo0, la1, lo1),
-                                 headers={"User-Agent": "BeamNG.Earth-dev-eta-sim/1 (one-off test routes)"})
+                                 headers={"User-Agent": "RealNG-dev-eta-sim/1 (one-off test routes)"})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = json.loads(r.read().decode())
     out = routing.parse(data)

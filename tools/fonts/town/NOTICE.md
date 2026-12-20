@@ -8,7 +8,7 @@ Tratex Svart / Vit: unmodified TrueType files supplied by Transportstyrelsen / V
 
 DejaVu Sans: Bitstream Vera license and DejaVu public-domain modifications; see ../DejaVu-LICENSE.txt and the existing regional_signs/FONT-LICENSE.txt. Regular weight is used for glyphs missing from the national-style fonts. The legacy alphabet retains the previous font metrics for unrelated directional signs.
 
-The shared PNG atlas is rendered from these fonts. The font binaries themselves are not modified. Name matching, font selection and layout code are part of BeamNG.Earth; each third-party source retains its own license.
+The shared PNG atlas is rendered from these fonts. The font binaries themselves are not modified. Name matching, font selection and layout code are part of RealNG; each third-party source retains its own license.
 
 CCRIGE: digitization by Javi Casas / swaree, based on Spanish national road-sign alphabet drawings. https://github.com/swaree/CCRIGE . Copyright 2023 Javi Casas; 2022 Ministerio del Interior / Ministerio de Transportes, Movilidad y Agenda Urbana. SIL OFL 1.1; see CCRIGE-LICENSE. The digital file is a reconstruction, not supplied as an official ministry font binary.
 

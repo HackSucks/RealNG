@@ -1,4 +1,4 @@
-# BeamNG.Earth: quick start
+# RealNG: quick start
 
 Drive anywhere on the real Earth in BeamNG.drive. This page gets you from the download to driving
 in a few minutes. No programming needed.
@@ -14,7 +14,7 @@ in a few minutes. No programming needed.
   while you play.
 
 ## Install (3 steps)
-1. **Unzip** `BeamNG.Earth-<version>.zip` anywhere you like (for example your Documents folder).
+1. **Unzip** `RealNG-<version>.zip` anywhere you like (for example your Documents folder).
 2. **Run the installer.** Open the unzipped folder and:
    - Windows: double-click `run_server.bat`. The first time, it runs the installer for you. (Or
      open a terminal in the folder and type `py install.py`.)
@@ -27,8 +27,8 @@ in a few minutes. No programming needed.
 3. **Play.**
    - Start the world server: `run_server.bat` (Windows) or `./run_server.sh` (Linux). Keep its
      window open while you play; close it when you are done.
-   - Start BeamNG.drive, go to **Freeroam** and pick the **BeamNG.Earth** level. The first time, a short
-     welcome page explains the basics (it is in the settings page too: Pause menu > Mods > BeamNG.Earth).
+   - Start BeamNG.drive, go to **Freeroam** and pick the **RealNG** level. The first time, a short
+     welcome page explains the basics (it is in the settings page too: Pause menu > Mods > RealNG).
 
 ## Going places
 - Press **M** (the game's map key) or open **Map** in the pause menu for the **world map**:
@@ -71,12 +71,12 @@ issue**, **Bug**, **Idea / suggestion**), type a short title and what you saw, a
 or low fps, press **Ctrl+Shift+Y** instead while it happens: the **performance profiler** records 30 s
 of frame times, then opens the same window.
 
-**Send to the developers** sends the report privately to the BeamNG.Earth developers (not published): its window shows
+**Send to the developers** sends the report privately to the RealNG developers (not published): its window shows
 exactly what goes, lets you leave out the screenshot, the exact location and the logs, and gives you a report id to
 quote on Discord. Nothing is sent before you click Send there ([TELEMETRY.md](../TELEMETRY.md#reports-you-send)).
 Each report is a folder (the window shows where) with `issue.md`, a ready-to-post GitHub issue you
 can edit first. The **Open GitHub issue page** button in the game opens the new-issue page on
-<https://github.com/TecnaGamer/BeamNG.Earth/issues> with your text; **Open folder** shows the report folder, so you
+<https://github.com/HackSucks/RealNG/issues> with your text; **Open folder** shows the report folder, so you
 can drag `screenshot.jpg` into the issue. If the page opens without the text, copy issue.md's text into it.
 (From a source copy, `python3 tools/reports.py --root <reports folder> issue N` does the same with an edit step first;
 `list` shows the numbers. Without `--root` it searches the first reports folder it finds, which may not hold the report
@@ -85,7 +85,7 @@ you just saved: use Open folder to be sure.)
 **The log file.** For freezes, stutters or anything slow, the world server's log is the most useful thing to send
 (Discord or the GitHub issue): `%LOCALAPPDATA%\beamng-earth\logs\server.log` on Windows,
 `~/.cache/beamng-earth/logs/server.log` on Linux and the Steam Deck. Send it right after it happens: it starts over each
-time the BeamNG.Earth app starts. Besides how long each piece of ground took to build, it has your computer and
+time the RealNG app starts. Besides how long each piece of ground took to build, it has your computer and
 graphics settings (`game: machine:` lines) and the game's own performance lines:
 - `game: perf hitch`: a frame of 0.1 s or more, with where you were (latitude, longitude), your speed, which parts of
   the mod and of the game took the time, and what the mod was loading;
@@ -100,7 +100,7 @@ graphics settings (`game: machine:` lines) and the game's own performance lines:
   backup name (for example `.venv-backup`). Then open a terminal in the project folder and run
   `py -3.12 install.py`. Installing another Python and rerunning the installer alone does not
   change the interpreter in an existing `.venv`. Alternatively, use the standalone Windows
-  `.exe` from the [Releases page](https://github.com/TecnaGamer/BeamNG.Earth/releases), which
+  `.exe` from the [Releases page](https://github.com/HackSucks/RealNG/releases), which
   includes Python and the server's packages.
 - **"Looking for the world server" / "server not connected" banner** in the game: the server is not
   running. Start `run_server.bat` / `./run_server.sh` and wait a few seconds; the game reconnects
@@ -119,4 +119,4 @@ graphics settings (`game: machine:` lines) and the game's own performance lines:
 The map comes from free and open data sources (USGS, Copernicus Sentinel-2 via ESA WorldCover and EOX, Mapterhorn, OpenStreetMap
 and Overture contributors, and more). The full list and their licences are in
 [CREDITS.md](../CREDITS.md); the game also shows the credits on screen.
-BeamNG.Earth is an unofficial fan project, not made or endorsed by BeamNG GmbH.
+RealNG is an unofficial fan project, not made or endorsed by BeamNG GmbH.

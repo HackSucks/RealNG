@@ -5,7 +5,7 @@
 import assert from "node:assert/strict"
 import { restartView } from "../beamng_earth/ui/ui-vue/mods/beamngEarth/earthRestart.js"
 
-const names = { expAiTunnels: "Traffic through tunnels", groundGrid: "Ground grid", maxRamGb: "Max RAM for BeamNG.Earth" }
+const names = { expAiTunnels: "Traffic through tunnels", groundGrid: "Ground grid", maxRamGb: "Max RAM for RealNG" }
 const nameOf = id => names[id]
 
 let v = restartView(undefined, nameOf)
@@ -24,7 +24,7 @@ v = restartView({ pending: ["maxRamGb"], restartable: true, mp: true }, nameOf)
 assert.ok(v.button && /Max RAM/.test(v.text) && /multiplayer only your own world reloads/.test(v.note), "BeamMP: said")
 
 v = restartView({ pending: ["expAiTunnels"], restartable: false }, nameOf)
-assert.ok(v.show && !v.button && /Restart BeamNG.Earth to apply: Traffic through tunnels/.test(v.text),
+assert.ok(v.show && !v.button && /Restart RealNG to apply: Traffic through tunnels/.test(v.text),
   "a server without a supervisor: no button, what to do instead")
 
 v = restartView({ pending: ["expAiTunnels"], restartable: false, busy: true, phase: "starting",

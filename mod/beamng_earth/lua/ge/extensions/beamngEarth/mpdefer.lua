@@ -18,7 +18,7 @@
 -- kept for a spawned car goes the same way once the car is near and on again.
 --
 -- The far test is mpanchor's (FAR_M from our origin), from the car's own position packets (mpanchor.seen) or, before
--- any, its owner's place (mpsession's bngeAnchors). A car whose place is not known (its owner without BeamNG.Earth, or
+-- any, its owner's place (mpsession's bngeAnchors). A car whose place is not known (its owner without RealNG, or
 -- not heard yet) waits UNKNOWN_WAIT_S, then spawns as before. Our own cars, and outside our level or a BeamMP session,
 -- nothing changes: the hook passes every packet through.
 --
@@ -278,7 +278,7 @@ local function release(sid, v, s, why)
 end
 
 -- The record BeamMP made of a spawn handed to it with a place in our frame (now, by its owner's anchor now): a spawn
--- of it waiting in BeamMP's queue may stay there (update's sweep takes in any other of a BeamNG.Earth player's).
+-- of it waiting in BeamMP's queue may stay there (update's sweep takes in any other of a RealNG player's).
 function M.markPosed(sid, posed)
   local recs = records()
   local v = recs and recs[sid]
@@ -337,8 +337,8 @@ local function wrap(orig)
       local d, s = M.distOf(sid, pid)
       local why = nil
       if M.verdict(d, false, 0) == 'spawn' then
-        if not mpanchor.knows(pid) then return orig(raw) end     -- (no BeamNG.Earth: its coordinates as BeamMP's)
-        -- A BeamNG.Earth player's car is handed to BeamMP only with a place in our frame: the spawn's coordinates are
+        if not mpanchor.knows(pid) then return orig(raw) end     -- (no RealNG: its coordinates as BeamMP's)
+        -- A RealNG player's car is handed to BeamMP only with a place in our frame: the spawn's coordinates are
         -- in its owner's frame (another anchor), and BeamMP's queue spawns there when no position packet came first.
         -- None yet: kept till its first packet (mpdefer.update; Codex review 4, 2026-11-15).
         local dec = s and decode(data)
@@ -489,7 +489,7 @@ function M.update(dt)
           local verdict = M.verdict(d, true, w.unknown)
           if verdict == 'spawn' and d == nil then
             if mpanchor.knows(pid) then
-              -- (a BeamNG.Earth player's car is never spawned at the spawn's coordinates, its owner's frame: it waits
+              -- (a RealNG player's car is never spawned at the spawn's coordinates, its owner's frame: it waits
               -- for a place of its own in our frame, however long. Codex review 4, 2026-11-15)
               verdict = 'hold'
             else
@@ -536,7 +536,7 @@ function M.update(dt)
         end
       elseif v.spawnQueue and v.isSpawned == false then
         -- (BeamMP's own queue: a far car queued before the hook was in, or while its place was not known; and any
-        -- spawn of a BeamNG.Earth player's car queued without a place in our frame (before the hook, or while it
+        -- spawn of a RealNG player's car queued without a place in our frame (before the hook, or while it
         -- passed packets through): its coordinates are in its owner's frame. Codex review 4, 2026-11-15)
         local d = M.distOf(sid, pid)
         local unposed = mpanchor.knows(pid) and not v.bngePosed

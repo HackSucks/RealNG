@@ -11,11 +11,11 @@
     "height": "110px",
     "width": "560px"
   },
-  "author": "BeamNG.Earth",
+  "author": "RealNG",
   "version": "1.0",
   "directive": "beamngEarthCredits",
   "appName": "beamngEarthCredits",
-  "category": "BeamNG.Earth",
+  "category": "RealNG",
   "isAuxiliary": false,
   "interactive": "no"
 }

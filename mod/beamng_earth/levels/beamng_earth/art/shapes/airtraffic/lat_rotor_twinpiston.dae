@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
-<asset><contributor><authoring_tool>BeamNG.Earth tools/build_airtraffic_shapes.py (models: devo343, Live Air Traffic)</authoring_tool></contributor><unit meter="1" name="meter"/><up_axis>Z_UP</up_axis></asset>
+<asset><contributor><authoring_tool>RealNG tools/build_airtraffic_shapes.py (models: devo343, Live Air Traffic)</authoring_tool></contributor><unit meter="1" name="meter"/><up_axis>Z_UP</up_axis></asset>
 <library_effects>
 <effect id="lat_dark-fx"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.16 0.17 0.19 1</color></diffuse></lambert></technique></profile_COMMON></effect>
 </library_effects>

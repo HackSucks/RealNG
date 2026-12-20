@@ -82,8 +82,8 @@ def _app_version():
 
 
 SERVER_VERSION = _app_version()
-PROJECT_URL = "https://github.com/TecnaGamer/BeamNG.Earth"
-USER_AGENT = f"BeamNG.Earth/{SERVER_VERSION} (+{PROJECT_URL})"
+PROJECT_URL = "https://github.com/HackSucks/RealNG"
+USER_AGENT = f"RealNG/{SERVER_VERSION} (+{PROJECT_URL})"
 KINDS = ("demand", "prefetch", "background", "predownload", "urgent")
 # "urgent": demand that goes first (the block the player waits on: its base photo). Demand takes a token only while
 # URGENT_TOKENS more stay in the bucket and leaves URGENT_CONC request slots of its own to urgent, so with a host at
@@ -246,7 +246,7 @@ POLICIES = {
                                           optional=True, gzip=True, **TILE_HOST),
     "s3.amazonaws.com": HostPolicy(rate=50.0, burst=100.0, max_conc=8, daily_budget=None,
                                    allow_prefetch=True, offline_ok=True, miss_ttl=None, **TILE_HOST),
-    # BeamNG.Earth's own data on GitHub Pages (railtags.py: the weekly OSM rail shards, ~300 km each, kept on disk)
+    # RealNG's own data on GitHub Pages (railtags.py: the weekly OSM rail shards, ~300 km each, kept on disk)
     "tecnagamer.github.io": HostPolicy(rate=4.0, burst=8.0, max_conc=2, daily_budget=2000, allow_prefetch=True,
                                        offline_ok=True, miss_ttl=7 * DAY, timeout=20.0, max_attempts=2,
                                        base_delay=2.0, breaker_threshold=6, breaker_window=120.0, optional=True,
@@ -344,7 +344,7 @@ POLICIES = {
     "routing.openstreetmap.de": HostPolicy(rate=0.5, burst=1.0, max_conc=1, daily_budget=300, daily_hard=500,
                                            cache_ttl=DAY, miss_ttl=None, max_wait=10.0, timeout=20.0, max_attempts=1, optional=True,
                                            gzip=True),
-    # the BeamNG.Earth server list (native/serverlist on the project's mini PC): the tab in BeamMP's server browser,
+    # the RealNG server list (native/serverlist on the project's mini PC): the tab in BeamMP's server browser,
     # fetched when the player opens it or presses Refresh
     "earth.tgforever.net": HostPolicy(rate=0.2, burst=3.0, max_conc=1, daily_budget=3000, daily_hard=6000,
                                       cache_ttl=0, miss_ttl=None, max_wait=5.0, timeout=8.0, max_attempts=1,
@@ -606,7 +606,7 @@ ROLES = {
     "query.wikidata.org": "notable category search on Enter",
     "routing.openstreetmap.de": "GPS routes",
     "valhalla1.openstreetmap.de": "GPS routes without highways (the normal route meanwhile)",
-    "earth.tgforever.net": "the BeamNG.Earth server list in BeamMP",
+    "earth.tgforever.net": "the RealNG server list in BeamMP",
     "raw.githubusercontent.com": "the update check",
     "api.github.com": "one-click updates",
     "github.com": "one-click updates",

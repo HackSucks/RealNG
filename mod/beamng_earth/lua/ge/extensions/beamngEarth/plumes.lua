@@ -1,4 +1,4 @@
--- BeamNG.Earth: power plants' steam plumes (a plain module, required by core; not an extension).
+-- RealNG: power plants' steam plumes (a plain module, required by core; not an extension).
 -- Ported from devo343's "Earth Power Plants" add-on (earthPowerPlants.lua: the plume maths, plumePath, streakPoints,
 -- windAgo, spring, the cold factor, stretch, billow ageing and the fade hand-over), used with their written permission
 -- (confirmed by the user 2026-11-27).

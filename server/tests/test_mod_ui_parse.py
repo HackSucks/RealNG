@@ -1,7 +1,7 @@
 """The mod's UI scripts must parse as ES modules, the way the game's UI loads them.
 
 2026-11-21: an edit to earthSettingsStore.js put two new settings inside another entry. The game's UI failed to
-transform the module, so the whole BeamNG.Earth menu tab and the map route disappeared, and it reached a dev build
+transform the module, so the whole RealNG menu tab and the map route disappeared, and it reached a dev build
 because no test loaded the UI scripts. `node --check file.js` treats a .js file as CommonJS and did not catch it;
 checking a copy named .mjs parses it as an ES module and does (verified on the broken version).
 Skipped when node is not installed."""

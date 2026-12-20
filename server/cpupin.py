@@ -748,7 +748,7 @@ def player_settings(user_dir, d=None):
         out["models3dmr"] = False
     if not lends(d):
         out["lend"] = False
-    ram = d.get("maxRamGb")                    # the settings page's Max RAM for BeamNG.Earth (budget.SETTING_ENV)
+    ram = d.get("maxRamGb")                    # the settings page's Max RAM for RealNG (budget.SETTING_ENV)
     ram = ram if isinstance(ram, str) else "auto"   # (an enum of strings in the mod: the number 4 is not "4")
     try:
         if ram != "auto" and 0 < float(ram) < 1e6:

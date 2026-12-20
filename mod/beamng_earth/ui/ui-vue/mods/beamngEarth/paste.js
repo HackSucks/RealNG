@@ -1,4 +1,4 @@
-// Pasting into BeamNG.Earth's text boxes (the user, 2026-11-14: "make sure all text boxes (like the custom add ons and
+// Pasting into RealNG's text boxes (the user, 2026-11-14: "make sure all text boxes (like the custom add ons and
 // map search) supports pasting"). The game's embedded browser has no clipboard of its own: Ctrl+V did nothing in them.
 // The text comes from the engine instead (Lua getClipboard(), as the stock multiplayer join box's paste button does)
 // and goes in at the cursor, replacing the selection, within the box's maxlength, one line for an <input>.

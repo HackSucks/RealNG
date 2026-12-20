@@ -1,4 +1,4 @@
-//! weathersynth: BeamNG.Earth's thunder and rain made from physics, rendered offline into the mod's .ogg files.
+//! weathersynth: RealNG's thunder and rain made from physics, rendered offline into the mod's .ogg files.
 //! BeamNG plays sounds from files only (Engine.Audio.playOnce / createSource take a file name; the Lua API has no way to
 //! push samples), so the synthesis runs here and the game plays its output.
 //!

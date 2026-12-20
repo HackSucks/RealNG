@@ -248,7 +248,7 @@ class Coverage:
     def _post(self, cell):
         body = json.dumps({"v": FORMAT, "cell": [int(cell[0]), int(cell[1])]}, separators=(",", ":")).encode()
         req = urllib.request.Request(self.request_url, body, {"Content-Type": "application/json",
-                                                              "User-Agent": "BeamNG.Earth"})
+                                                              "User-Agent": "RealNG"})
         try:
             with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_S, context=netfetch.windows_ssl_context()) as r:
                 ans = json.loads(r.read(4096) or b"{}")

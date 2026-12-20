@@ -203,7 +203,7 @@ T.check(#spawned == 0, 'BeamMP\'s queue does not spawn it')
 -- our own car and a near player's: as before
 MPVehicleGE.handle(spawnRaw('0-0', 'Me', 50, 'pickup'))
 T.check(vehicles['0-0'].isLocal and not vehicles['0-0'].bngeHeld, 'our own car: untouched')
--- (Codex review 4) a near BeamNG.Earth player's car goes to BeamMP only with a place in our frame: its spawn's
+-- (Codex review 4) a near RealNG player's car goes to BeamMP only with a place in our frame: its spawn's
 -- coordinates are in its owner's frame; kept until its first packet, then spawned there
 MPVehicleGE.handle(spawnRaw('5-0', 'Near By', 12, 'covet'))
 T.check(#spawned == 0 and vehicles['5-0'].bngeHeld, 'a near player\'s car, no packet of its own yet: kept')
@@ -418,7 +418,7 @@ sv.enableSpawnQueue = false
 tick()
 
 -- (own pass after review 4) every other way an old or foreign pose could reach BeamMP:
--- a near BeamNG.Earth car's spawn sitting in BeamMP's queue without a place in our frame (queued before the hook):
+-- a near RealNG car's spawn sitting in BeamMP's queue without a place in our frame (queued before the hook):
 -- taken in whatever its distance, spawned at its packet
 ma.setRemote(15, 36.51, -118.09)
 place[15] = { 36.51, -118.09 }
@@ -439,7 +439,7 @@ applyQueuedEvents()
 T.check(#spawned == n15 + 1 and math.abs(spawned[#spawned].data.pos[1] - ma.seen('15-0').x) < 1e-6,
   'BeamMP\'s queue spawns it at its place in our frame')
 sv.enableSpawnQueue = false
--- a BeamNG.Earth player's kept car whose place is not known for long (no owner place, no packets): never spawned at
+-- a RealNG player's kept car whose place is not known for long (no owner place, no packets): never spawned at
 -- the spawn's coordinates by the timeout
 ma.setRemote(16, PARIS[1], PARIS[2])
 MPVehicleGE.handle(spawnRaw('16-0', 'Placeless', 72, 'pickup'))
@@ -449,7 +449,7 @@ tick(math.floor(2 * md.UNKNOWN_WAIT_S / md.TICK_S) + 2)
 T.check(vehicles['16-0'].bngeHeld and #spawned == n16, 'a known Earth player\'s car: no timeout spawn at foreign coordinates')
 
 -- (Codex review 5) a player without a known anchor: its kept spawn times out into BeamMP's queue at its raw packet;
--- its first anchor then comes (it is a BeamNG.Earth player, in Paris): the queued spawn is taken back at once, before
+-- its first anchor then comes (it is a RealNG player, in Paris): the queued spawn is taken back at once, before
 -- BeamMP's queue can spawn it at the raw coordinates
 sv.enableSpawnQueue = true
 MPVehicleGE.handle(spawnRaw('17-0', 'Late Earth', 81, 'pickup'))
@@ -482,7 +482,7 @@ T.check(vehicles['4-5'].bngeHeld and vehicles['4-5'].spawnQueue == nil and #queu
 MPVehicleGE.handle('d:4-5')
 T.check(vehicles['4-5'] == nil and removed[#removed].sid == '4-5' and removed[#removed].queued, 'a kept car removed: BeamMP\'s queued-car removal')
 
--- a player whose place is not known (no BeamNG.Earth): kept UNKNOWN_WAIT_S, then spawned as before
+-- a player whose place is not known (no RealNG): kept UNKNOWN_WAIT_S, then spawned as before
 local n0 = #spawned
 MPVehicleGE.handle(spawnRaw('7-0', 'Stranger', 21, 'pickup'))
 T.check(#spawned == n0 and vehicles['7-0'].bngeHeld, 'place not known: kept for now')

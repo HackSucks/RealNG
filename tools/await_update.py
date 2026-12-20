@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wait for a BeamNG.drive update (Steam installs it by itself: the app's AutoUpdateBehavior 0), then test BeamNG.Earth
+"""Wait for a BeamNG.drive update (Steam installs it by itself: the app's AutoUpdateBehavior 0), then test RealNG
 on it unattended and write a report (2026-10-19, BeamNG 0.40: the user wants the mod checked as soon as it is out).
 
     python3 tools/await_update.py --out DIR [--poll 120] [--max-hours 48]
@@ -8,7 +8,7 @@ on it unattended and write a report (2026-10-19, BeamNG 0.40: the user wants the
    (StateFlags 4); the game must not be running meanwhile (Steam does not update a running game);
 2. starts the launcher (it installs the mod, starts the world server and the game);
 3. waits for the game's MCP server, turns mods back on if the update turned them off
-   (core_modmanager.enableModsAfterUpdate), loads the BeamNG.Earth level and waits for the world;
+   (core_modmanager.enableModsAfterUpdate), loads the RealNG level and waits for the world;
 4. runs tools/compat_check.py and a short test drive (tools/drive.py), copies the game's and the server's logs;
 5. writes DIR/report.md and exits (0: every step ran; 1: a step failed, the report says which).
 """
@@ -106,7 +106,7 @@ def main():
             say(f"- load_level: {e}")
     if not wait_for(lambda: lua("return tostring(beamngEarth_core ~= nil and getPlayerVehicle(0) ~= nil)").strip()
                     == "true", 600):
-        say("- FAIL: the BeamNG.Earth level or the mod did not load within 10 min")
+        say("- FAIL: the RealNG level or the mod did not load within 10 min")
     elif not wait_for(lambda: int(lua("return tostring(#(require('beamngEarth/terrain').slots or {}))").strip()) >= 2,
                       900, 10):
         say("- FAIL: no world terrain within 15 min (the server, the terrain swap?)")

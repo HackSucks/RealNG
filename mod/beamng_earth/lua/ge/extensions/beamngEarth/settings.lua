@@ -1,5 +1,5 @@
--- BeamNG.Earth settings: GE extension 'beamngEarth_settings' and the module the other parts read
--- (docs/DEVTOOLS.md "Pause-menu integration"). The pause menu has a "BeamNG.Earth" tab with a button
+-- RealNG settings: GE extension 'beamngEarth_settings' and the module the other parts read
+-- (docs/DEVTOOLS.md "Pause-menu integration"). The pause menu has a "RealNG" tab with a button
 -- per settings page (ui/ui-vue/mods/beamngEarth/index.js, EarthSettingsPage.vue); the pages read and
 -- writes everything here through the bridge (bngApi.engineLua, as the user's taa_standalone mod):
 --   beamngEarth_settings.uiState()             -> { settings, schema, status, dev }
@@ -253,7 +253,7 @@ M.SCHEMA = {
   -- the Experimental page (the user, 2026-11-15: "add the toggles for the features that can only be enabled via
   -- environment variables"): each the server's BNE_* build switches (server/experimental.py FEATURES), off by
   -- default but for M.DEFAULT_ON (experimental.DEFAULT_ON_SINCE); the app's launcher (start.py for a source install) reads them from this file and starts the server with
-  -- them, so a change holds from the next start of BeamNG.Earth. Nothing here applies them in the game itself
+  -- them, so a change holds from the next start of RealNG. Nothing here applies them in the game itself
   expNlRoadSigns = { kind = 'bool', default = false, label = 'Dutch road signs' },
   expEuScenery = { kind = 'bool', default = false, label = 'French and European road scenery' },
   expDropRails = { kind = 'bool', default = true, label = 'Guard rails at drops' },
@@ -304,14 +304,14 @@ M.SCHEMA = {
   statusBar = { kind = 'bool', default = true, label = 'Status bar' },
   -- town / state / country names from Photon (komoot), sent the position rounded to ~1 km
   placeNamesOnline = { kind = 'bool', default = true, label = 'Place names in the status bar' },
-  -- BeamMP started by the BeamNG.Earth app with the game (launcher.py reads this file: bmplaunch.on_launch; its
+  -- BeamMP started by the RealNG app with the game (launcher.py reads this file: bmplaunch.on_launch; its
   -- "don't ask again" writes it off)
-  beammpOnLaunch = { kind = 'bool', default = true, label = 'Start BeamMP with BeamNG.Earth' },
+  beammpOnLaunch = { kind = 'bool', default = true, label = 'Start BeamMP with RealNG' },
   -- the on-screen data credits (credits.lua): on by default, CC BY licences ask for visible attribution
   creditsVisible = { kind = 'bool', default = true, label = 'Data credits on screen' },
   creditsCorner = { kind = 'enum', default = 'bottom-left', values = credits.CORNERS, label = 'Data credits corner' },
   creditsSize = { kind = 'enum', default = 'small', values = { 'small', 'normal' }, label = 'Data credits size' },
-  mainMenuTile = { kind = 'bool', default = true, label = 'BeamNG.Earth on the main menu' },
+  mainMenuTile = { kind = 'bool', default = true, label = 'RealNG on the main menu' },
   -- the server's download cache (server cache.py): its size cap in GB, sent on every hello and change
   -- (typed on the page since 2026-10-29, the user: "change the cache limit setting to be a text box"; 0: unlimited.
   -- The old choices '5' .. '50' read as numbers, 'unlimited' as 0: MIGRATE)
@@ -342,7 +342,7 @@ M.SCHEMA = {
   -- this file when it starts, cpupin.player_settings, and sent at once when changed: core.memorySetLimit). 'auto': a
   -- third of the RAM (at least 1.5 GB), 60 % of it on a 24 GB or bigger machine (at most 24 GB)
   maxRamGb = { kind = 'enum', default = 'auto', values = { 'auto', '3', '4', '6', '8', '12', '16', '24', '32' },
-    label = 'Max RAM for BeamNG.Earth' },
+    label = 'Max RAM for RealNG' },
   -- the GPS route's data fetched ahead (the server's route_download; sent with each route): none, the next 12 miles
   -- (20 km), or the whole route (up to 300 miles)
   routeDownload = { kind = 'enum', default = 'ahead', values = { 'off', 'ahead', 'route' },
@@ -704,7 +704,7 @@ function M.memoryLine(m)
   end
   line = line .. string.format(', %d processes', tonumber(m.processes) or 0)
   if m.tooLow then line = line .. '. Too low for this place: the world loads slowly, raise it' end
-  if m.restart then line = line .. '. Restart BeamNG.Earth to resize its caches and processes' end
+  if m.restart then line = line .. '. Restart RealNG to resize its caches and processes' end
   return line
 end
 
@@ -1232,7 +1232,7 @@ function M.uiPlaceGoRecent(i, lat, lon) return placesCall(places.uiGoRecent, i, 
 function M.addonsCall(name, ...)
   local core = ext('beamngEarth_core')
   local a = core and core._addons
-  if not a then return { ok = false, error = 'BeamNG.Earth is not loaded' } end
+  if not a then return { ok = false, error = 'RealNG is not loaded' } end
   local ok, res, why = pcall(a[name], ...)
   if not ok then
     log('W', 'beamngEarth', 'add-ons: ' .. tostring(res))
@@ -1441,7 +1441,7 @@ end
 local plantAskId = 0
 function M.uiPlants(lat, lon, rKm)
   local core = ext('beamngEarth_core')
-  if not core or not core.requestPlants then return { error = 'BeamNG.Earth is not loaded' } end
+  if not core or not core.requestPlants then return { error = 'RealNG is not loaded' } end
   plantAskId = plantAskId + 1
   if not core.requestPlants(plantAskId, tonumber(lat), tonumber(lon), tonumber(rKm)) then
     return { error = 'Companion server not connected' }
@@ -1458,7 +1458,7 @@ end
 -- kind, km}...}, partial, error }); Nearest for the car (the GPS set to it, a message saying where).
 function M.uiStations(lat, lon, rKm, kinds, mode)
   local f = ext('beamngEarth_finder')
-  if not f then return { error = 'BeamNG.Earth is not loaded' } end
+  if not f then return { error = 'RealNG is not loaded' } end
   local id, err = f.send(tonumber(lat), tonumber(lon), tonumber(rKm), kinds, mode == 'near' and 'near' or 'map')
   return id and { id = id } or { error = err }
 end
@@ -1485,7 +1485,7 @@ function M.uiAirTrafficConsent(version)
 end
 function M.uiNearest()
   local f = ext('beamngEarth_finder')
-  if not f then return { error = 'BeamNG.Earth is not loaded' } end
+  if not f then return { error = 'RealNG is not loaded' } end
   f.nearest()
   return { ok = true }
 end
@@ -1495,7 +1495,7 @@ end
 local geocodeId = 0
 function M.uiGeocode(q, full)
   local core = ext('beamngEarth_core')
-  if not core or not core.requestGeocode then return { error = 'BeamNG.Earth is not loaded' } end
+  if not core or not core.requestGeocode then return { error = 'RealNG is not loaded' } end
   local st = core._state and core._state() or nil
   local pl = st and st.player
   geocodeId = geocodeId + 1
@@ -1520,7 +1520,7 @@ function M.uiCliffDebugAvailable()
 end
 function M.uiDebugMap(layer, s, w, n, e)
   local core = ext('beamngEarth_core')
-  if not core or not core.requestDebugMap then return { error = 'BeamNG.Earth is not loaded' } end
+  if not core or not core.requestDebugMap then return { error = 'RealNG is not loaded' } end
   M._debugMapId = (M._debugMapId or 0) + 1
   if not core.requestDebugMap(M._debugMapId, tostring(layer), tonumber(s), tonumber(w), tonumber(n), tonumber(e)) then
     return { error = 'Companion server not connected' }
@@ -1535,7 +1535,7 @@ end
 
 function M.uiCacheMap(z, x0, y0, x1, y1, mode)
   local core = ext('beamngEarth_core')
-  if not core or not core.requestCacheMap then return { error = 'BeamNG.Earth is not loaded' } end
+  if not core or not core.requestCacheMap then return { error = 'RealNG is not loaded' } end
   cacheMapId = cacheMapId + 1
   if not core.requestCacheMap(cacheMapId, tonumber(z), tonumber(x0), tonumber(y0), tonumber(x1), tonumber(y1),
       tostring(mode or 'summary')) then
@@ -1553,7 +1553,7 @@ end
 local areaId = 0
 local function areaSend(fn, ...)
   local core = ext('beamngEarth_core')
-  if not core or not core[fn] then return { error = 'BeamNG.Earth is not loaded' } end
+  if not core or not core[fn] then return { error = 'RealNG is not loaded' } end
   areaId = areaId + 1
   if not core[fn](areaId, ...) then return { error = 'Companion server not connected' } end
   return { id = areaId }

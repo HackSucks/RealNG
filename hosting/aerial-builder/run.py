@@ -13,7 +13,7 @@ and the repo's loop lacks:
     run.py SPOOL WORK [--workers N] [--speed S] [--min-free-gb G]    # the service
     run.py SPOOL WORK --dry-run                                     # what it would do now (no network, no R2)
 
-Layout next to this file (copied from one BeamNG.Earth commit; hosting/README.md):
+Layout next to this file (copied from one RealNG commit; hosting/README.md):
     COMMIT                                  the commit the files below came from
     tools/aerial_ondemand.py, tools/build_aerial_packs.py
     server/tilepack.py, server/dnp.py, server/fast.py

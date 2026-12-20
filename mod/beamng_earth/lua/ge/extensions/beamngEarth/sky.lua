@@ -1,4 +1,4 @@
--- BeamNG.Earth: real-world sky. Keeps the level's TimeOfDay on the real date and clock for
+-- RealNG: real-world sky. Keeps the level's TimeOfDay on the real date and clock for
 -- wherever the player is, so core_celestial draws the real sun, moon and stars.
 --
 -- core_celestial (core/celestial.lua) computes the sky from TimeOfDay year/month/day, `time`
@@ -13,7 +13,7 @@
 -- Modes: 'real'   = real UTC now, clock runs at real speed, re-synced every RESYNC_S seconds
 --                   (the default; missions and the big map pause it, they set and restore their own time).
 --        'manual' = hands off (use the game's own environment/time controls).
--- In the BeamNG.Earth level, a time change by anyone else (the pause menu, another mod) after the
+-- In the RealNG level, a time change by anyone else (the pause menu, another mod) after the
 -- level-start grace period that really moves the clock off the real one (timeChanges) switches to
 -- 'manual' with one toast and saves that as the setting (beamngEarth_settings); choosing Real again
 -- re-syncs. Our own re-syncs write the TimeOfDay fields directly, so core_environment's
@@ -384,7 +384,7 @@ end
 local function notify(text)
   log('W', 'beamngEarth', 'sky: ' .. text)
   local gh = rawget(_G, 'guihooks')
-  if gh and gh.trigger then pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = 'BeamNG.Earth time', msg = text }) end
+  if gh and gh.trigger then pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = 'RealNG time', msg = text }) end
 end
 
 -- The big map sets its own time and puts it back as it closes (see weather.lua).
@@ -408,7 +408,7 @@ local function switchToManual()
     local ok, err = pcall(st.set, 'skyMode', 'manual')
     if not ok then log('W', 'beamngEarth', 'sky: saving the mode failed: ' .. tostring(err)) end
   end
-  notify('Time set to Manual because it was changed. Choose Real time in the BeamNG.Earth settings to go back.')
+  notify('Time set to Manual because it was changed. Choose Real time in the RealNG settings to go back.')
 end
 
 -- core_environment's hook (setTimeOfDay passes the whole TimeOfDay table, setState whatever its

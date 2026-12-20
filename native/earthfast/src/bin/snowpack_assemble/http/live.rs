@@ -17,7 +17,7 @@ const HOSTS: [&str; 3] = [
 ];
 const GAP: Duration = Duration::from_millis(250);
 const USER_AGENT: &str =
-    "BeamNG.Earth/1.0 (snowpack CI; https://github.com/TecnaGamer/BeamNG.Earth)";
+    "RealNG/1.0 (snowpack CI; https://github.com/HackSucks/RealNG)";
 
 pub struct Live {
     root: PathBuf,

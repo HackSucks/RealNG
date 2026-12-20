@@ -43,7 +43,7 @@ except ImportError:     # (loaded by its path into another process, a test: that
 import mtarchive  # noqa: E402
 
 LIST_URL = "https://download.mapterhorn.com/download_urls.json"
-UA = "BeamNG.Earth binding builder (https://github.com/TecnaGamer/BeamNG.Earth)"
+UA = "RealNG binding builder (https://github.com/HackSucks/RealNG)"
 CHUNK = 64 * 1024 * 1024
 
 

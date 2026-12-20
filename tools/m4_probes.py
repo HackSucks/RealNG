@@ -106,7 +106,7 @@ def check_info(info):
     """Problems that forbid the terrain probes (empty: go)."""
     bad = []
     if not info.get("mod"):
-        bad.append("the BeamNG.Earth mod is not running")
+        bad.append("the RealNG mod is not running")
     if not info.get("terrain"):
         bad.append("no bngEarthTerrain block")
     if info.get("blockSize", 1024) != 1024:

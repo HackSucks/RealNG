@@ -314,7 +314,7 @@ class ServerSideTest(unittest.TestCase):
         game = types.SimpleNamespace()
         game.lease = types.SimpleNamespace(connection=game)
         ok = {"key": "ab" * 16}
-        self.assertIn("not started by the BeamNG.Earth app", s.restart_refusal(game, ok))
+        self.assertIn("not started by the RealNG app", s.restart_refusal(game, ok))
         s.restartable = True
         self.assertIn("still starting", s.restart_refusal(game, ok), "not serving yet")
         s.stop_future = object()

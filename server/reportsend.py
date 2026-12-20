@@ -1,6 +1,6 @@
 """The in-game reports, the world server's part (mod report.lua; the user, 2026-11-12: "Could we update the in game
 reporter to send reports directly to our mini pc server?" and "update the reporter with any info and data that would be
-useful to us"). Reports are private: sent to the BeamNG.Earth developers only (the collector on the project's own
+useful to us"). Reports are private: sent to the RealNG developers only (the collector on the project's own
 server, native/serverlist reports.rs), never published.
 
 report_context {folder, camera, aim, player}   the moment of a report (Ctrl+Shift+E / the profiler): the server's own
@@ -426,7 +426,7 @@ def build_body(path, install, version, names):
 
 def post(url, body, timeout=TIMEOUT_S):
     """(status, answer dict) of one POST; status 0: no answer (network)."""
-    req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "BeamNG.Earth"})
+    req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "RealNG"})
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=netfetch.windows_ssl_context()) as r:
             return r.status, json.loads(r.read(4096) or b"{}")

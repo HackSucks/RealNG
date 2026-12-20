@@ -44,7 +44,7 @@ SOURCE = "https://data.source.coop/mapterhorn/mapterhorn/planet.pmtiles"
 K = 3                       # packs of 8 x 8 tiles
 MAX_ZOOM = 12
 CHUNK_MB = 64               # bytes per range read (whole packs)
-UA = "BeamNG.Earth tile builder (https://github.com/TecnaGamer/BeamNG.Earth)"
+UA = "RealNG tile builder (https://github.com/HackSucks/RealNG)"
 ZACC = [0]
 for _z in range(32):
     ZACC.append(ZACC[-1] + 4 ** _z)

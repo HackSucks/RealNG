@@ -1,4 +1,4 @@
-// terfast: the terrain block swap's cell scan without its divisions (BeamNG.Earth; README.md).
+// terfast: the terrain block swap's cell scan without its divisions (RealNG; README.md).
 // Part of the same preload library as bngearth_gcpatch.c (its own switch and status file).
 //
 // A .ter swap (TerrainBlock::setFile) rebuilds the block's cell tree (TerrCell::init). For every 64 x 64 leaf cell the
@@ -21,7 +21,7 @@
 // does not match: on any difference nothing is patched and <user>/temp/beamngEarth_terfast.txt says "not applied:
 // another game build (why; build id)". The entry of each function (after its endbr64) is replaced by a 14-byte jump before the game's code runs; the
 // displaced instructions (position independent) live in a trampoline, so the stock function stays callable: it runs
-// outside the BeamNG.Earth level (the level flag), for any input the fast path does not expect, and for
+// outside the RealNG level (the level flag), for any input the fast path does not expect, and for
 // BNGEARTH_TERFAST_CHECK=1, which runs both and counts differences in the status file. Off: BNGEARTH_TERFAST_OFF=1.
 #include "bngearth_common.h"
 #include "bngearth_sigs.h"
@@ -428,8 +428,8 @@ static void *watch_flag(void *arg) {
         if (want != on || (done != shown && ++ticks >= 20)) {
             char msg[512];
             snprintf(msg, sizeof msg, "%s: cell scans fast %llu bounds / %llu layers / %llu holes, stock %llu (%s)", want ?
-                "applied (BeamNG.Earth level)" : held ? "ready (held stock by BNGEARTH_TERFAST_CTL)" :
-                "ready (stock outside the BeamNG.Earth level)",
+                "applied (RealNG level)" : held ? "ready (held stock by BNGEARTH_TERFAST_CTL)" :
+                "ready (stock outside the RealNG level)",
                 atomic_load(&st_bounds), atomic_load(&st_mats), atomic_load(&st_holes), atomic_load(&st_stock), g_found);
             if (atomic_load(&g_check)) {
                 size_t l = strlen(msg);
@@ -503,7 +503,7 @@ static void tf_status_lines(char *first, size_t nfirst, char *found, size_t nfou
     snprintf(found, nfound, "found by signature: bounds %#lx, layers %#lx, holes %#lx; build id %s%s%s", bounds, mats,
              holes, build, missing ? "; HALF APPLIED: " : "", missing ? missing : "");
     if (missing) snprintf(first, nfirst, "half applied: %s", missing);
-    else snprintf(first, nfirst, "installed (stock until the BeamNG.Earth level starts)");
+    else snprintf(first, nfirst, "installed (stock until the RealNG level starts)");
 }
 
 #ifndef BNGE_SIGTEST

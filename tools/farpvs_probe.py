@@ -53,7 +53,7 @@ PLACES = {
 }
 REAL = os.path.expanduser("~/.cache/beamng-earth/dem/mapterhorn")
 URL = "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"
-UA = "BeamNG.Earth/farpvs-probe (+https://github.com/TecnaGamer/BeamNG.Earth)"
+UA = "RealNG/farpvs-probe (+https://github.com/HackSucks/RealNG)"
 R_OCC = ff.R_EARTH              # occluders drop more (no refraction): lower, conservative
 R_TGT = ff.R_REFRACTED          # targets drop less: higher, conservative
 LAYOUT = ff.Layout(64)          # the server's default (mesh mode, 64 cells, 1 km block)

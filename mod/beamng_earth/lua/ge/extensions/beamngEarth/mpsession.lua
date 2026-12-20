@@ -1,10 +1,10 @@
--- BeamMP sessions, with BeamNG.Earth's server plugin (beammp/Server/BeamNGEarth/main.lua; the user, 2026-10-22:
+-- BeamMP sessions, with RealNG's server plugin (beammp/Server/BeamNGEarth/main.lua; the user, 2026-10-22:
 -- BeamMP support). BeamMP sends every car's position in its driver's world coordinates, metres from the driver's own
 -- anchor; mpanchor.lua (Thai-v4's PR #88) converts the other players' positions into ours, given their anchors. Each
 -- POSE_S (and at once when our anchor changes) this sends the plugin our anchor and place (bngePose); it answers with
 --   - bngeAnchors { pid -> { aLat, aLon, lat, lon, name, h } }: every player's anchor (to mpanchor), place, name and
 --     heading (others(): the world map's arrows); the cars of a
---     player whose anchor is not known (no BeamNG.Earth, or not heard yet) are deactivated here: they would stand in
+--     player whose anchor is not known (no RealNG, or not heard yet) are deactivated here: they would stand in
 --     the wrong place;
 --   - bngeGoTo { lat, lon }: on joining, a teleport to where the others are.
 -- Damage: BeamMP sends parts that break off (break groups) but not dents; its own full-damage message (nodesVE.getNodes:
@@ -438,7 +438,7 @@ local function onAnchors(data)
   M.noteReleases(myPid())
   if n ~= lastPlayers then
     lastPlayers = n
-    log('I', 'beamngEarth', string.format('BeamMP: %d player(s) with BeamNG.Earth', n))
+    log('I', 'beamngEarth', string.format('BeamMP: %d player(s) with RealNG', n))
   end
 end
 
@@ -481,15 +481,15 @@ function M.noteReleases(me)
   log('W', 'beamngEarth', 'BeamMP: other map data than ours (' .. own .. '): ' .. text .. '; world building not shared')
   local gh = rawget(_G, 'guihooks')
   if gh and gh.trigger then
-    pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = i18n.literal(i18n.critical('multiplayer.mapDataMismatch.title', nil, 'BeamNG.Earth: other map data')),
+    pcall(gh.trigger, 'toastrMsg', { type = 'warning', title = i18n.literal(i18n.critical('multiplayer.mapDataMismatch.title', nil, 'RealNG: other map data')),
       msg = i18n.literal(i18n.critical('multiplayer.mapDataMismatch.notice', { players = text, release = own }, text .. ' build the world from other map data than yours (' .. own .. '). World building is not shared '
-        .. 'with them and roads may not line up where you meet. BeamNG.Earth picks its map data when it starts: '
+        .. 'with them and roads may not line up where you meet. RealNG picks its map data when it starts: '
         .. 'restart it (the app) on the older side to match.')), config = { timeOut = 30000 } })
   end
 end
 
 -- (mpdefer.lua) Player pid's place (lat, lon: their car, or camera without one) from the latest bngeAnchors; nil: not
--- known (no BeamNG.Earth, not heard yet).
+-- known (no RealNG, not heard yet).
 function M.ownerPlace(pid)
   local a = anchors[tostring(tonumber(pid))]
   if type(a) == 'table' and tonumber(a.lat) and tonumber(a.lon) then return tonumber(a.lat), tonumber(a.lon) end
@@ -636,9 +636,9 @@ end
 M.placeCamera = placeCamera     -- (tests)
 
 -- BeamMP's join done (core.lua onBeamMPPostJoin): the first pose asks the plugin where the others are.
--- (and where to get help: the BeamMP team, 2026-10-27, players kept asking them about BeamNG.Earth)
-M.SUPPORT = 'BeamNG.Earth on BeamMP: for help join the TGForever Discord, https://discord.gg/tgf. BeamNG.Earth is '
-  .. 'not like a normal BeamNG mod: if something is not working, it is almost certainly a BeamNG.Earth problem, not a '
+-- (and where to get help: the BeamMP team, 2026-10-27, players kept asking them about RealNG)
+M.SUPPORT = 'RealNG on BeamMP: for help join the TGForever Discord, https://discord.gg/tgf. RealNG is '
+  .. 'not like a normal BeamNG mod: if something is not working, it is almost certainly a RealNG problem, not a '
   .. 'BeamMP one, so please do not contact the BeamMP team or open BeamMP support tickets about it.'
 function M.onPostJoin()
   joined, wentTo, camPlaced = true, false, false

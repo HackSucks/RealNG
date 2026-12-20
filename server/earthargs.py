@@ -111,7 +111,7 @@ def layout_problem(args, spec):
 def build_parser(spec, home=None, parser_class=argparse.ArgumentParser):
     """earthd's ArgumentParser over spec (earthd.parser_spec() or LIGHT)."""
     home = os.path.expanduser("~") if home is None else home
-    ap = parser_class(description="BeamNG.Earth companion server")
+    ap = parser_class(description="RealNG companion server")
     ap.add_argument("--port", type=int, default=47613, help="TCP port on 127.0.0.1 (0 = any free port)")
     ap.add_argument("--user-dir", default=(os.path.join(os.environ.get("LOCALAPPDATA", home), "BeamNG", "BeamNG.drive",
                                                      "current") if sys.platform == "win32"
@@ -122,7 +122,7 @@ def build_parser(spec, home=None, parser_class=argparse.ArgumentParser):
                          "settings page or with the app's --cache-dir, else .cache/beamng-earth in the home folder)")
     ap.add_argument("--max-ram-gb", type=float, default=None, metavar="GB",
                     help="the most memory the whole server may hold, in GB (0: Auto, a third of the RAM, 60 %% from 22 GB, 1.5 to 24 GB; "
-                         "default: the settings page's Max RAM for BeamNG.Earth, else Auto; budget.py, memwatch.py)")
+                         "default: the settings page's Max RAM for RealNG, else Auto; budget.py, memwatch.py)")
     ap.add_argument("--workers", type=int, default=spec.workers, help="far-tile worker threads (keep <= 3: the game needs the cores)")
     ap.add_argument("--far-format", choices=spec.far_formats, default="cdae",
                     help="far-tile shape format: binary .cdae (default, ~5x faster to load) or Collada .dae")

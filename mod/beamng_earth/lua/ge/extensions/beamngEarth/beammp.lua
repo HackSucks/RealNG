@@ -1,5 +1,5 @@
--- BeamMP (multiplayer): whether the game is in a BeamMP session, and the recommendation to install BeamNG.Earth's world
--- generator for a player who joined a BeamNG.Earth server without it (the user, 2026-10-22: "Add a popup with players
+-- BeamMP (multiplayer): whether the game is in a BeamMP session, and the recommendation to install RealNG's world
+-- generator for a player who joined a RealNG server without it (the user, 2026-10-22: "Add a popup with players
 -- without the mod that highly recommends them install the .earth server"). Players with the generator build the world
 -- on their own PC; without it the world has to come from the server or other players, slower (the hybrid plan,
 -- .claude/work/beammp_plan.md). BeamMP's rules ask for no spam: one window per session, and i18n.t('multiplayer.noRepeat', nil, 'Don\'t show again').
@@ -7,14 +7,14 @@ local i18n = require('beamngEarth/i18n')
 local M = {}
 
 M.RECOMMEND_WAIT_S = 15     -- in our level this long in a BeamMP session with no world generator: the window
-M.INSTALL_URL = 'https://github.com/TecnaGamer/BeamNG.Earth/releases/latest'
-M.TITLE = 'This server uses BeamNG.Earth'
-M.TEXT = 'BeamNG.Earth builds the real world around you.<br><br>For the best experience, install the free BeamNG.Earth app: '
+M.INSTALL_URL = 'https://github.com/HackSucks/RealNG/releases/latest'
+M.TITLE = 'This server uses RealNG'
+M.TEXT = 'RealNG builds the real world around you.<br><br>For the best experience, install the free RealNG app: '
   .. 'it builds the world on your own PC, so it loads much faster and in full detail. Without it, the world comes from '
   .. 'the server and other players, and can load slowly.'
-M.AFTER_TEXT = 'Install BeamNG.Earth from the page that opened, start it, then rejoin this server.'
+M.AFTER_TEXT = 'Install RealNG from the page that opened, start it, then rejoin this server.'
 M.SETTING = 'beammpRecommendOff'
--- BeamMP's HUD apps (chat, session bar, player list) and BeamNG.Earth's in one app layout
+-- BeamMP's HUD apps (chat, session bar, player list) and RealNG's in one app layout
 -- (settings/ui_apps/originalLayouts/default/beamngEarthMP.uilayout.json; the user, 2026-10-22: "combine the BeamNG ui
 -- app layout with .Earth"). BeamMP sets its own layout ("beammp") right after its onBeamMPPostJoin hook
 -- (MPCoreNetwork runPostJoin). 1.10.0 set ours on the next frame: two HUD builds in a row tore down and rebuilt BeamMP's
@@ -93,12 +93,12 @@ function M.onPostJoin()
   layoutDue = true
 end
 
--- The player's own BeamNG.Earth back on when they leave a server (the user, 2026-10-24: "I think the earth mod gets
+-- The player's own RealNG back on when they leave a server (the user, 2026-10-24: "I think the earth mod gets
 -- disabled when you leave the server"; again 2026-11-15 on 1.10.1: "when i left the server it disabled the mod").
 -- Joining, BeamMP's MPModManager.checkAllMods switches off every mod the server didn't send, ours too (the server's
 -- copy, "multiplayerbeamng_earth", runs in the session, codeswap.lua); leaving, cleanUpSessionMods deletes the
 -- server's copy (core_modmanager.deleteMod: the files go, the Lua already loaded stays) and leaves ours off, so the
--- BeamNG.Earth level and the servers tab were gone until the game restarted (the launcher turns it back on at its next
+-- RealNG level and the servers tab were gone until the game restarted (the launcher turns it back on at its next
 -- start: install.ensure_mod_active).
 -- 1.10.0 switched it on from core's onUpdate once the session was over, but behind onUpdate's early return for the
 -- menus: leaving through the level's end (Esc > Main menu: onClientEndMission -> MPCoreNetwork.leaveServer(false)) the
@@ -171,16 +171,16 @@ function M.restoreStep(s)
   end
   if s.tries > 0 and not s.again then return true end   -- (off again, not by BeamMP in a session: the player's choice)
   if s.tries >= M.RESTORE_TRIES then
-    log('W', 'beamngEarth', 'BeamMP: left the server: BeamNG.Earth (' .. s.mod .. ') was turned off again ' .. s.tries
+    log('W', 'beamngEarth', 'BeamMP: left the server: RealNG (' .. s.mod .. ') was turned off again ' .. s.tries
       .. ' times: left off (turn it on in the Mods menu)')
     return true
   end
   s.tries = s.tries + 1
   s.since = s.clock()
   s.again = false
-  log('I', 'beamngEarth', 'BeamMP: left the server: BeamNG.Earth (' .. s.mod .. ') switched back on')
+  log('I', 'beamngEarth', 'BeamMP: left the server: RealNG (' .. s.mod .. ') switched back on')
   local ok, err = pcall(mm.activateMod, s.mod)
-  if not ok then log('W', 'beamngEarth', 'BeamMP: switching BeamNG.Earth back on: ' .. tostring(err)) end
+  if not ok then log('W', 'beamngEarth', 'BeamMP: switching RealNG back on: ' .. tostring(err)) end
   return false
 end
 
@@ -205,7 +205,7 @@ function M.armRestore(why)
   local ok = pcall(js.create, restoreJob, 1, s)
   if not ok then return false end
   rawset(_G, M.RESTORE_GLOBAL, s)
-  log('I', 'beamngEarth', 'BeamMP: BeamNG.Earth (' .. M.LOCAL_MOD .. ') is off for the session (' .. tostring(why)
+  log('I', 'beamngEarth', 'BeamMP: RealNG (' .. M.LOCAL_MOD .. ') is off for the session (' .. tostring(why)
     .. '): switched back on when it ends')
   return true
 end
@@ -265,7 +265,7 @@ function M.dialog()
   return { title = i18n.t('multiplayer.recommendTitle', nil, M.TITLE), text = i18n.literal(i18n.t('multiplayer.recommendText', nil, M.TEXT)), buttons = {
     { label = i18n.t('multiplayer.noRepeat', nil, 'Don\'t show again'), luaCallback = string.format(CALL, 'off'), isCancel = false },
     { label = i18n.t('multiplayer.later', nil, 'Not now'), luaCallback = string.format(CALL, 'later'), isCancel = true },
-    { label = i18n.t('multiplayer.get', nil, 'Get BeamNG.Earth (recommended)'), luaCallback = string.format(CALL, 'get'), default = true,
+    { label = i18n.t('multiplayer.get', nil, 'Get RealNG (recommended)'), luaCallback = string.format(CALL, 'get'), default = true,
       isConfirm = true },
   } }
 end
@@ -274,7 +274,7 @@ end
 function M.onChoice(choice)
   if choice == 'get' then
     M.openInstallPage()
-    guihooks.trigger('showConfirmationDialog', { title = 'BeamNG.Earth', text = i18n.literal(i18n.t('multiplayer.installInstructions', nil, M.AFTER_TEXT)),
+    guihooks.trigger('showConfirmationDialog', { title = 'RealNG', text = i18n.literal(i18n.t('multiplayer.installInstructions', nil, M.AFTER_TEXT)),
       buttons = { { label = 'OK', luaCallback = '', default = true, isConfirm = true } } })
   elseif choice == 'off' and settingsRef then
     settingsRef.set(M.SETTING, 'true')

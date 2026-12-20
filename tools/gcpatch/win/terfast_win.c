@@ -35,7 +35,7 @@ struct tf_state {
     uint64_t mats_tail;         // 0x18 (cell)
     uint64_t vb_after;          // 0x20 the hole scan's stub goes on here (past the stock loop) ...
     uint64_t vb_body;           // 0x28 ... or here (the stock loop; eax = the cell's size)
-    uint32_t on;                // 0x30 the BeamNG.Earth level runs (the launcher follows the level flag)
+    uint32_t on;                // 0x30 the RealNG level runs (the launcher follows the level flag)
     uint32_t check;             // 0x34 run the stock code too and count differences
     uint32_t hscale_off;        // 0x38 TerrainBlock: the height scale (float)
     uint32_t holder_off;        // 0x3c the Resource's holder: its pointer to the TerrainFile's owner

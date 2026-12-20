@@ -16,7 +16,7 @@ end
 -- Pure: the notice's lines for version v.
 function M.lines(v)
   return {
-    string.format('BeamNG.Earth %s is a development build.', tostring(v)),
+    string.format('RealNG %s is a development build.', tostring(v)),
     'It is built from the development branch and has not been thoroughly tested: expect bugs.',
     'Please report them on Discord (' .. M.DISCORD .. ') or GitHub. The beta releases are the tested ones.',
   }
@@ -32,7 +32,7 @@ function M.draw(v, settings, y)
   if vp then im.SetNextWindowPos(im.ImVec2(vp.Pos.x + 12, vp.Pos.y + (y or 12)), im.Cond_Always, im.ImVec2(0, 0)) end
   local flags = im.WindowFlags_AlwaysAutoResize + im.WindowFlags_NoCollapse + im.WindowFlags_NoSavedSettings
     + im.WindowFlags_NoTitleBar
-  if im.Begin('BeamNG.Earth development build##beamngEarthDev', nil, flags) then
+  if im.Begin('RealNG development build##beamngEarthDev', nil, flags) then
     local l = M.lines(v)
     im.TextColored(im.ImVec4(1.0, 0.75, 0.2, 1.0), l[1])
     im.Text(l[2])

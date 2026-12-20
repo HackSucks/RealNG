@@ -450,7 +450,7 @@ class PerfTest(unittest.TestCase):
                 log.exception("plain")
             remote = ValueError("bad")
             remote.__cause__ = cfp._RemoteTraceback(
-                'Traceback (most recent call last):\n  File "/x/BeamNG.Earth/server/blockworker.py", line 900, in far_tile\n'
+                'Traceback (most recent call last):\n  File "/x/RealNG/server/blockworker.py", line 900, in far_tile\n'
                 '  File "C:\\Users\\someone\\app\\server\\colormatch.py", line 1001, in _load\nzipfile.BadZipFile: ...')
             try:
                 raise remote

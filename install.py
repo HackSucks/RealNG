@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BeamNG.Earth installer (Windows and Linux; Python 3.10+, standard library only, and the server's native module
+"""RealNG installer (Windows and Linux; Python 3.10+, standard library only, and the server's native module
 server/earthfast for the mod's textures).
 
 What it does:
@@ -268,7 +268,7 @@ def ensure_mod_active(user_dir):
 def ensure_mods_not_disabled(user_dir):
     """Undo the game's "mods disabled after an update" (settings/settings.json disableModsAfterUpdate): after a game
     update BeamNG turns every mod off, and the setting keeps them all off at every start until the player turns them
-    back on in the main menu, so BeamNG.Earth's level was simply missing (Discord, 2026-11-04/05: "the mods were
+    back on in the main menu, so RealNG's level was simply missing (Discord, 2026-11-04/05: "the mods were
     disabled by the game itself after the update"). Clearing it is what the menu's button does
     (core_modmanager.enableModsAfterUpdate): each mod comes back as its db.json entry says. Only while the game is not
     running (it keeps its settings in memory and writes them back). True if it changed the file."""
@@ -304,7 +304,7 @@ def install_mod(user_dir, assume_yes, dry_run, quiet=False, game_running=False, 
         if not quiet:
             say(msg)
     if not os.path.isdir(MOD_SRC):
-        fail(f"the mod folder is missing: {MOD_SRC}\n  Run install.py from the unzipped BeamNG.Earth folder.")
+        fail(f"the mod folder is missing: {MOD_SRC}\n  Run install.py from the unzipped RealNG folder.")
     dest = os.path.join(user_dir, "mods", "unpacked", MOD_NAME)
     packed = os.path.join(user_dir, "mods", MOD_NAME + ".zip")
     if os.path.isfile(packed):
@@ -426,14 +426,14 @@ GAME_PIPE = r"\\.\pipe\BEAMNGCOMMANDLISTENER" if IS_WIN else "/tmp/BEAMNGCOMMAND
 RELOAD_COMMAND = b"v1/core_input_actions/triggerDownUp/lua_reload"
 RELOADED_FILES = {
     "scripts/beamng_earth_reload/modScript.lua": """\
--- Written by the BeamNG.Earth app, which asked the running game to reload its Lua (to mount the mod): loads
+-- Written by the RealNG app, which asked the running game to reload its Lua (to mount the mod): loads
 -- beamngEarthReloaded once after that reload (it removes both files).
 if FS:fileExists('/lua/ge/extensions/beamngEarthReloaded.lua') then
   setExtensionUnloadMode('beamngEarthReloaded', 'manual')
 end
 """,
     "lua/ge/extensions/beamngEarthReloaded.lua": """\
--- Written by the BeamNG.Earth app; runs once after the Lua reload it asked for (the game was already running when the
+-- Written by the RealNG app; runs once after the Lua reload it asked for (the game was already running when the
 -- app started, so it had read its mod list without the mod). A freeroam level open through the reload is left behind
 -- the main menu with freeroam's state gone: it is started again. Then this file and its modScript are removed.
 local M = {}
@@ -476,7 +476,7 @@ function M.onUpdate(dtReal)
   local level = mission:match('^/?(levels/[^/]+/)')
   local freeroamOn = freeroam_freeroam and freeroam_freeroam.state and freeroam_freeroam.state.freeroamActive
   local career = career_career and career_career.isActive and career_career.isActive()
-  log('I', 'beamngEarth', 'Lua reloaded by the BeamNG.Earth app to mount the mod (level: ' .. (level or 'none') .. ')')
+  log('I', 'beamngEarth', 'Lua reloaded by the RealNG app to mount the mod (level: ' .. (level or 'none') .. ')')
   if level and scenetree.MissionGroup and not freeroamOn and not career and freeroam_freeroam then
     missionId = scenetree.MissionGroup:getId()
     since = 0
@@ -629,7 +629,7 @@ def freeze_cliff_choice(user_dir, settings=None, env=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=f"Install BeamNG.Earth {version()}: the mod into BeamNG.drive and "
+    ap = argparse.ArgumentParser(description=f"Install RealNG {version()}: the mod into BeamNG.drive and "
                                              "the companion server's Python packages into .venv.")
     ap.add_argument("--user-dir", help="BeamNG.drive user folder (default: found automatically)")
     ap.add_argument("--game-dir", help="BeamNG.drive installation for optional private cliff contact textures")
@@ -642,7 +642,7 @@ def main():
     if sys.version_info < MIN_PY:
         fail(f"Python {MIN_PY[0]}.{MIN_PY[1]} or newer is needed (this is {sys.version.split()[0]}). "
              "Get it from https://www.python.org/downloads/")
-    say(f"BeamNG.Earth {version()} installer")
+    say(f"RealNG {version()} installer")
     say("")
     user_dir = choose_user_dir(args)
     env = freeze_cliff_choice(user_dir)
@@ -664,7 +664,7 @@ def main():
     say("Done. Next:")
     say(f"  1. Start the world server: {launcher}   (or: python start.py)")
     say("     Leave its window open while you play.")
-    say("  2. Start BeamNG.drive, open Freeroam and pick the 'BeamNG.Earth' level.")
+    say("  2. Start BeamNG.drive, open Freeroam and pick the 'RealNG' level.")
     say("  More help: docs/QUICKSTART.md")
 
 

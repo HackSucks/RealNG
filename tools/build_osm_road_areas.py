@@ -136,7 +136,7 @@ class _Source:
         if self.src.startswith(("http://", "https://")):
             import subprocess
             osmium = _osmium()
-            self.proc = subprocess.Popen(["curl", "-sfL", "--retry", "5", "-A", "BeamNG.Earth data build", self.src],
+            self.proc = subprocess.Popen(["curl", "-sfL", "--retry", "5", "-A", "RealNG data build", self.src],
                                          stdout=subprocess.PIPE)
             return osmium.io.File(f"/proc/self/fd/{self.proc.stdout.fileno()}", "pbf")
         return self.src
@@ -338,7 +338,7 @@ def build(src, out, bbox=None, log=print, z=SHARD_ZOOM, part_bytes=PART_BYTES, s
     extra = {"counts": {"ways": len(ways), "relations": len(rels), "polygons": len(polys), **dict(sorted(counts.items()))},
              "values": dict(values.most_common(40))}
     return by.write_build(tiles, encode_tile, out, z=z, part_bytes=part_bytes, bbox=bbox, prefix="osmareas",
-                          title="BeamNG.Earth OSM road areas", fmt=f"oah{FORMAT}", fmt_num=FORMAT,
+                          title="RealNG OSM road areas", fmt=f"oah{FORMAT}", fmt_num=FORMAT,
                           source=src if src.startswith("http") else os.path.basename(src), source_etag=etag0,
                           log=log, t0=t0, extra=extra)
 

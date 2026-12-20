@@ -1,6 +1,6 @@
 # weathersynth
 
-BeamNG.Earth's weather sounds made from physics: thunder from a tortuous lightning channel and rain from drop impacts
+RealNG's weather sounds made from physics: thunder from a tortuous lightning channel and rain from drop impacts
 and bubbles. It renders the mod's `.ogg` assets offline (deterministic, seeded). Behind the `audio` feature it also has
 a live engine for the world server. The commands are listed at the top of `src/main.rs`.
 

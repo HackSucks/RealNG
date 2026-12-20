@@ -216,7 +216,7 @@
    }
   },
   "memory": {
-   "doc": "the settings page's Max RAM for BeamNG.Earth (memwatch.py): the limit (GB, 0 Auto) when the player changed it, or nothing (fresh numbers); always answered with a 'memory'",
+   "doc": "the settings page's Max RAM for RealNG (memwatch.py): the limit (GB, 0 Auto) when the player changed it, or nothing (fresh numbers); always answered with a 'memory'",
    "fields": {
     "limitGb": {"type": "num", "optional": true}
    }
@@ -576,7 +576,7 @@
    }
   },
   "server_list": {
-   "doc": "the BeamNG.Earth servers for the tab in BeamMP's browser (serverlist.lua)",
+   "doc": "the RealNG servers for the tab in BeamMP's browser (serverlist.lua)",
    "fields": {}
   },
   "share_hello": {

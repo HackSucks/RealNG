@@ -3,11 +3,11 @@ mod can load and unload it live (the user, 2026-11-07: "when a lua mod is added/
 reloaded so it applies"). docs/ADDONS.md.
 
 A companion is one Python file of its author's release (or a local file: addons' local list), installed into
-<data>/addons/<id>/ and run by BeamNG.Earth's own Python (the packaged app's: `BeamNG.Earth --run-addon FILE ARGS`, the
+<data>/addons/<id>/ and run by RealNG's own Python (the packaged app's: `RealNG --run-addon FILE ARGS`, the
 dev tree's: `python3 launcher.py --run-addon FILE ARGS`; launcher.run_addon), so a player needs no Python of their own.
 It gets the companion feed's address (BNE_FEED, companionfeed.py: the car's position, read-only) and ends with the
 server (BNGEARTH_PARENT: launcher.watch_parent), and every run's output goes to run.log beside it. Start / Stop from
-the Add-ons page; "Start with BeamNG.Earth" (autostart) starts it when the server starts.
+the Add-ons page; "Start with RealNG" (autostart) starts it when the server starts.
 """
 import json
 import logging
@@ -66,7 +66,7 @@ ZIP_ERRORS = _zip_errors()
 def mod_code(path, game_dir=None):
     """What a mod zip's GE Lua is, for loading it live: {extensions: [names of its own extensions: lua/ge/extensions/a/b.lua
     -> a_b], modules: [their require names: a/b], overrides: n (the game's own files it replaces: a restart applies
-    those), ui: has ui/ files, vehicle: has vehicle Lua or vehicles}. BeamNG.Earth's own names are never listed."""
+    those), ui: has ui/ files, vehicle: has vehicle Lua or vehicles}. RealNG's own names are never listed."""
     manifest = None
     try:
         with zipfile.ZipFile(path) as z:

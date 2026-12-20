@@ -40,7 +40,7 @@ IS_WIN = os.name == "nt"
 
 TEMPNAM_CALL = "_wtempnam(tempdir_path, prefix);"
 TEMPNAM_DEF = "int\npyi_create_temporary_application_directory(struct PYI_CONTEXT *pyi_ctx)\n"
-TEMPNAM = r"""/* BeamNG.Earth (tools/build_bootloader.py): _wtempnam's name without the C runtime's _wtempnam (Wine's keeps
+TEMPNAM = r"""/* RealNG (tools/build_bootloader.py): _wtempnam's name without the C runtime's _wtempnam (Wine's keeps
  * 3 characters of the prefix). dir + prefix + a hex suffix; the caller frees it. */
 static wchar_t *
 bnge_tempnam(const wchar_t *dir, const wchar_t *prefix, int attempt)

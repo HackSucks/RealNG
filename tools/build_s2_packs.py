@@ -55,7 +55,7 @@ JPEG_Q = 86
 WEBP_Q = 80                 # (the zoom-13 packs: WebP)
 # reflectance (x 10^4) -> display: (r / WHITE) ^ (1 / GAMMA), saturation SAT round the luminance
 TONE = {"white": 3000.0, "gamma": 2.0, "sat": 1.2}
-UA = "BeamNG.Earth tile builder"
+UA = "RealNG tile builder"
 
 
 def _get(url, start=None, end=None):

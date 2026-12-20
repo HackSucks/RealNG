@@ -1,7 +1,7 @@
-//! BeamNG.Earth's list of BeamMP servers (the user, 2026-10-24: "show a list of all the .earth servers ... make it so
-//! players without .earth cant see .earth server in the server list"). A BeamNG.Earth server is Private in BeamMP (off
+//! RealNG's list of BeamMP servers (the user, 2026-10-24: "show a list of all the .earth servers ... make it so
+//! players without .earth cant see .earth server in the server list"). A RealNG server is Private in BeamMP (off
 //! BeamMP's public list, which every BeamMP player sees); its plugin announces it here every minute instead, and the
-//! game's BeamNG.Earth tab reads the list.
+//! game's RealNG tab reads the list.
 //!
 //! POST /announce  {"port": 30814, "name": "...", "players": 2, "maxPlayers": 8, "version": "3.9.0", "place": "...",
 //!                 "desc", "tags", "map", "modlist", "modstotalsize", "modstotal", "playerslist", "pass"}: what BeamMP's own

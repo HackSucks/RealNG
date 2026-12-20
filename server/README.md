@@ -1,4 +1,4 @@
-# earthd — BeamNG.Earth companion server (protocol 4)
+# earthd — RealNG companion server (protocol 4)
 
 Implements the server side of [`docs/V1_3_SPEC.md`](../docs/V1_3_SPEC.md) §A, §B, §D, §E, §F over
 [`docs/V1_2_DESIGN.md`](../docs/V1_2_DESIGN.md) phases 1a, 1b, 1c (server bits), 2 and 3 (on top of
@@ -571,7 +571,7 @@ built in `main_async` and handed to `Dem`, `Imagery`, `weather.fetch` and `gravi
   text ends in " | Degraded: <hosts> unreachable; <n> tiles without imagery"; with `--offline`, or
   when every imagery and DEM host is open, in " | Offline - using cached data". The note is re-sent
   as soon as it changes (on the next pose, or within a minute). The text is unchanged otherwise.
-- **User-Agent**: `BeamNG.Earth/<server version> (+https://github.com/TecnaGamer/BeamNG.Earth)`
+- **User-Agent**: `RealNG/<server version> (+https://github.com/HackSucks/RealNG)`
   (`netfetch.USER_AGENT`, the only one); no user name, e-mail, machine name, location or session id.
 
 ## Timings v1.3 (this machine, warm DEM cache, 2026-10-10, real server process)

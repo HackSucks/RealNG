@@ -272,7 +272,7 @@ class Archives(unittest.TestCase):
         self.assertEqual(man["release"], overture.RELEASE)
         self.assertEqual(man["licence"]["licence"], "ODbL-1.0")
         self.assertLess(man["contents"], man["tiles"])          # (the two open-sea cells: one tile kept)
-        self.assertTrue(Path(b, "ATTRIBUTION-overture-odbl.txt").read_text().startswith("BeamNG.Earth"))
+        self.assertTrue(Path(b, "ATTRIBUTION-overture-odbl.txt").read_text().startswith("RealNG"))
 
     def test_shards_and_parts(self):
         _, a = self.build("a")

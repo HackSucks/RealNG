@@ -1505,7 +1505,7 @@ def _latlon(text):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="BeamNG.Earth airports and runways from OurAirports (development tool)")
+    ap = argparse.ArgumentParser(description="RealNG airports and runways from OurAirports (development tool)")
     ap.add_argument("--near", type=_latlon, help="lat,lon: list the runways around this point")
     ap.add_argument("--radius", type=float, default=5.0, help="km (with --near; default 5)")
     ap.add_argument("--airport", help="list one airport's runways (its ident, e.g. KBWI)")

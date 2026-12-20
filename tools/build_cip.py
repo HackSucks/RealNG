@@ -1114,7 +1114,7 @@ def world(a, b, inputs, build, outdir, meta, layers, build_bnwt):
 def attribution():
     import overture
     return "\n".join([
-        f"BeamNG.Earth compact per-cell inputs (CIP format {cip.FORMAT}): a collective database of separate sections.",
+        f"RealNG compact per-cell inputs (CIP format {cip.FORMAT}): a collective database of separate sections.",
         "",
         "[m:roads m:connectors m:road_routes m:buildings m:building_parts m:water m:land_use m:infrastructure "
         "m:town_* m:hoods m:land] Overture Maps data, ODbL-1.0 (https://opendatacommons.org/licenses/odbl/1-0/).",

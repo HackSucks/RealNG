@@ -1,6 +1,6 @@
 <template>
-  <!-- One page of BeamNG.Earth's settings (earthSettingsStore.js: the schema and the shared state): its presets and
-       rows, the game's own BngRow / BngSelect / BngSwitch ... Shown in the pause menu's BeamNG.Earth tab
+  <!-- One page of RealNG's settings (earthSettingsStore.js: the schema and the shared state): its presets and
+       rows, the game's own BngRow / BngSelect / BngSwitch ... Shown in the pause menu's RealNG tab
        (EarthSettingsPage.vue) and in the full settings page (EarthSettings.vue). -->
   <div class="earth-main" :dir="direction">
     <BngCardHeading>{{ pageLabel(category) }}</BngCardHeading>

@@ -7,7 +7,7 @@ The switches are read when a module is imported (railways.RAIL_COLLIDE, roadsign
 server's main process and in every worker process it starts, so a switch must be in the environment before the server
 starts: launcher.start_server (the app) and start.py (a source install, run_server.sh / .bat) put env_for(...) into
 the server's environment, never the server itself part way (a worker on, the main process off). A change on the page
-holds from the next start of BeamNG.Earth.
+holds from the next start of RealNG.
 
 Defaults: most switches off, and NOTHING added to the environment for a switch that is off; the switches of DEFAULT_ON
 are on by default (a default-on switch adds its on-values unless the player's settings file of DEFAULT_ON_SINCE or newer

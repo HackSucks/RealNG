@@ -5,7 +5,7 @@ AppImage). The server then downloads that platform's file of GitHub's latest rel
 release or pre-release, updates.newest_release) and checks it against the SHA-256 digest GitHub publishes for the
 release asset. Linux: the AppImage is replaced in place (a temp file in the same folder, os.replace onto the running
 file: the running process keeps the old inode), so the player keeps their own file name and gets no second file.
-Windows cannot replace a running .exe: the new file is put beside it under its own release name (BeamNG.Earth-
+Windows cannot replace a running .exe: the new file is put beside it under its own release name (RealNG-
 <version>.exe) and noted in STAGED, and the next time the old copy starts the launcher hands over to it (staged()).
 The notes (STAGED, BLOCKED) live in the app's data folder (apppaths.data_dir), not beside the file (2026-11-28: a
 player's Desktop filled with json files); a note found beside the file is moved there once.
@@ -103,7 +103,7 @@ def asset_suffix(path, environ=None):
         return ".exe"
     if p.lower().endswith(".appimage"):
         # (any case: AppImage managers rename the file, e.g. "...-x86_64.appimage" (a player, 2026-11-24: "not a packaged
-        # BeamNG.Earth file"); the release asset is always ".AppImage")
+        # RealNG file"); the release asset is always ".AppImage")
         return ".AppImage"
     for key in (APP_PATH_ENV, "APPIMAGE"):
         if p and environ.get(key) and os.path.abspath(environ[key]) == os.path.abspath(p):
@@ -117,14 +117,14 @@ def not_packaged_message(path, environ=None):
     p = str(path)
     seen = f" (seen: {p})"
     if "/.mount_" in p or environ.get("APPDIR") and p.startswith(environ["APPDIR"]):
-        return ("BeamNG.Earth could not find its own AppImage file" + seen + ". Start it from the .AppImage file "
+        return ("RealNG could not find its own AppImage file" + seen + ". Start it from the .AppImage file "
                 "itself, or download the new version from the releases page.")
     if "squashfs-root" in p or os.path.basename(p) == "AppRun":
         return ("this is an extracted AppImage" + seen + ", which cannot update itself. Download the new AppImage "
                 "from the releases page.")
     if os.name != "nt" and "host" in os.path.basename(p).lower():
         return "the Host build cannot update itself" + seen + ". Download the new Host zip from the releases page."
-    return f"not a packaged BeamNG.Earth file: {os.path.basename(p)}" + seen + ". Download the new version from the releases page."
+    return f"not a packaged RealNG file: {os.path.basename(p)}" + seen + ". Download the new version from the releases page."
 
 
 def _inside(path, folder):
@@ -147,7 +147,7 @@ def verified_appimage(environ=None):
         raise UpdateError(f"the AppImage's path is not absolute (seen: {named[0]}), so it cannot be updated safely")
     reals = {os.path.realpath(n) for n in named}
     if len(reals) != 1:
-        raise UpdateError(f"BeamNG.Earth is not sure which file is the AppImage (seen: {', '.join(sorted(reals))})")
+        raise UpdateError(f"RealNG is not sure which file is the AppImage (seen: {', '.join(sorted(reals))})")
     real = reals.pop()
     try:
         st = os.lstat(real)
@@ -156,15 +156,15 @@ def verified_appimage(environ=None):
     except OSError as e:
         raise UpdateError(f"the AppImage file could not be read ({e})") from e
     if not stat.S_ISREG(st.st_mode) or magic != b"\x7fELF":
-        raise UpdateError(f"not a packaged BeamNG.Earth file (seen: {real}). Download the new version from the releases page.")
+        raise UpdateError(f"not a packaged RealNG file (seen: {real}). Download the new version from the releases page.")
     appdir = environ.get("APPDIR")
     if appdir and _inside(real, appdir):
-        raise UpdateError(f"BeamNG.Earth could not find its own AppImage file (seen: {real}, inside the mount). "
+        raise UpdateError(f"RealNG could not find its own AppImage file (seen: {real}, inside the mount). "
                           "Start it from the .AppImage file itself.")
     want = environ.get(APP_ID_ENV)
     if want and want != f"{st.st_dev}:{st.st_ino}":
-        raise UpdateError("the AppImage file is not the one this BeamNG.Earth was started from (it was replaced or "
-                          "moved). Close the game and start BeamNG.Earth again from your AppImage.")
+        raise UpdateError("the AppImage file is not the one this RealNG was started from (it was replaced or "
+                          "moved). Close the game and start RealNG again from your AppImage.")
     mounted = _mounted_from(appdir)
     if mounted and not _same(mounted, real):
         raise UpdateError(f"the AppImage's path ({real}) is not the file the system mounted ({mounted})")
@@ -203,7 +203,7 @@ def folder_problem(folder, home=None):
             writable = 0                # (group-writable, but the group is only this user)
         sticky_root = bool(st.st_mode & stat.S_ISVTX) and st.st_uid == 0
         if st.st_uid not in (uid, 0) or (writable and not sticky_root):
-            return (f"the folder {d} can be changed by other users, so BeamNG.Earth will not replace the AppImage "
+            return (f"the folder {d} can be changed by other users, so RealNG will not replace the AppImage "
                     f"there by itself. Download the new version from {RELEASES_URL}")
         if d == home or d == os.path.dirname(d):
             return None
@@ -373,7 +373,7 @@ def sha256_of(path):
     return h.hexdigest()
 
 
-OFFER_CHANGED = "The available BeamNG.Earth version changed. Review the current update and try again."
+OFFER_CHANGED = "The available RealNG version changed. Review the current update and try again."
 
 
 class UpdateOfferChanged(UpdateError):
@@ -396,7 +396,7 @@ def download(net, current, path=None, progress=None, *, expected_version=None):
     if suffix == ".AppImage" and not IS_WIN:
         real, st = verified_appimage()
         if os.path.realpath(path) != real:
-            raise UpdateError(f"BeamNG.Earth is not sure which file is the AppImage (seen: {path} and {real})")
+            raise UpdateError(f"RealNG is not sure which file is the AppImage (seen: {path} and {real})")
     if updates.is_dev(current):         # a development build: the newest release or pre-release (updates.py)
         got = updates.newest_release(net, fresh=True)
         if got is None:
@@ -494,8 +494,8 @@ def _replace_in_place(net, url, size, digest, real, st, progress):
             want = os.environ.get(APP_ID_ENV)
             if (held.st_dev, held.st_ino) != (st.st_dev, st.st_ino) or not stat.S_ISREG(held.st_mode) or \
                     (want and want != f"{held.st_dev}:{held.st_ino}"):
-                raise UpdateError("the AppImage file changed since BeamNG.Earth started. Close the game and start "
-                                  "BeamNG.Earth again from your AppImage.")
+                raise UpdateError("the AppImage file changed since RealNG started. Close the game and start "
+                                  "RealNG again from your AppImage.")
             _replace_pinned(net, url, size, digest, folder, base, dfd, tfd, progress)
         finally:
             os.close(tfd)
@@ -528,7 +528,7 @@ def _replace_pinned(net, url, size, digest, folder, base, dfd, tfd, progress):
                     raise UpdateError("the update's temporary file was replaced while it was written (deleted)")
                 if not _same_file(os.fstat(tfd), os.stat(base, dir_fd=dfd, follow_symlinks=False)):
                     raise UpdateError("the AppImage file changed while the update was downloaded (nothing replaced). "
-                                      "Close the game and start BeamNG.Earth again from your AppImage.")
+                                      "Close the game and start RealNG again from your AppImage.")
                 os.replace(name, base, src_dir_fd=dfd, dst_dir_fd=dfd)
             except BaseException:
                 try:
@@ -622,14 +622,14 @@ def blocked(path=None):
 # file beside the new one, and a shortcut to an old file still works (it hands over, staged()), so they cannot all go.
 # Kept: this copy, the newest older one (to go back to: the SAC case of #823), every copy a hand-over started from
 # (the player's shortcut points at it: HANDED_OVER_FROM, noted in KEEP), and, while no such copy is known, the oldest
-# (the one first downloaded, most likely the shortcut's). The rest of BeamNG.Earth-<version> files of this kind that
+# (the one first downloaded, most likely the shortcut's). The rest of RealNG-<version> files of this kind that
 # are older than this copy are deleted (one still running stays: Windows refuses, _remove ignores it), but only files
 # this updater downloaded itself (DOWNLOADED, noted by download()): a copy the player downloaded by hand, which a
 # shortcut may point at before any hand-over has noted it, and every copy from before this list existed, stay.
 KEEP = "BeamNG.Earth-keep.json"         # beside the copies: {"started_from": [file names]}
 DOWNLOADED = "BeamNG.Earth-downloaded.json"     # beside them too: {"downloaded": [file names download() fetched]}
 HANDED_OVER_FROM = "BNE_HANDED_OVER_FROM"   # (the environment of a copy a hand-over started: the old copy's path)
-COPY_NAME = re.compile(r"^BeamNG\.Earth-(?P<v>.+?)(?:-x86_64)?(?P<s>\.exe|\.AppImage)$", re.IGNORECASE)
+COPY_NAME = re.compile(r"^(?:RealNG|BeamNG\.Earth)-(?P<v>.+?)(?:-x86_64)?(?P<s>\.exe|\.AppImage)$", re.IGNORECASE)
 
 
 def _kept(folder):

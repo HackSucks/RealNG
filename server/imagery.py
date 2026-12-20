@@ -268,7 +268,7 @@ def set_s2_max_zoom(z, max_lat=None):
 AERIAL_BASE = os.environ.get("BNGE_AERIAL_BASE", CDN_BASE + "/aerial/v1").rstrip("/")
 SOURCES["bngaer"] = Source(
     "bngaer", AERIAL_BASE + "/g{g}/{z}/{px}/{py}.bngp", 17,
-    "BeamNG.Earth aerial packs: USDA NAIP (public domain) and open national orthophotos (SOURCES.md)",
+    "RealNG aerial packs: USDA NAIP (public domain) and open national orthophotos (SOURCES.md)",
     min_zoom=14, pack=3, coverage=True)
 _AERIAL_HOST = netfetch.host_of(AERIAL_BASE)
 if _AERIAL_HOST not in netfetch.POLICIES:          # (BNGE_AERIAL_BASE: a test server, the CDN's own policy)

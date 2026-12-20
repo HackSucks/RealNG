@@ -306,7 +306,7 @@ def exact_ok(far):
 def readiness(p, anchor_before=None, need_anchor=True, exact=True, backlog=False):
     """Why the place is not loaded yet (empty: ready). p = BNGE_BENCH.progress()."""
     if not p.get("mod"):
-        return ["the BeamNG.Earth mod is not running"]
+        return ["the RealNG mod is not running"]
     reasons = []
     if p.get("pending"):
         reasons.append(f"anchor request pending ({p['pending']})")
@@ -342,12 +342,12 @@ def check_info(info, force=False):
     """Problems that forbid a run (empty: go). info = BNGE_BENCH.info()."""
     bad = []
     if not info.get("mod"):
-        bad.append("the BeamNG.Earth mod is not running (beamngEarth_core)")
+        bad.append("the RealNG mod is not running (beamngEarth_core)")
     else:
         if info.get("net") != "connected":
             bad.append(f"the companion server is not connected ({info.get('net')})")
         if not info.get("active"):
-            bad.append("the BeamNG.Earth world is not active (load the level or teleport once)")
+            bad.append("the RealNG world is not active (load the level or teleport once)")
         if info.get("pending"):
             bad.append(f"an anchor request is pending ({info['pending']}): wait for it")
     speed = info.get("speed")

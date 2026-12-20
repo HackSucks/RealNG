@@ -8,7 +8,7 @@
 #
 # RealNG's own switches (mapped gates, street-name signs, detailed far buildings, underpass
 # walls) are set below unless you already set them; start.py and launcher.py set the same ones.
-# The map cache and user folder are the same ones BeamNG.Earth used (the installer found them).
+# The map cache and user folder are the same ones RealNG used (the installer found them).
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 PY="$HERE/.venv/bin/python"

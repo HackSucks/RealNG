@@ -27,7 +27,7 @@ local M = {}
 M.dependencies = { 'ui_imgui' }
 
 M.BENCH_S = 30
--- Only on the BeamNG.Earth level: the hotkeys, the settings page's Feedback buttons and the frame-time ring do nothing
+-- Only on the RealNG level: the hotkeys, the settings page's Feedback buttons and the frame-time ring do nothing
 -- elsewhere (the user, 2026-10-20: the mod should be effectively off on other maps)
 M.LEVEL_ID = 'beamng_earth'
 local ourLevel = false
@@ -425,12 +425,12 @@ local function drawSaved()
   if sender.isOpen() then saved.untilT = now() + M.SAVED_S end
   if now() > saved.untilT then saved = nil return end
   im.SetNextWindowSize(im.ImVec2(560, 0), im.Cond_FirstUseEver)
-  if im.Begin(i18n.t('report.savedWindow', nil, 'BeamNG.Earth report saved') .. '###bngeSaved', nil, im.WindowFlags_AlwaysAutoResize) then
+  if im.Begin(i18n.t('report.savedWindow', nil, 'RealNG report saved') .. '###bngeSaved', nil, im.WindowFlags_AlwaysAutoResize) then
     im.TextUnformatted(i18n.t('report.savedIn', { kind = saved.kind }, saved.kind .. ' report saved in:'))
     im.TextUnformatted(saved.folder)
     -- (no "python3 tools/reports.py" here: the packaged app has no Python or tools folder for players to run, and
     -- one tried to and asked how to fix Python, GitHub #744)
-    wrapped('"Send to the developers" sends it privately to the BeamNG.Earth developers (not published; you see '
+    wrapped('"Send to the developers" sends it privately to the RealNG developers (not published; you see '
       .. 'what is sent first). Or post it yourself: issue.md there is a ready-to-post GitHub issue: "Open GitHub '
       .. 'issue page" fills in the text; drag screenshot.jpg from the folder into it. If the page opens empty, paste '
       .. 'issue.md\'s text into it.')
@@ -479,7 +479,7 @@ local function drawForm()
     f.noteBuf = im.ArrayChar(4096, f.data.note or '')
   end
   im.SetNextWindowSize(im.ImVec2(560, 360), im.Cond_FirstUseEver)
-  if im.Begin(i18n.t('report.window', nil, 'BeamNG.Earth report') .. '###bngeNote', nil, 0) then
+  if im.Begin(i18n.t('report.window', nil, 'RealNG report') .. '###bngeNote', nil, 0) then
     im.TextUnformatted(string.format('%s  |  %s', f.data.time or '',
       f.data.lat and string.format('%.5f, %.5f', f.data.lat, f.data.lon) or i18n.t('report.noLocation', nil, 'no location')))
     for i, k in ipairs(fmt.KINDS) do

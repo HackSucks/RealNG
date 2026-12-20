@@ -264,7 +264,7 @@ def budget_refusal(environ=None, now=None):
     if lim.would_allow(now):
         return None
     return (f"the world server was restarted {MAX_RESTARTS} times in the last {WINDOW_S / 60:g} minutes: try again in "
-            f"{max(1, round(lim.wait_s(now) / 60))} min, or start BeamNG.Earth again")
+            f"{max(1, round(lim.wait_s(now) / 60))} min, or start RealNG again")
 
 
 def write_key(root):

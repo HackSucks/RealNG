@@ -1,6 +1,6 @@
 ---
 name: port-module
-description: Port one BeamNG.Earth production callable and its helpers to earthfast with clean-base byte replay.
+description: Port one RealNG production callable and its helpers to earthfast with clean-base byte replay.
 ---
 
 1. Fill the packet before editing. Name the base SHA and module version, owned paths, real caller, neighbouring kernel, focused test, plan phase, expensive dependency and exact output contract (types, shape, order, errors, writes and callback order).

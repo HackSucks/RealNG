@@ -1,11 +1,11 @@
-# A BeamNG.Earth BeamMP server in a container (beammp/README.md, "Docker"): the Linux host bundle of tools/build_host.py (the
+# A RealNG BeamMP server in a container (beammp/README.md, "Docker"): the Linux host bundle of tools/build_host.py (the
 # official BeamMP binary, checked against its pinned digest, Earth's plugin and client mod, licenses and source), and
 # curl for the plugin's server list announce. Build from the repository's root: docker build -f docker/Dockerfile .
 FROM python:3.12-slim AS bundle
 WORKDIR /src
 COPY . .
 RUN python tools/build_host.py --platform linux --out /dist \
- && python -m zipfile -e /dist/BeamNG.Earth-Host-*-Linux-x86_64.zip /host \
+ && python -m zipfile -e /dist/RealNG-Host-*-Linux-x86_64.zip /host \
  && chmod 755 /host/BeamMP-Server /host/run_host.sh \
  && mv /host/ServerConfig.toml /host/ServerConfig.default.toml
 
@@ -19,9 +19,9 @@ RUN apt-get update \
 COPY --from=bundle --chown=beammp:beammp /host /beammp
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/bnge-entrypoint
 ARG VERSION=dev
-LABEL org.opencontainers.image.title="BeamNG.Earth BeamMP server" \
-      org.opencontainers.image.description="BeamMP server with the BeamNG.Earth plugin and client mod" \
-      org.opencontainers.image.source="https://github.com/TecnaGamer/BeamNG.Earth" \
+LABEL org.opencontainers.image.title="RealNG BeamMP server" \
+      org.opencontainers.image.description="BeamMP server with the RealNG plugin and client mod" \
+      org.opencontainers.image.source="https://github.com/HackSucks/RealNG" \
       org.opencontainers.image.version="$VERSION" \
       org.opencontainers.image.licenses="MIT AND AGPL-3.0-only"
 WORKDIR /beammp

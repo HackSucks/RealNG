@@ -225,7 +225,7 @@ core_modmanager.getModForFilename = function() return 'beamng_earth' end      --
 liveAirTraffic = oldExt
 at._oldAddon().checkT = -1e9
 local okOwn = at.disableOldAddon()
-T.check(not okOwn and deactivated == 'live_air_traffic', 'never deactivates BeamNG.Earth itself')
+T.check(not okOwn and deactivated == 'live_air_traffic', 'never deactivates RealNG itself')
 core_modmanager.getModForFilename = function() return nil end
 liveAirTraffic = oldExt
 at._oldAddon().checkT = -1e9

@@ -442,7 +442,7 @@ def fetch(root):
         p = os.path.join(root, name)
         if os.path.exists(p):
             continue
-        req = urllib.request.Request(url, headers={"User-Agent": "BeamNG.Earth data builder"})
+        req = urllib.request.Request(url, headers={"User-Agent": "RealNG data builder"})
         with urllib.request.urlopen(req, timeout=600) as r, open(p + ".part", "wb") as fh:
             while True:
                 b = r.read(1 << 20)

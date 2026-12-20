@@ -208,7 +208,7 @@ class TerfastInstallVerdict(unittest.TestCase):
     the launcher keeps) and each line of the watcher (they carry the targets line: what the mod and the telemetry
     read) give one verdict: on only with all hooks in, else failed (a failed hole hook said "installed" first)."""
 
-    WATCHER = ("applied (BeamNG.Earth level)", "ready (stock outside the BeamNG.Earth level)",
+    WATCHER = ("applied (RealNG level)", "ready (stock outside the RealNG level)",
                "ready (held stock by BNGEARTH_TERFAST_CTL)")
 
     def test_watcher_lines_carry_the_targets_line(self):
@@ -312,11 +312,11 @@ class PatchState(unittest.TestCase):
     def test_states(self):
         t = 1795300000
         cases = [
-            (f"{t} pid 1: applied: grass kept across terrain block moves (BeamNG.Earth level)", "on"),
-            (f"{t} pid 1: ready: applied while the BeamNG.Earth level runs", "on"),
-            (f"{t} launcher pid 2: ready: applied while the BeamNG.Earth level runs (launcher patch, block at 0x1)", "on"),
+            (f"{t} pid 1: applied: grass kept across terrain block moves (RealNG level)", "on"),
+            (f"{t} pid 1: ready: applied while the RealNG level runs", "on"),
+            (f"{t} launcher pid 2: ready: applied while the RealNG level runs (launcher patch, block at 0x1)", "on"),
             (f"{t} pid 1: not applied: another game build (tf_bounds: 0 matches of its code; build id x); stock", "failed"),
-            (f"{t} pid 1: applied (BeamNG.Earth level): x (found by signature; HALF APPLIED: y)", "failed"),
+            (f"{t} pid 1: applied (RealNG level): x (found by signature; HALF APPLIED: y)", "failed"),
             (f"{t} pid 1: off (BNGEARTH_TERFAST_OFF set)", "off"),
             (f"{t} pid 1: something nobody wrote yet", "failed"),
             ("", "none"), ("junk", "none"),

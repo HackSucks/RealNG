@@ -1,6 +1,6 @@
 # French furniture and variable-text signs — current v4 contribution
 
-Pinned base: BeamNG.Earth 1.7.1-beta, commit
+Pinned base: RealNG 1.7.1-beta, commit
 `8aaf4ebdd0485facadc755a612f4b0a2b55e4c57`. Opt-in experiment. The French features originated in v2 and are retained in v4.
 
 ## Enable
@@ -10,8 +10,8 @@ python start.py -- --regional-poles europe
 ```
 
 `start.py` synchronizes the source mod into the configured BeamNG user directory.
-Keep the terminal open; start BeamNG.drive normally and choose BeamNG.Earth in
-Freeroam. The official downloaded BeamNG.Earth executable lacks this code.
+Keep the terminal open; start BeamNG.drive normally and choose RealNG in
+Freeroam. The official downloaded RealNG executable lacks this code.
 `fr-all` remains the concrete-only pole comparison; `off` preserves stock behaviour.
 
 All kit objects are country-gated at their actual position. The worldwide

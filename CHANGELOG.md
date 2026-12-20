@@ -1,6 +1,8 @@
 # Changelog
 
-What changed in each release of BeamNG.Earth, newest first.
+What changed in each release of RealNG, newest first. Releases through upstream 1.11.5 beta are
+the [BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth) history this fork starts from and
+keep their original download links. RealNG's own fixes are logged in [REALNG.md](REALNG.md).
 
 ## 1.11.5 beta (2026-12-19)
 

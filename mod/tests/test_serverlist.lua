@@ -1,4 +1,4 @@
--- luajit mod/tests/test_serverlist.lua  (serverlist.lua: the BeamNG.Earth servers for the tab in BeamMP's browser):
+-- luajit mod/tests/test_serverlist.lua  (serverlist.lua: the RealNG servers for the tab in BeamMP's browser):
 -- asked of the world server, its answer read safely, the wait bounded.
 local dir = (arg[0]:match('^(.*)[/\\]') or '.')
 local T = dofile(dir .. '/testlib.lua')
@@ -23,7 +23,7 @@ T.check(not st.servers[1].official and not st.servers[2].official, 'not official
 -- the official server by its address, not its name
 local addr = next(sl.OFFICIAL)
 local oip, oport = addr:match('^(.*):(%d+)$')
-local o = sl.toServers({ { ip = oip, port = tonumber(oport), name = 'x' }, { ip = '1.1.1.1', port = 1, name = 'Official BeamNG.Earth' } })
+local o = sl.toServers({ { ip = oip, port = tonumber(oport), name = 'x' }, { ip = '1.1.1.1', port = 1, name = 'Official RealNG' } })
 T.check(o[1].official == true and o[2].official == false, 'official by address only')
 local full = sl.toServers({ { ip = 'a', port = 1, tags = 'Freeroam', modlist = '/a;', modstotal = 1, modstotalsize = 9,
   playerslist = 'x;', pass = true } })[1]

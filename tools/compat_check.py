@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""After a BeamNG.drive update: does BeamNG.Earth still work? One pass over what the mod relies on (2026-10-18, ahead of
-BeamNG 0.40). Run with the game in the BeamNG.Earth level (the launcher started it, the car placed, a minute after):
+"""After a BeamNG.drive update: does RealNG still work? One pass over what the mod relies on (2026-10-18, ahead of
+BeamNG 0.40). Run with the game in the RealNG level (the launcher started it, the car placed, a minute after):
 
     python3 tools/compat_check.py [--user-dir DIR]
 
@@ -84,10 +84,10 @@ def main():
         return 1
     print(f"BeamNG.drive {d.get('version')}\n")
     check(res, d.get("core"), "mod loaded", "beamngEarth_core present" if d.get("core") else
-          "not loaded: mods off after the update? (main menu: enable mods; Mods > Manage: BeamNG.Earth on)")
+          "not loaded: mods off after the update? (main menu: enable mods; Mods > Manage: RealNG on)")
     if not d.get("core"):
         return 1
-    check(res, d.get("inOurLevel") and d.get("active"), "in the BeamNG.Earth level, active",
+    check(res, d.get("inOurLevel") and d.get("active"), "in the RealNG level, active",
           f"inOurLevel={d.get('inOurLevel')} active={d.get('active')} net={d.get('net')}")
     missing = [k for k, v in d["apis"].items() if not v]
     check(res, not missing, "engine Lua APIs", "all present" if not missing else "missing: " + ", ".join(missing))

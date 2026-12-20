@@ -28,10 +28,10 @@ export function restartView(r, nameOf, more, t) {
   const list = names.join(", ")
   if (!r.restartable) {
     return { show: true, busy: false, button: false, level: failed ? "warn" : "info",
-      text: failed || text("restart.appRequired", `Restart BeamNG.Earth to apply: ${list}.`, { settings: list }),
+      text: failed || text("restart.appRequired", `Restart RealNG to apply: ${list}.`, { settings: list }),
       // (r.relaunch: the server reads another user folder's settings, core.restartState: only a full relaunch applies)
       note: failed ? text("restart.waiting", `Waiting for a restart: ${list}.`, { settings: list })
-        : (typeof r.relaunch === "string" && r.relaunch) || text("restart.externalServer", "This world server cannot restart itself (it was not started by the BeamNG.Earth app).") }
+        : (typeof r.relaunch === "string" && r.relaunch) || text("restart.externalServer", "This world server cannot restart itself (it was not started by the RealNG app).") }
   }
   return { show: true, busy: false, button: true, level: failed ? "warn" : "info",
     text: failed || text("restart.serverRequired", `Waiting for a world server restart: ${list}.`, { settings: list }),

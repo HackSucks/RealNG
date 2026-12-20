@@ -550,7 +550,7 @@ for _, l in ipairs(logged) do
 end
 check(warned, 'what changed is in a warning (GitHub #418: the reports carried the warnings alone)')
 check(#saved == 1 and saved[1] == 'weatherMode=manual', 'manual saved as the setting')
-check(#toasts == nToasts + 1 and toasts[#toasts][2].title == 'BeamNG.Earth weather'
+check(#toasts == nToasts + 1 and toasts[#toasts][2].title == 'RealNG weather'
   and toasts[#toasts][2].msg:find('Off', 1, true) and not toasts[#toasts][2].msg:find('BWM', 1, true), 'one toast')
 check(rain.hidden == true and snow.hidden == true, 'manual: precipitation hidden')
 -- (the brightness the other mod set above, 0.9, was the sky's value when the weather came on again: the base since, not
@@ -755,7 +755,7 @@ for k in pairs(env.calls) do env.calls[k] = 0 end
 run(W.GRACE_S + 5)
 local any = 0
 for _, v in pairs(env.calls) do any = any + v end
-check(any == 0, 'no weather or gravity outside the BeamNG.Earth level')
+check(any == 0, 'no weather or gravity outside the RealNG level')
 
 -- a BeamMP server's weather preset (G.WEATHER): the same message for every player; real messages wait meanwhile
 do

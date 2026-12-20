@@ -1,4 +1,4 @@
-// Shared helpers of the BeamNG.Earth preload patches (bngearth_gcpatch.c, bngearth_texkeep.c; README.md).
+// Shared helpers of the RealNG preload patches (bngearth_gcpatch.c, bngearth_texkeep.c; README.md).
 #pragma once
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
@@ -12,7 +12,7 @@
 #include <time.h>
 #include <unistd.h>
 
-// The BeamNG.Earth level's flag (groundcover.lua M.PATCH_FLAG): the patches act only while it exists.
+// The RealNG level's flag (groundcover.lua M.PATCH_FLAG): the patches act only while it exists.
 #define BNGE_LEVEL_FLAG "beamngearth_gcpatch_on"
 #define BNGE_FLAG_POLL_MS 250
 
@@ -34,7 +34,7 @@ static inline void bnge_report(const char *tag, const char *file, const char *ms
     fclose(f);
 }
 
-// A patch that does not act (off, or not applied: another game build) says so again each time the BeamNG.Earth level
+// A patch that does not act (off, or not applied: another game build) says so again each time the RealNG level
 // starts, so its status line is as fresh as an acting patch's: the mod reads the status files a few seconds after its
 // level started and warns about a patch that is not applied (enginepatches.lua, also the telemetry's setup). One
 // detached thread polling the level flag every 250 ms (an access() call); nothing else.

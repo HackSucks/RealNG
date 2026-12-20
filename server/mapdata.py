@@ -4012,7 +4012,7 @@ def _dir_size(path):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="BeamNG.Earth map data per cell (development tool)")
+    ap = argparse.ArgumentParser(description="RealNG map data per cell (development tool)")
     ap.add_argument("--cell", help="lat,lon: the z14 cell containing this point")
     ap.add_argument("--key", help="z/x/y: a cell key")
     ap.add_argument("--around", type=int, default=0, help="also the cells within this many cells (a square block)")

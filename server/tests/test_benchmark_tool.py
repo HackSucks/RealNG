@@ -74,7 +74,7 @@ class FakeGame:
 
     # MCP
     def lua(self, code, timeout=60):
-        if code.startswith("-- BeamNG.Earth visual benchmark"):
+        if code.startswith("-- RealNG visual benchmark"):
             self.chunk_loads += 1
             return "ok"
         m = re.match(r"return BNGE_BENCH\.(\w+)\((.*)\)$", code, re.S)
@@ -349,7 +349,7 @@ class RulesTest(unittest.TestCase):
         p["serverBacklog"] = 12           # stale without earthd --status-interval: only with --wait-backlog
         self.assertEqual(bm.readiness(p, 7), [])
         self.assertIn("server backlog 12", bm.readiness(p, 7, backlog=True))
-        self.assertEqual(bm.readiness({"mod": False}, 7), ["the BeamNG.Earth mod is not running"])
+        self.assertEqual(bm.readiness({"mod": False}, 7), ["the RealNG mod is not running"])
 
     def test_check_info(self):
         ok = FakeGame(tempfile.mkdtemp()).do_info()
@@ -388,7 +388,7 @@ class RulesTest(unittest.TestCase):
         called = set(re.findall(r'self\.call\("(\w+)"', (ROOT / "tools" / "benchmark.py").read_text()))
         self.assertTrue(called)
         self.assertLessEqual(called, defined)
-        self.assertTrue(lua.startswith("-- BeamNG.Earth visual benchmark"))
+        self.assertTrue(lua.startswith("-- RealNG visual benchmark"))
 
 
 # --- a run against the fake game -------------------------------------------------------------------

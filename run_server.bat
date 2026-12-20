@@ -1,5 +1,5 @@
 @echo off
-rem BeamNG.Earth: start the world server with the recommended options.
+rem RealNG: start the world server with the recommended options.
 rem Double-click this file, then start BeamNG.drive. Keep this window open while you play.
 cd /d "%~dp0"
 if exist ".venv\Scripts\python.exe" goto run

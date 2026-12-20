@@ -2,7 +2,7 @@
 -- The seed on the first run only, the file round trip, a corrupt file (warned, kept as .bak, empty
 -- list), add / rename / delete, recent places (newest first, 200 m dedup, cap), lat/lon parsing
 -- (Google Maps' "lat, lon", N/S/E/W, degrees-minutes-seconds), "go" through beamngEarth_core.teleport
--- (only with a connected server, in the BeamNG.Earth level; no car needed), core recording its teleports, and the
+-- (only with a connected server, in the RealNG level; no car needed), core recording its teleports, and the
 -- settings page's bridge.
 local dir = (arg[0]:match('^(.*)[/\\]') or '.')
 local T = dofile(dir .. '/testlib.lua')
@@ -218,7 +218,7 @@ refuses('36.5 30 N, 118 W')
 refuses('1 2 3')
 
 ------------------------------------------------------------------------------------------
--- go: through beamngEarth_core.teleport, only with a server and the BeamNG.Earth level; no car needed (core puts the
+-- go: through beamngEarth_core.teleport, only with a server and the RealNG level; no car needed (core puts the
 -- free camera there)
 
 places._reset()
@@ -235,8 +235,8 @@ local ui1 = places.uiState()
 T.check(ui1.cannotGo and ui1.cannotGo:match('not connected'), 'page: the not-connected reason')
 net.isConnected = function() return true end -- net keeps its state private
 okGo, err = places.go(5)
-T.check(not okGo and err:match('BeamNG.Earth level') and #tele == 0, 'go: refused outside the BeamNG.Earth level')
-T.check(places.uiState().cannotGo == 'Load the BeamNG.Earth level first', 'page: the not-in-the-level reason')
+T.check(not okGo and err:match('RealNG level') and #tele == 0, 'go: refused outside the RealNG level')
+T.check(places.uiState().cannotGo == 'Load the RealNG level first', 'page: the not-in-the-level reason')
 coreSt.inOurLevel = true
 okGo = places.go(5)
 T.check(okGo and #tele == 1 and tele[1][1] == 36.506422 and tele[1][2] == -118.402437 and tele[1][3] == 'Kern River ravine',

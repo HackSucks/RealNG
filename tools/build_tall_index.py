@@ -536,7 +536,7 @@ def write_pages(out, blobs, release, min_h, bbox=None):
         os.makedirs(work)
         lo = bbox or (-180.0, -85.0511, 180.0, 85.0511)
         parts = ots.write_parts(work, entries, data_path, lo, len(entries), Z, 16384 - 127, PART_BYTES,
-                                prefix=PAGES_NAME, title="BeamNG.Earth tall buildings", fmt=f"tallnpz{FORMAT}")
+                                prefix=PAGES_NAME, title="RealNG tall buildings", fmt=f"tallnpz{FORMAT}")
         digest = hashlib.sha256()
         for p in parts:
             with open(os.path.join(work, p["archive"]), "rb") as f:

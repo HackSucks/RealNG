@@ -1,4 +1,4 @@
-// BeamNG.Earth connection banner as a UI app (lua/ge/extensions/beamngEarth/hudapps.lua): shown only when the world
+// RealNG connection banner as a UI app (lua/ge/extensions/beamngEarth/hudapps.lua): shown only when the world
 // server needs attention, coloured by how bad it is.
 angular.module('beamng.apps')
 .directive('beamngEarthBanner', [function () {

@@ -1,4 +1,4 @@
-# BeamNG.Earth roadmap (rewritten 2026-10-17, v1.4.28-beta)
+# RealNG roadmap (rewritten 2026-10-17, v1.4.28-beta)
 
 Goals (user, 2026-10-10): look as good as the official maps (cities, trees, paved roads, varied
 environments), a world-map GUI, GPS over continental distances (Cannonball Run, ~4500 km), AI

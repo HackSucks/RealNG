@@ -1,5 +1,5 @@
 -- The ground's height anywhere the world is drawn, for other mods (api.groundHeight, 1.13) and for the game's own
--- terrain query (core_terrain.getTerrainHeight) on BeamNG.Earth's level (the 2026-11-27 AWS Tornado study,
+-- terrain query (core_terrain.getTerrainHeight) on RealNG's level (the 2026-11-27 AWS Tornado study,
 -- ~/bnge-tests/compat/AWS_COMPAT.md).
 --
 -- Why: a stock level's TerrainBlock covers the whole map, so core_terrain.getTerrainHeight and be:getSurfaceHeightBelow
@@ -140,7 +140,7 @@ end
 
 -- The ground's height at (x, y) (game coordinates of the current anchor): z, kind ('terrain': the block's ground,
 -- what vehicles drive on; 'land': the land's height past it, as drawn, nothing collides there), or nil (off
--- BeamNG.Earth's level, not known yet: asked for, a frame or a few; no elevation there; the asking cap reached).
+-- RealNG's level, not known yet: asked for, a frame or a few; no elevation there; the asking cap reached).
 function M.height(x, y)
   x, y = tonumber(x), tonumber(y)
   if not x or not y or x ~= x or y ~= y then return nil end

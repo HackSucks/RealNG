@@ -1,4 +1,4 @@
--- BeamNG.Earth 3D map camera (the user, 2026-11-07: "a 3d map mode ... like Apple Maps or Google Earth ... use custom
+-- RealNG 3D map camera (the user, 2026-11-07: "a 3d map mode ... like Apple Maps or Google Earth ... use custom
 -- camera movement"): an orbit around a place on the earth. The target is a latitude / longitude (on the ground there);
 -- the camera sits `dist` metres from it, looking down at `pitch` (radians below the local horizon) from `heading`
 -- (radians, 0 = north, clockwise), in the target's own local frame: its up is the earth's normal there, so the view

@@ -1,7 +1,7 @@
 # Distant traffic lights (#565)
 
 Moving headlights and taillights make distant roads and bridges look occupied without spawning vehicles. The setting
-**Distant traffic lights** is in BeamNG.Earth's graphics settings. It needs Roads and nighttime. By default it
+**Distant traffic lights** is in RealNG's graphics settings. It needs Roads and nighttime. By default it
 also needs BeamNG's traffic state `on`; removing traffic stops the effect. The opt-in **Distant lights without
 traffic** switch keeps the effect running when game traffic is off, using the same object/work limits. The main
 switch still controls both modes. The population follows road length, class and local hour;
@@ -142,7 +142,7 @@ if the connection survived; the first request after cache reset asks the server 
 Use the normal developer setup in [README.md](../README.md#developer-setup): rebuild the native module after a
 Rust change, sync the mod and start the matching source companion with `python start.py`. A downloaded release
 does not include an unmerged branch. Close the other companion first: both default to port 47613. Start the game
-and load BeamNG.Earth, enable traffic and select a nighttime view. No probe extension is needed for normal use.
+and load RealNG, enable traffic and select a nighttime view. No probe extension is needed for normal use.
 
 Read-only in-game Lua diagnostics:
 

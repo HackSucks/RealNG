@@ -1,4 +1,4 @@
-"""The server's RAM limit (the settings page's "Max RAM for BeamNG.Earth"): budget.py's limit and tiers by it, the
+"""The server's RAM limit (the settings page's "Max RAM for RealNG"): budget.py's limit and tiers by it, the
 settings file read at start (cpupin.player_settings), the watchdog's requests to the workers (budget.shed_ask /
 shed_asked) and its steps (memwatch._Watch: shed, then replace the pool holding the largest process)."""
 import json

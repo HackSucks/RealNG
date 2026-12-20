@@ -239,7 +239,7 @@ class CloudCtlWin:
                     return "ready (CloudLayer changed after write)"
             if not use:
                 del self.saved[i]
-        return "applied (BeamNG.Earth level; launcher patch)" if mask else "stock (settings restored)"
+        return "applied (RealNG level; launcher patch)" if mask else "stock (settings restored)"
 
     def tick(self, on):
         if self.on != on:
@@ -253,5 +253,5 @@ class CloudCtlWin:
             # a valid CloudLayer, not a failed patch. The snapshot is kept for the next poll.
             state = "ready (waiting for a valid CloudLayer; memory access failed)"
         if state == "stock":
-            state = "ready (stock; no valid control record)" if on else "ready (stock outside the BeamNG.Earth level)"
+            state = "ready (stock; no valid control record)" if on else "ready (stock outside the RealNG level)"
         self.report(state)

@@ -1,5 +1,5 @@
-// BeamNG.Earth's settings: the schema, the presets and the state shared by the settings pages (the pause menu's
-// BeamNG.Earth tab: EarthSettingsPage.vue per page, EarthSettingsSide.vue beside them; and the full page
+// RealNG's settings: the schema, the presets and the state shared by the settings pages (the pause menu's
+// RealNG tab: EarthSettingsPage.vue per page, EarthSettingsSide.vue beside them; and the full page
 // EarthSettings.vue, a route of its own for the main menu). One state for all of them (this module is loaded once):
 // the setting pointed at in a page shows its help in the side card. Lua side: lua/ge/extensions/beamngEarth/settings.lua.
 import { ref, computed } from "vue"
@@ -318,14 +318,14 @@ export const settingsSchema = [
       { id: "reportOpen", type: "feedback", what: "report", label: "settings.item.reportOpen.label", name: "settings.item.reportOpen.name", desc: "settings.item.reportOpen.desc" },
       { id: "profilerOpen", type: "feedback", what: "profiler", label: "settings.item.profilerOpen.label", name: "settings.item.profilerOpen.name", desc: "settings.item.profilerOpen.desc" },
       { id: "reportPost", type: "links", name: "settings.item.reportPost.name", desc: "settings.item.reportPost.desc",
-        links: [ { label: "settings.item.reportPost.link.githubissues", url: "https://github.com/TecnaGamer/BeamNG.Earth/issues" } ] },
+        links: [ { label: "settings.item.reportPost.link.githubissues", url: "https://github.com/HackSucks/RealNG/issues" } ] },
     ],
   },
   {
     name: "About", label: "settings.page.about",
     items: [
       { id: "links", type: "links", name: "settings.item.links.name", desc: "settings.item.links.desc",
-        links: [ { label: "settings.item.links.link.github", url: "https://github.com/TecnaGamer/BeamNG.Earth" }, { label: "settings.item.links.link.discord", url: "https://discord.gg/tgf" }, { label: "settings.item.links.link.kofi", url: "https://ko-fi.com/tecnagamer" }, { label: "Patreon", url: "https://www.patreon.com/tecnagamer" } ] },
+        links: [ { label: "settings.item.links.link.github", url: "https://github.com/HackSucks/RealNG" }, { label: "settings.item.links.link.discord", url: "https://discord.gg/tgf" }, { label: "settings.item.links.link.kofi", url: "https://ko-fi.com/tecnagamer" }, { label: "Patreon", url: "https://www.patreon.com/tecnagamer" } ] },
       { id: "connection", type: "info", name: "settings.item.connection.name", desc: "settings.item.connection.desc" },
       { id: "anchor", type: "info", name: "settings.item.anchor.name", desc: "settings.item.anchor.desc" },
       { id: "player", type: "info", name: "settings.item.player.name", desc: "settings.item.player.desc" },
@@ -419,9 +419,9 @@ const englishText = {
   "settings.item.airTrafficRoutes.desc": flightRouteHelp,
   "settings.item.airTrafficRoutes.name": "Flight routes",
   "settings.item.telemetry.name": "Anonymous usage statistics",
-  "settings.item.telemetry.desc": "The main switch for the anonymous reports the app sends every 5 minutes: a random install id, the app version and system, whether the game and BeamMP are running. No names, accounts, positions or places; the country is looked up from your connection and the address is not kept. It shows how many people play (earth.tgforever.net/players). Off: nothing at all is sent, whatever the two switches below say. Every field and why: TELEMETRY.md in the BeamNG.Earth folder and on GitHub.",
+  "settings.item.telemetry.desc": "The main switch for the anonymous reports the app sends every 5 minutes: a random install id, the app version and system, whether the game and BeamMP are running. No names, accounts, positions or places; the country is looked up from your connection and the address is not kept. It shows how many people play (earth.tgforever.net/players). Off: nothing at all is sent, whatever the two switches below say. Every field and why: TELEMETRY.md in the RealNG folder and on GitHub.",
   "settings.item.telemetryPerf.name": "Performance data",
-  "settings.item.telemetryPerf.desc": "Part of the anonymous reports: frame rate and hitches, how fast the world is built, the CPU / GPU model and the game and BeamNG.Earth settings, the kind of area you drive in (city, rural, ...) instead of where, and error codes. It shows what makes the game slow or crash on real players' machines.",
+  "settings.item.telemetryPerf.desc": "Part of the anonymous reports: frame rate and hitches, how fast the world is built, the CPU / GPU model and the game and RealNG settings, the kind of area you drive in (city, rural, ...) instead of where, and error codes. It shows what makes the game slow or crash on real players' machines.",
   "settings.item.telemetryNet.name": "Network load",
   "settings.item.telemetryNet.desc": "Part of the anonymous reports: how many requests went to each map-data service, so we can slow down or cache before a free service is overloaded.",
 }
@@ -471,7 +471,7 @@ export const statusText = computed(() => {
   const line = status.value.status || "-"
   return typeof line === "string" ? line.replaceAll(OFFLINE_STATUS, () => t("settings.status.offline")) : line
 })
-// Off the BeamNG.Earth level (a stock level, the main menu) the settings are saved but nothing applies them until the
+// Off the RealNG level (a stock level, the main menu) the settings are saved but nothing applies them until the
 // level loads (issue #1284: the pause menu's tab on West Coast USA looked as if it did nothing). Strictly false: the
 // first poll's answer, not the empty status before it.
 export const offLevel = computed(() => status.value.connection !== undefined && status.value.inOurLevel === false)

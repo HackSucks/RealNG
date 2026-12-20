@@ -143,7 +143,7 @@ local function parkingSystem()
 end
 
 local function newSites()
-  return require('/lua/ge/extensions/gameplay/sites/sites')('BeamNG.Earth')
+  return require('/lua/ge/extensions/gameplay/sites/sites')('RealNG')
 end
 
 -- Pure: the position key of a spot row (spots from neighbouring tiles never coincide).

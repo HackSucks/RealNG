@@ -26,7 +26,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(Translator("pl_PL.UTF-8").t("launcher.label.worldServer"), "Serwer świata")
         self.assertEqual(Translator("sv-SE").t("launcher.label.worldServer"), "World server")
         self.assertEqual(Translator("pl").t("launcher.update.downloaded", version="1.2.3"),
-                         "Pobrano BeamNG.Earth 1.2.3")
+                         "Pobrano RealNG 1.2.3")
 
     def test_path_prompt_is_localized_and_keeps_input_unchanged(self):
         configure("pl-PL")
@@ -40,8 +40,8 @@ class LocalizationTests(unittest.TestCase):
 
     def test_launcher_rejects_non_finite_and_non_string_arguments(self):
         translator = Translator(" pl-PL ")
-        self.assertEqual(translator.t("launcher.update.downloaded", version=float("nan")), "Pobrano BeamNG.Earth —")
-        self.assertEqual(translator.t("launcher.update.downloaded", version=True), "Pobrano BeamNG.Earth —")
+        self.assertEqual(translator.t("launcher.update.downloaded", version=float("nan")), "Pobrano RealNG —")
+        self.assertEqual(translator.t("launcher.update.downloaded", version=True), "Pobrano RealNG —")
         self.assertEqual(translator.t([]), "—")
 
     def test_windows_prefers_the_display_language(self):

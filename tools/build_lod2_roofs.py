@@ -252,7 +252,7 @@ def parse(f, default_epsg=None):
             clear(el)
 
 
-UA = {"User-Agent": "BeamNG.Earth LoD2 roof import (open source, one-off, low rate)"}
+UA = {"User-Agent": "RealNG LoD2 roof import (open source, one-off, low rate)"}
 
 
 def get(url, timeout=120):

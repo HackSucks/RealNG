@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 pub use transport::{Connection, TcpTransport, Transport};
 
-pub const USER_AGENT: &str = "BeamNG.Earth";
+pub const USER_AGENT: &str = "RealNG";
 const BUFFER: usize = 8192;
 
 struct Input<C> {

@@ -1,9 +1,9 @@
 -- Live air traffic: real aircraft in the sky round the player, from a public ADS-B network (extension
 -- beamngEarth_airtraffic). Based on devo343's Live Air Traffic add-on (2.10.3), with permission (CREDITS.md): its
--- prediction, drawing, lights, contrails, sounds and cameras, re-plumbed into BeamNG.Earth.
+-- prediction, drawing, lights, contrails, sounds and cameras, re-plumbed into RealNG.
 --
 -- OFF by default (settings airTraffic, with its consent text: turning it on says what is sent and to whom). While it
--- is on and the player is in the world, the mod asks the BeamNG.Earth app every POLL_S ('air_traffic' over the usual
+-- is on and the player is in the world, the mod asks the RealNG app every POLL_S ('air_traffic' over the usual
 -- connection; server/airtraffic.py asks adsb.lol, airplanes.live or adsb.fi about a ~28 km cell's point, never the
 -- exact position, and earthfast.adsb_compact cuts the answer to the compact rows). Every frame each aircraft is moved
 -- along its own ground speed, track, turn rate and climb rate from its position's own UTC time (dead reckoning), so
@@ -26,7 +26,7 @@
 --   * a notice offering to switch devo343's own add-on off while it is on beside this (every aircraft twice)
 --   * the aircraft on the 2D and 3D maps (mapItems: settings.uiAirTraffic)
 --
--- Keys (Options > Controls > "BeamNG.Earth"; the add-on's bare F and Ctrl+Alt+P clash with the game's walking mode and
+-- Keys (Options > Controls > "RealNG"; the add-on's bare F and Ctrl+Alt+P clash with the game's walking mode and
 -- photo mode, and Ctrl+Alt+L the editor's lock selection, so they moved):
 --   Ctrl+Alt+A  air traffic on / off (the first time: the settings page, for the consent)
 --   Ctrl+Alt+K  labels: off -> flight number -> full -> aircraft type -> off
@@ -558,7 +558,7 @@ function M.setTimeOfDay(t)
   M.setSunElevation(-50 * math.cos(2 * math.pi * hour / 24))
 end
 
--- The sun's elevation decides day and night (BeamNG.Earth runs the real clock and the real sun, so a fixed clock
+-- The sun's elevation decides day and night (RealNG runs the real clock and the real sun, so a fixed clock
 -- hour is wrong most of the year: in November the sun sets by 16:40 in New York). Contrails fade out as the sun goes
 -- from 2 degrees above the horizon to 4 below (most of civil dusk) and come back the same way at dawn.
 function M.setSunElevation(elev)
@@ -569,10 +569,10 @@ function M.setSunElevation(elev)
   night = elev < -0.833
 end
 
--- Where the sun is, best source first: the sun the sky draws, BeamNG.Earth's sky (its sun for the game's clock and place),
+-- Where the sun is, best source first: the sun the sky draws, RealNG's sky (its sun for the game's clock and place),
 -- the stock environment's day / night state, the game clock's hour.
 -- The sun as the sky object draws it (ScatterSky 'elevation', degrees): right whatever sets the clock, the real-time
--- sky or a manual time of day (BeamNG.Earth's space clouds read it the same way). Torque keeps the angle going round:
+-- sky or a manual time of day (RealNG's space clouds read it the same way). Torque keeps the angle going round:
 -- over 90 is past the zenith, 180..360 below the horizon.
 function M.normalizeElevation(el)
   el = tonumber(el)
@@ -635,7 +635,7 @@ end
 -- altitudeKm), so the real weather and a manual weather are both right.
 local clouds = { frac = 0, base = nil, top = nil, timer = 0, hidden = false }
 
--- BeamNG.Earth's calibration (beamngEarth_weather.COVERAGE_CURVE: sky fraction -> CloudLayer.coverage), inverted.
+-- RealNG's calibration (beamngEarth_weather.COVERAGE_CURVE: sky fraction -> CloudLayer.coverage), inverted.
 local DEFAULT_CURVE = { { 0.00, 0.00 }, { 0.02, 0.70 }, { 0.07, 0.79 }, { 0.19, 0.90 }, { 0.50, 1.10 },
   { 0.80, 1.50 }, { 1.00, 2.00 } }
 function M.coverFraction(coverage, curve)
@@ -1218,7 +1218,7 @@ function M.oldAddonActive()
     local mm = rawget(_G, 'core_modmanager')
     if mm and mm.getModForFilename then
       local ok, name = pcall(mm.getModForFilename, M.OLD_ADDON_FILE)
-      -- (never BeamNG.Earth's own mod: should a copy of the old file ever sit inside it, the click must not take
+      -- (never RealNG's own mod: should a copy of the old file ever sit inside it, the click must not take
       -- the whole mod off)
       local okOwn, own = pcall(mm.getModForFilename, '/lua/ge/extensions/beamngEarth/airtraffic.lua')
       if ok and type(name) == 'string' and not (okOwn and own == name) then oldAddon.name = name end
@@ -1258,7 +1258,7 @@ function M.drawOldAddonNotice()
       if im.Button('OK') then oldAddon.result, oldAddon.hidden = nil, true end
     else
       im.Text("devo343's Live Air Traffic add-on is also on: every aircraft is drawn twice.")
-      im.Text('BeamNG.Earth has live air traffic built in now (based on that add-on).')
+      im.Text('RealNG has live air traffic built in now (based on that add-on).')
       if im.Button('Switch the old add-on off') then
         local ok, why = M.disableOldAddon()
         oldAddon.result = ok and 'The old Live Air Traffic add-on is off (turn it on again in the Mods page).'
@@ -1542,7 +1542,7 @@ end
 
 function M.toggle()
   if not M.enabled and not M.consented() then
-    message(i18n.critical('airtraffic.enableHelp', nil, 'Live air traffic: turn it on in BeamNG.Earth settings, Air traffic (it says what is sent '
+    message(i18n.critical('airtraffic.enableHelp', nil, 'Live air traffic: turn it on in RealNG settings, Air traffic (it says what is sent '
       .. 'and to whom first)'), 8)
     return
   end

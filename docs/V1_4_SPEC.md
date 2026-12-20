@@ -1,4 +1,4 @@
-# BeamNG.Earth v1.4 "Speed": streaming that keeps up at 300 mph and in the air
+# RealNG v1.4 "Speed": streaming that keeps up at 300 mph and in the air
 
 Status: spec, 2026-10-10, revised after review (the "Review notes" at the end list every finding and
 how it was resolved; E = engine review, S = speed review). It builds on v1.3.1 (protocol 4, FORMAT 3;

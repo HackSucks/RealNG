@@ -96,8 +96,8 @@ function M.tick(now, warn)
     local patches, path = table.concat(parts, ', '), 'temp/beamngEarth_<name>.txt'
     local fallback = 'This BeamNG.drive version is not one the engine patches know: ' .. patches ..
       ' did not apply, so the game runs without them (it still works; ground updates can be slower). '
-      .. 'A BeamNG.Earth update brings them back. Details: ' .. path .. ' in the game\'s user folder.'
-    pcall(warn, i18n.critical('hud.enginePatch.title', nil, 'BeamNG.Earth: engine patch not applied'),
+      .. 'A RealNG update brings them back. Details: ' .. path .. ' in the game\'s user folder.'
+    pcall(warn, i18n.critical('hud.enginePatch.title', nil, 'RealNG: engine patch not applied'),
       i18n.critical('hud.enginePatch.warning', { patches = patches, path = path }, fallback))
   end
   return true

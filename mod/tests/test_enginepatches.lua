@@ -4,20 +4,20 @@ local E = require('beamngEarth/enginepatches')
 
 local t0 = 1795300000
 -- the lines the patches write (tools/gcpatch, enginepatch*.py)
-T.check(E.classify(t0 .. ' pid 12: applied: grass kept across terrain block moves (BeamNG.Earth level)', t0) == 'on', 'applied')
-T.check(E.classify(t0 .. ' pid 12: ready: applied while the BeamNG.Earth level runs (found by signature)', t0) == 'on', 'ready')
-T.check(E.classify((t0 + 1) .. ' launcher pid 9: ready: applied while the BeamNG.Earth level runs (launcher patch, block at 0x1)', t0) == 'on',
+T.check(E.classify(t0 .. ' pid 12: applied: grass kept across terrain block moves (RealNG level)', t0) == 'on', 'applied')
+T.check(E.classify(t0 .. ' pid 12: ready: applied while the RealNG level runs (found by signature)', t0) == 'on', 'ready')
+T.check(E.classify((t0 + 1) .. ' launcher pid 9: ready: applied while the RealNG level runs (launcher patch, block at 0x1)', t0) == 'on',
   'the Windows launcher\'s line')
 T.check(E.classify(t0 .. ' pid 12: not applied: another game build (tf_bounds: 0 matches of its code; build id ab); stock', t0) == 'failed',
   'another game build')
-T.check(E.classify(t0 .. ' pid 12: applied (BeamNG.Earth level): cell scans fast 1 bounds (found by signature; HALF APPLIED: x)', t0)
+T.check(E.classify(t0 .. ' pid 12: applied (RealNG level): cell scans fast 1 bounds (found by signature; HALF APPLIED: x)', t0)
   == 'failed', 'half applied')
 T.check(E.classify(t0 .. ' pid 12: off (BNGEARTH_TERFAST_OFF set)', t0) == 'off', 'off')
 -- terfast's install lines (tf_status_lines, r290): one verdict for the first line and the watcher's
-T.check(E.classify(t0 .. ' pid 12: installed (stock until the BeamNG.Earth level starts)', t0) == 'on', 'installed')
+T.check(E.classify(t0 .. ' pid 12: installed (stock until the RealNG level starts)', t0) == 'on', 'installed')
 T.check(E.classify(t0 .. ' pid 12: half applied: the hole scan could not be patched', t0) == 'failed',
   'a failed hole hook: the first line')
-T.check(E.classify(t0 .. ' pid 12: ready (stock outside the BeamNG.Earth level): cell scans fast 0 bounds / 0 layers / 0 holes, '
+T.check(E.classify(t0 .. ' pid 12: ready (stock outside the RealNG level): cell scans fast 0 bounds / 0 layers / 0 holes, '
   .. 'stock 0 (found by signature: bounds 0x10; build id ab; HALF APPLIED: the hole scan could not be patched)', t0) == 'failed',
   'a failed hole hook: the watcher\'s line')
 T.check(E.classify(t0 .. ' pid 12: stopped: mprotect refused', t0) == 'failed', 'stopped')

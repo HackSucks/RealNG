@@ -1,6 +1,6 @@
-# Telemetry: what BeamNG.Earth collects, and why
+# Telemetry: what RealNG collects, and why
 
-BeamNG.Earth sends small anonymous reports so we can see how many people play, keep the free map services it uses
+RealNG sends small anonymous reports so we can see how many people play, keep the free map services it uses
 from being overloaded, and find what makes the game slow or crash on real players' machines. This page lists every
 field, why we want it, and how you choose what is sent.
 
@@ -9,7 +9,7 @@ coordinates, place names, routes or map tiles are ever sent or stored.
 
 ## Your choice, before anything is sent
 
-**Nothing is sent until you have chosen.** The first time you start BeamNG.Earth (and again whenever we want to send a
+**Nothing is sent until you have chosen.** The first time you start RealNG (and again whenever we want to send a
 new kind of data) the welcome screen asks, with three switches:
 
 | switch | what it covers |
@@ -18,7 +18,7 @@ new kind of data) the welcome screen asks, with three switches:
 | ↳ **Performance data** | the performance, world-generation, system and error data (sections 2-5) |
 | ↳ **Network load** | the per-map-service request counts (section 6) |
 
-How the boxes start depends on the privacy rules where you are. BeamNG.Earth decides that **on your own computer,
+How the boxes start depends on the privacy rules where you are. RealNG decides that **on your own computer,
 from its time zone setting** (on Windows also its region setting, because Windows names the US's and Canada's time
 zones alike; the stricter of the two is used). It asks no server, and neither setting is sent anywhere.
 
@@ -28,7 +28,7 @@ zones alike; the stricter of the two is used). It asks no server, and neither se
 | the UK, Canada, Brazil, Turkey, South Korea | usage statistics and network load ticked, **performance data not** |
 | everywhere else (for example the US, Japan, Australia, Switzerland) | all ticked |
 
-Wherever you are, you see the switches and choose before playing, and you can change them any time in BeamNG.Earth
+Wherever you are, you see the switches and choose before playing, and you can change them any time in RealNG
 settings (Interface). The switches are read before every report, so a change applies from the next one. Telemetry is
 also off when the app runs with `--offline`, with the environment variable `BNE_TELEMETRY=off`, and it never runs
 during automated tests.
@@ -37,8 +37,8 @@ In Russia no install id is kept: each session uses a new random one, so sessions
 
 ## How it is sent
 
-Every 5 minutes the BeamNG.Earth app (the companion server on your computer, not the game) sends one HTTPS report to
-`earth.tgforever.net/telemetry`, a server run by the BeamNG.Earth project. A report that cannot be sent is dropped;
+Every 5 minutes the RealNG app (the companion server on your computer, not the game) sends one HTTPS report to
+`earth.tgforever.net/telemetry`, a server run by the RealNG project. A report that cannot be sent is dropped;
 nothing is queued up on disk. A report is about 2 KB; with everything on, that is roughly 30 KB an hour.
 
 ## 1. Basic player statistics (main switch)
@@ -68,7 +68,7 @@ Sent once per session, and again only when something changes.
 | graphics API | DX11 / DX12 / Vulkan | driver-specific problems |
 | game version | `0.40.5` | engine changes between updates |
 | game graphics settings | preset, mesh, textures, terrain, lighting, shadows, anisotropic, AA, vsync, depth of field, SSAO, motion blur, reflections, grass, display mode | to compare like with like |
-| BeamNG.Earth settings | quality preset, trees and their distance, ground cover, grass distance, rocks, night lights, distant traffic, view distance, terrain detail, building distance, ground photo size, object detail, roads, clouds, sky mode, map style, frame pacing, full-priority loading, ground (generated or aerial photos) | which of our options cost the most |
+| RealNG settings | quality preset, trees and their distance, ground cover, grass distance, rocks, night lights, distant traffic, view distance, terrain detail, building distance, ground photo size, object detail, roads, clouds, sky mode, map style, frame pacing, full-priority loading, ground (generated or aerial photos) | which of our options cost the most |
 | other mods (rounded) | 0, 1, 2-4, 5-9, ... | other mods can slow the game too |
 | engine patches | grass, ground textures, terrain swaps, game speed: each `on`, `off`, `failed` or `none` | a game update that stops a patch from applying shows at once |
 
@@ -98,14 +98,14 @@ Over each 5 minutes:
 | frame times | how many frames fell into fixed steps (gives average fps, 1% low, 95th / 99th percentile); frames while the game is paused or in the background are left out | how smooth the game was |
 | this window's own lows | the median, 99th and 99.9th percentile frame time of the 5 minutes (one number each, rounded to 0.25 ms) and how many frames took over 2x and 4x the median | a true 1% low per window, so one slow machine does not set everyone's figure |
 | the same per speed band | the steps for town speeds vs the highway | so fast driving is not hidden in an average |
-| hitches | how many frames over 50 / 100 / 250 / 1000 ms (and how many of those while loading after a teleport, and per speed band), and for the slow ones the name of the part that took longest (a BeamNG.Earth part such as `roads`, or an engine subsystem such as `RenderShadows`, or "outside" both), the frames over 1 s counted apart | which part to fix first |
+| hitches | how many frames over 50 / 100 / 250 / 1000 ms (and how many of those while loading after a teleport, and per speed band), and for the slow ones the name of the part that took longest (a RealNG part such as `roads`, or an engine subsystem such as `RenderShadows`, or "outside" both), the frames over 1 s counted apart | which part to fix first |
 | what was going on in slow frames | counts by fixed names only: ground block swap, collision rebuild, far tiles imported or retextured, roads built, distant traffic, trees placed or new tree shapes, server messages handled, a vehicle spawned or removed, the catch-up boost, the map or a menu open, the world origin moving, a Lua garbage sweep, loading after a teleport, the car held for the ground | which of our jobs makes the stutter |
 | fps drops | how many, how long, the lowest (rounded) | stutter you notice |
-| memory (rounded) | the game's Lua memory and its garbage per minute; the game's own memory (the most in the 5 minutes), the computer's free memory (the least), the graphics memory in use (the most); the BeamNG.Earth server's memory, its limit (the Max RAM for BeamNG.Earth setting: Auto or the amount chosen, rounded) and its memory tier, and how many worker processes it runs | running out of memory on 16 GB machines and the Steam Deck; long sessions filling the graphics memory |
+| memory (rounded) | the game's Lua memory and its garbage per minute; the game's own memory (the most in the 5 minutes), the computer's free memory (the least), the graphics memory in use (the most); the RealNG server's memory, its limit (the Max RAM for RealNG setting: Auto or the amount chosen, rounded) and its memory tier, and how many worker processes it runs | running out of memory on 16 GB machines and the Steam Deck; long sessions filling the graphics memory |
 | terrain blocks | how long each new ground block was waited for, in steps | whether the world keeps up with you |
 | keeping up | seconds held at the edge of the ground, seconds held until the ground loads, seconds loading after a teleport, how many times and how long the server borrowed extra CPU cores | the "world can't keep up" problem |
 | road tiles | how many were waiting (rounded) | roads appearing late |
-| server load | CPU cores the server used (rounded) | how hard BeamNG.Earth works your PC |
+| server load | CPU cores the server used (rounded) | how hard RealNG works your PC |
 
 ## 5. Error fingerprints (Performance data)
 
@@ -123,8 +123,8 @@ only numbers (and in section 2 short model names and settings values), so no pos
 
 | field | example | why |
 |---|---|---|
-| requests per map service | `basemap.nationalmap.gov`: 88 requests, 2.8 MB, 0 errors, 0 rate-limited | BeamNG.Earth downloads from free public services (map data, elevation, photos). These counts show us whether we are putting too much load on any of them, so we can cache or slow down before a service blocks everyone. |
-| elevation tile reads by part of the app | `mapterhorn:grading:16:net`: 12 (the elevation service, the part of BeamNG.Earth that asked, the zoom level, and whether the tile came from your disk, another of the app's processes, the project's tile host or the service itself). `mapterhorn:standin` counts uses of temporary elevation answers, including reads from memory. | to see which parts of the app ask the free elevation service most, so we can cut those requests. At most 64 such counts a report; no tile numbers or positions. |
+| requests per map service | `basemap.nationalmap.gov`: 88 requests, 2.8 MB, 0 errors, 0 rate-limited | RealNG downloads from free public services (map data, elevation, photos). These counts show us whether we are putting too much load on any of them, so we can cache or slow down before a service blocks everyone. |
+| elevation tile reads by part of the app | `mapterhorn:grading:16:net`: 12 (the elevation service, the part of RealNG that asked, the zoom level, and whether the tile came from your disk, another of the app's processes, the project's tile host or the service itself). `mapterhorn:standin` counts uses of temporary elevation answers, including reads from memory. | to see which parts of the app ask the free elevation service most, so we can cut those requests. At most 64 such counts a report; no tile numbers or positions. |
 
 Each report also carries a random id of the app's current run and the report's number in that run, so a report that
 is sent again (because its answer got lost) is counted only once.
@@ -156,7 +156,7 @@ include requests to these services like any other.
 
 ## What happens to the data
 
-- **Sole purpose**: counting players, protecting the free map services BeamNG.Earth relies on, and finding what to
+- **Sole purpose**: counting players, protecting the free map services RealNG relies on, and finding what to
   fix or speed up. The data is never sold, shared for advertising, or used to profile anyone.
 - The collector adds each report to **totals**: daily histograms per version, GPU model, CPU model, settings preset,
   area type and speed band. **Individual reports are not kept.** The install id is used only to count who is online
@@ -168,8 +168,8 @@ include requests to these services like any other.
   and area type, from these totals only.
 - **Kept**: player counts as 1-minute samples for 7 days, 5-minute samples for 90 days, hourly peaks indefinitely; the
   performance totals per day. None of these can be traced back to one install.
-- **Where**: the collector is a server run by the BeamNG.Earth project in the United States.
-- **Your install id**: the file `telemetry_id` in the BeamNG.Earth cache folder. Delete it and you get a new id; with
+- **Where**: the collector is a server run by the RealNG project in the United States.
+- **Your install id**: the file `telemetry_id` in the RealNG cache folder. Delete it and you get a new id; with
   the main switch off, no id is sent at all.
 
 ## Reports you send
@@ -181,12 +181,12 @@ time, so it works whatever the usage-statistics switches say (also with them off
 - **What**: the window lists every part and lets you read the files before sending: your title and description; the
   screenshot (optional); the location, exact or rounded to about 1 km (optional; rounded also drops the map ids,
   street names and nearby roads and buildings); the camera and the object under the screen's centre; game, PC and
-  graphics details, BeamNG.Earth's settings and the names of enabled mods; the last 60 s of frame times; weather and
+  graphics details, RealNG's settings and the names of enabled mods; the last 60 s of frame times; weather and
   time of day; the world server's version, settings, memory and loading state; the logs (optional: the world server's
   last 300 lines, the game's warnings and errors of the last 10 minutes).
 - **Removed first**: user names, home folders (`C:\Users\<name>`, `/home/<name>`), the computer's name, e-mail and IP
   addresses, also in the copy kept on your computer.
-- **Private**: sent to the BeamNG.Earth developers only (the project's server, earth.tgforever.net, `POST /report`).
+- **Private**: sent to the RealNG developers only (the project's server, earth.tgforever.net, `POST /report`).
   Reports are **not published** and are never listed publicly; only the developers can read them, with a private
   key.
 - **Stored**: each report as sent, with the time it arrived, the app version, the random install id (to group
@@ -201,13 +201,13 @@ The code: `mod/beamng_earth/lua/ge/extensions/beamngEarth/reportsend.lua` (the w
 
 ## Who runs it
 
-BeamNG.Earth is an open-source project by TecnaGamer (github.com/TecnaGamer/BeamNG.Earth). The code that builds and
-sends reports is in `server/telemetry.py` and the collector in `native/serverlist/`: anyone can check that it does
-what this page says.
+RealNG is an open-source fork of BeamNG.Earth by TecnaGamer, hosted at github.com/HackSucks/RealNG. The code
+that builds and sends reports is in `server/telemetry.py` and the collector in `native/serverlist/`: anyone can
+check that it does what this page says.
 
 ## A note for parents
 
-BeamNG.Earth does not ask for anyone's age, name or contact details, and nothing in a report identifies a person. If
+RealNG does not ask for anyone's age, name or contact details, and nothing in a report identifies a person. If
 you would rather your child sends nothing, untick **Usage statistics** on the welcome screen or in settings.
 
 ## We ask again

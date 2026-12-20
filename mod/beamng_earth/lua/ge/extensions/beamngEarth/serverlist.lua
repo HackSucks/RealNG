@@ -1,13 +1,13 @@
--- BeamNG.Earth servers for BeamMP's server browser (the user, 2026-10-24: "show a list of all the .earth servers ...
--- make it so players without .earth cant see .earth server in the server list"). A public BeamNG.Earth server keeps
+-- RealNG servers for BeamMP's server browser (the user, 2026-10-24: "show a list of all the .earth servers ...
+-- make it so players without .earth cant see .earth server in the server list"). A public RealNG server keeps
 -- itself off BeamMP's public list and announces itself to our list service (native/serverlist, earth.tgforever.net)
--- instead; the UI's "BeamNG.Earth" tab in BeamMP's page (ui/ui-vue/mods/beamngEarth/earthServers.js) shows that list.
+-- instead; the UI's "RealNG" tab in BeamMP's page (ui/ui-vue/mods/beamngEarth/earthServers.js) shows that list.
 -- The game's Lua may only open connections to local addresses ("connect restricted"), so our world server fetches it
 -- (earthd server_list) and this asks for it and keeps the answer. The UI polls state().
 local M = {}
 
 M.TIMEOUT_S = 12
--- the official BeamNG.Earth servers, by address (a name anyone can choose): first in the list, in their own colour
+-- the official RealNG servers, by address (a name anyone can choose): first in the list, in their own colour
 -- (earthServers.js)
 M.OFFICIAL = { ['5.161.253.210:30833'] = true }
 
@@ -46,7 +46,7 @@ end
 function M.refresh()
   if waiting then return true end
   if not net.isConnected() then
-    finish(nil, "BeamNG.Earth's world server is not running (start the BeamNG.Earth app)")
+    finish(nil, "RealNG's world server is not running (start the RealNG app)")
     return false
   end
   net.send({ type = 'server_list' })

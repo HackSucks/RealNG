@@ -1,5 +1,5 @@
 """addonrun.py and the add-ons' local list: a mod zip's own GE code (mod_code: its extensions and modules, not the game's
-own files it replaces, never BeamNG.Earth's), the local list's entries (a Local badge, a list id's place, a file
+own files it replaces, never RealNG's), the local list's entries (a Local badge, a list id's place, a file
 on this computer installed with its own hash), and a companion installed, started with this app's Python, given the
 feed's address, stopped and removed."""
 import io
@@ -142,7 +142,7 @@ class LocalCompanionTest(unittest.TestCase):
         self.assertFalse(self.a.runner.running("tool"))
         self.assertNotIn("exitCode", self.a.cards()[0], "a Stop is no error")
         self.a.autostart()
-        self.assertTrue(self.a.runner.running("tool"), "started with BeamNG.Earth")
+        self.assertTrue(self.a.runner.running("tool"), "started with RealNG")
         self.a.run_op("tool", "uninstall")
         self.assertFalse(os.path.exists(d))
         self.assertFalse(self.a.cards()[0]["installed"])

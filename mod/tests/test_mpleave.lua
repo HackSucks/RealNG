@@ -1,5 +1,5 @@
 -- luajit mod/tests/test_mpleave.lua  (beammp.lua restore job + codeswap.lua, end to end): joining a BeamMP server turns
--- the player's own BeamNG.Earth off; leaving must turn it back on, whatever copy of the mod the server sent (the user,
+-- the player's own RealNG off; leaving must turn it back on, whatever copy of the mod the server sent (the user,
 -- 2026-11-15 on 1.10.1: "when i left the server it disabled the mod": a third-party server's 1.10.0 copy).
 --
 -- Stand-ins follow the real code paths (read 2026-11-15):
@@ -115,7 +115,7 @@ function M.restoreTick(dt)
   end
   restoreTries = restoreTries + 1
   restoreWait = M.RESTORE_GAP_S
-  log('I', 'beamngEarth', 'BeamMP: left the server: BeamNG.Earth (' .. M.LOCAL_MOD .. ') switched back on')
+  log('I', 'beamngEarth', 'BeamMP: left the server: RealNG (' .. M.LOCAL_MOD .. ') switched back on')
   return (pcall(mm.activateMod, M.LOCAL_MOD))
 end
 function M.inSession()
@@ -602,14 +602,14 @@ T.check(boots == b0 + 1 and ours().active == true, 'Leave + a 2 s frame: on befo
 start('new', filesNew())
 MPCoreNetwork.join({ mods = { ['beamng_earth.zip'] = copy('new', filesNew()) }, level = 'beamng_earth' })
 frames(10)
-T.check(ours().active == false and coreCode() == 'new' and not hasLog('another copy of BeamNG.Earth'),
+T.check(ours().active == false and coreCode() == 'new' and not hasLog('another copy of RealNG'),
   'own copy as the session copy: no code swap: ' .. tostring(ours().active) .. ' ' .. tostring(coreCode()) .. ' '
-  .. tostring(hasLog('another copy of BeamNG.Earth')))
+  .. tostring(hasLog('another copy of RealNG')))
 G.endLevel()
 frames(3)
 T.check(ours().active == true and coreCode() == 'new', 'own copy as the session copy: on again')
 
--- (5) a stock-map server (no BeamNG.Earth sent): ours off, no copy mounted (no swap), on again after the leave
+-- (5) a stock-map server (no RealNG sent): ours off, no copy mounted (no swap), on again after the leave
 start('new', filesNew())
 MPCoreNetwork.join({ mods = {}, level = 'west_coast_usa' })
 frames(10)

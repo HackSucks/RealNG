@@ -1,4 +1,4 @@
--- BeamNG.Earth: the local road state, phase L1 (~/bnge-tests/localweather/LOCAL_ROAD_STATE_DESIGN.md; the server's
+-- RealNG: the local road state, phase L1 (~/bnge-tests/localweather/LOCAL_ROAD_STATE_DESIGN.md; the server's
 -- roadstate.py, the Experimental "Local road state", BNE_ROAD_STATE=local): the road state per 256 m road geotile, never
 -- the whole map at once (the user, 2026-11-28).
 --   snow     the server builds each tile's skin with fixed LEVEL materials by the tile's own state (winterroad.lua

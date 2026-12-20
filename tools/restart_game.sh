@@ -1,5 +1,5 @@
 #!/bin/sh
-# Restart BeamNG.drive (Linux native, Steam app 284160) and load the BeamNG.Earth level, for unattended
+# Restart BeamNG.drive (Linux native, Steam app 284160) and load the RealNG level, for unattended
 # testing after a crash or a freeze. The MCP server must be enabled in the game (Options > Advanced;
 # the setting persists). The companion server (server/earthd.py) is not touched.
 #
@@ -70,7 +70,7 @@ until python3 "$HERE/mcp.py" call run_lua '{"code":"return 1"}' 2>/dev/null | gr
     sleep 5; i=$((i + 5))
     if [ $i -ge 300 ]; then echo "the game's MCP server did not answer within 300 s"; exit 1; fi
 done
-echo "MCP up after ${i} s; loading the BeamNG.Earth level"
+echo "MCP up after ${i} s; loading the RealNG level"
 sleep 10    # let the main menu finish loading
 # (freeroam's start, as the menu: MCP's load_level is core_levels.startLevel alone, without the game mode's extensions --
 # no stock gas station refuel prompt, facilities, special triggers; 2026-11-05)

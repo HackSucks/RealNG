@@ -1,9 +1,9 @@
 {
   "project": {
-    "name": "BeamNG.Earth",
+    "name": "RealNG",
     "description": "A streamed Earth for BeamNG.drive, built from real elevation, imagery and map data.",
-    "project_url": "https://github.com/TecnaGamer/BeamNG.Earth",
-    "doc_url": "https://github.com/TecnaGamer/BeamNG.Earth/blob/main/docs/OSM_TAGS.md",
+    "project_url": "https://github.com/HackSucks/RealNG",
+    "doc_url": "https://github.com/HackSucks/RealNG/blob/realng/docs/OSM_TAGS.md",
     "contact_name": "TecnaGamer",
     "contact_email": "doeringduo.d@gmail.com"
   },

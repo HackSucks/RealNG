@@ -16,7 +16,7 @@
 --     game's mod manager runs a mod's modScripts when it mounts or turns it on, but an extension already loaded stays
 --     loaded (extensions.load of a loaded one does nothing, and turning off or removing unloads nothing). So before an
 --     update / turning off / removing, the mod's own extensions are unloaded and its required modules forgotten (the
---     server lists them from the zip: addonrun.mod_code; BeamNG.Earth's own never), and when it has UI files the UI is
+--     server lists them from the zip: addonrun.mod_code; RealNG's own never), and when it has UI files the UI is
 --     reloaded after (RELOAD_UI_S), so its apps come and go. The game's own files a mod replaces need a restart (said).
 --   - a program beside the game (kind companion): Install / Start / Stop / Remove / autostart are the server's
 --     (addon_install, addon_run): nothing of the game's changes.
@@ -118,7 +118,7 @@ function M.install(id, agreed)
   if not a then return false, 'not in the list' end
   if a.kind ~= 'beamng-mod' and a.kind ~= 'companion' then return false, 'this add-on is not installed from here' end
   if M.inMp() then return false, 'not while a BeamMP server is joined: leave it first' end
-  if not net.isConnected() then return false, 'the BeamNG.Earth app is not connected' end
+  if not net.isConnected() then return false, 'the RealNG app is not connected' end
   if not M.consented(id) then
     if agreed ~= true then return false, 'needs your agreement first' end
     loadConsent()[id] = a.author
@@ -139,7 +139,7 @@ function M.manage(id, op)
   local a = entry(id)
   if a and a.kind == 'companion' then
     if not COMPANION_OPS[op] then return false, 'unknown action' end
-    if not net.isConnected() then return false, 'the BeamNG.Earth app is not connected' end
+    if not net.isConnected() then return false, 'the RealNG app is not connected' end
     setStatus(id, 'progress', COMPANION_OPS[op])
     net.send({ type = 'addon_run', id = id, op = op })
     return true
@@ -158,7 +158,7 @@ end
 function M.add(repo)
   if type(repo) ~= 'string' or #repo < 3 or #repo > 300 then return false, 'paste a GitHub repository' end
   if M.inMp() then return false, 'not while a BeamMP server is joined: leave it first' end
-  if not net.isConnected() then return false, 'the BeamNG.Earth app is not connected' end
+  if not net.isConnected() then return false, 'the RealNG app is not connected' end
   adding = { state = 'progress', text = 'Reading it on GitHub...' }
   serial = serial + 1
   net.send({ type = 'addon_add', repo = repo })
@@ -169,7 +169,7 @@ end
 function M.setOptions(id, values)
   local a = entry(id)
   if not a or type(values) ~= 'table' then return false, 'no such add-on' end
-  if not net.isConnected() then return false, 'the BeamNG.Earth app is not connected' end
+  if not net.isConnected() then return false, 'the RealNG app is not connected' end
   setStatus(id, 'progress', 'Saving...')
   net.send({ type = 'addon_options', id = id, values = values })
   return true
@@ -190,7 +190,7 @@ end
 function M.forget(id)
   local a = entry(id)
   if not a or a.added ~= true then return false, 'only add-ons you added can be removed from the list' end
-  if not net.isConnected() then return false, 'the BeamNG.Earth app is not connected' end
+  if not net.isConnected() then return false, 'the RealNG app is not connected' end
   net.send({ type = 'addon_forget', id = id })
   return true
 end

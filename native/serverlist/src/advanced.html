@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BeamNG.Earth advanced statistics</title>
+<title>RealNG advanced statistics</title>
 <style>
 :root { --bg:#f6f7f9; --card:#fff; --fg:#1b1f24; --mut:#5c6670; --line:#d9dee4; --warn:#c2410c; --a:#2f7de1; }
 @media (prefers-color-scheme: dark) { :root { --bg:#111418; --card:#1a1f25; --fg:#e8ecf0; --mut:#98a3ad; --line:#2c333b; --warn:#fb923c; --a:#5aa0ff; } }
@@ -18,7 +18,7 @@ td.r, th.r { text-align:right; font-variant-numeric:tabular-nums } .warn { color
 </head>
 <body>
 <main>
-<h1>BeamNG.Earth advanced statistics</h1>
+<h1>RealNG advanced statistics</h1>
 <p class="sub"><a href="../players">Players</a> · Updated every minute. <span id="upd"></span></p>
 <div class="row">
   <div class="card"><h2>Versions online</h2><table id="ver"></table></div>
@@ -26,13 +26,13 @@ td.r, th.r { text-align:right; font-variant-numeric:tabular-nums } .warn { color
   <div class="card"><h2>Countries</h2><table id="cty"></table></div>
 </div>
 <div class="card"><h2>Map-data sources, last 24 hours <span class="mut" id="mp"></span></h2><table id="src"></table>
-  <p class="mut">How many requests every reporting BeamNG.Earth app made to each source of maps, imagery and elevation.
+  <p class="mut">How many requests every reporting RealNG app made to each source of maps, imagery and elevation.
   429 means the source asked us to slow down; a source with more than 5 % failed requests is highlighted.
-  Each source is credited in the app and in <a href="https://github.com/TecnaGamer/BeamNG.Earth/blob/main/SOURCES.md">SOURCES.md</a>.</p></div>
+  Each source is credited in the app and in <a href="https://github.com/HackSucks/RealNG/blob/realng/SOURCES.md">SOURCES.md</a>.</p></div>
 <div class="card"><h2>Requests per hour, last 7 days (the busiest sources)</h2><table id="hourly"></table></div>
 <p class="mut">From anonymous usage reports: a random install id, the app version and system, whether the game is
 connected, and the requests made to each source. No names, positions or IP addresses are kept. Players can turn reports
-off in BeamNG.Earth's settings (Interface: Anonymous usage statistics).</p>
+off in RealNG's settings (Interface: Anonymous usage statistics).</p>
 </main>
 <script>
 const base = location.pathname.replace(/players\/advanced\/?$/, "");

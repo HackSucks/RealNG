@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate BeamNG.Earth catalogs and report translation coverage."""
+"""Validate RealNG catalogs and report translation coverage."""
 import argparse
 import json
 from pathlib import Path
@@ -336,7 +336,7 @@ def main():
     if args.format == "json":
         print(json.dumps(result, indent=2))
     else:
-        print("BeamNG.Earth Localization Report")
+        print("RealNG Localization Report")
         for tag, locale in result["locales"].items():
             print(f"{tag}: {locale['percent']:.2f}% ({locale['translated']}/{locale['total']})")
             for key in locale["missing"]:

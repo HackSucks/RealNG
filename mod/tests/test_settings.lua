@@ -463,7 +463,7 @@ local view = { connection = 'connected', anchorId = 2, dist = 1200, toRebase = 1
   status = 'ok', defaultLat = 1, defaultLon = 2, rebaseDistance = 15000, rebaseMin = 2000, rebaseMax = 16000, attribution = 'c' }
 local okDraw, errDraw = pcall(ui.draw, view, { teleport = function() end, setRebaseDistance = function(m) return m end })
 local joined = table.concat(drawnText, '\n')
-T.check(okDraw and joined:match('rebase in 13.8 km') and joined:match('pause menu > BeamNG.Earth'),
+T.check(okDraw and joined:match('rebase in 13.8 km') and joined:match('pause menu > RealNG'),
   'compact HUD: status line and the settings hint (' .. tostring(errDraw) .. ')')
 ui.compact, drawnText = false, {}
 okDraw = pcall(ui.draw, view, { teleport = function() end, setRebaseDistance = function(m) return m end })

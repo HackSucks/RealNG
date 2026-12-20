@@ -2,7 +2,7 @@
 name = "bnge-serverlist"
 version = "0.1.0"
 edition = "2021"
-description = "BeamNG.Earth's list of BeamMP servers: .earth servers announce themselves, the game's BeamNG.Earth tab reads the list"
+description = "RealNG's list of BeamMP servers: .earth servers announce themselves, the game's RealNG tab reads the list"
 license = "MIT"
 
 [dependencies]

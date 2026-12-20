@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The BeamMP server's helper (shared world generation v2, .claude/work/mp_share_v2.md; the user, 2026-11-02: "also let
 the server itself help generate terrain"): our world server's planning, headless, next to a BeamMP server with the
-BeamNG.Earth plugin. It reads the plugin's spool (Resources/Server/BeamNGEarth/spool: players.json, misses.json),
+RealNG plugin. It reads the plugin's spool (Resources/Server/BeamNGEarth/spool: players.json, misses.json),
 plans the map cells round the players (nearest first, ahead of their headings) and the ones they asked for and the
 store did not have, and writes each into the plugin's store (store/<id[:2]>/<id>: a header line, then base64 chunks
 in the plugin's alphabet, zlib-compressed), where the plugin serves it to every player who asks.

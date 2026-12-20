@@ -55,7 +55,7 @@ def read_token(path):
 
 def get(base, path, token, limit=MAX_FILE):
     req = urllib.request.Request(base.rstrip("/") + path, headers={"Authorization": f"Bearer {token}",
-                                                                   "User-Agent": "BeamNG.Earth pull_reports"})
+                                                                   "User-Agent": "RealNG pull_reports"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             data = r.read(limit + 1)

@@ -163,8 +163,8 @@ local function has(list, v) for _, x in ipairs(list or {}) do if x == v then ret
 core.onExtensionLoaded() -- our level: the flat block, the world active
 setGround(0, 0)
 frames(3)
-T.check(banner.current().id == 'starting' and shown() and shown():find('looking for the BeamNG.Earth server', 1, true),
-  'just started: "looking for the BeamNG.Earth server"')
+T.check(banner.current().id == 'starting' and shown() and shown():find('looking for the RealNG server', 1, true),
+  'just started: "looking for the RealNG server"')
 T.check(#server.sent == 0, 'no server: nothing sent')
 frames(120) -- 6 s
 T.check(core.banner().id == 'noserver' and shown():find('python3 server/earthd.py', 1, true),
@@ -196,7 +196,7 @@ T.check(banner.current().id == 'starting', 'connected, waiting for the server\'s
 serverSend({ type = 'hello', overtureRelease = '2026-11-18.0', protocol = 4, format = 4, serverVersion = '0.4.0', sessionId = 's1', farFormat = 'cdae',
   material = 'bngEarthFar_v3', nearVisual = 'mesh' })
 T.check(pumpUntil(function() return #received('prepare_anchor') == 1 end, 10), 'auto-teleport requested')
-T.check(core.banner().id == 'recovered' and shown() == 'BeamNG.Earth server connected', 'the server came: "BeamNG.Earth server connected"')
+T.check(core.banner().id == 'recovered' and shown() == 'RealNG server connected', 'the server came: "RealNG server connected"')
 local req = received('prepare_anchor')[1]
 -- the start block fails once (#286: a damaged elevation download): the same teleport is asked again, not given up
 serverSend({ type = 'anchor_error', requestId = req.requestId, error = 'DemUnavailable: undecodable tile' })
@@ -269,7 +269,7 @@ for _ = 1, 60 * 20 do frame() end
 local x1 = select(3, lattice.groundBox(b.cx, b.cy))
 T.check(veh.pos.x <= x1 - edgeguard.STOP_M + 0.5 and simTimeAuthority.paused and st().guard.mode == 'hold',
   string.format('server gone: paused with the car %.1f m inside the edge', x1 - veh.pos.x))
-T.check(shown():find('Paused at the edge', 1, true) and shown():find('Lost the BeamNG.Earth server', 1, true), 'banner: lost + held')
+T.check(shown():find('Paused at the edge', 1, true) and shown():find('Lost the RealNG server', 1, true), 'banner: lost + held')
 T.check(#server.sent == nSent, 'nothing sent while disconnected')
 
 ------------------------------------------------------------------------------------------
@@ -381,7 +381,7 @@ T.check(veh.pos.x <= ex1 - edgeguard.STOP_M + 0.5 and simTimeAuthority.paused,
 T.check(shown() ~= nil and shown():find('Next ground is still building', 1, true) == 1,
   'a minute late, the server connected: the building line (' .. tostring(shown()) .. ')')
 T.check(pumpUntil(function()
-  return shown() == 'Paused at the edge of the loaded ground until the BeamNG.Earth server answers terrain requests again (resume to drive back)'
+  return shown() == 'Paused at the edge of the loaded ground until the RealNG server answers terrain requests again (resume to drive back)'
 end, core.TERRAIN_SILENT_S * 20), 'banner: the server does not answer terrain requests')
 T.check(not core.autodriveReady(), 'a guard-owned pause never permits Autodrive recovery toward the edge')
 pt = last('prepare_terrain')
@@ -474,7 +474,7 @@ do
   server.failErr, server.down = 'closed', true
   frames(3)
   T.check(core._restart.phase == 'starting' and simTimeAuthority.paused, 'the server gone: waiting for it, still held')
-  T.check(shown():find('Restarting the world server', 1, true) and not shown():find('Lost the BeamNG.Earth server', 1, true),
+  T.check(shown():find('Restarting the world server', 1, true) and not shown():find('Lost the RealNG server', 1, true),
     'banner: restarting, not "lost": ' .. tostring(shown()))
   local ui6 = (function() beamngEarth_core = core; local u = settings.uiState(); beamngEarth_core = nil; return u end)()
   T.check(ui6.status.restart and ui6.status.restart.busy == true and ui6.status.restart.restartable == false,
@@ -510,7 +510,7 @@ do
     material = 'bngEarthFar_v3', nearVisual = 'mesh' })
   frames(3)
   local okR, whyR = core.restartServer()
-  T.check(okR == false and whyR:find('not started by the BeamNG.Earth app', 1, true), 'a server without a supervisor: no restart')
+  T.check(okR == false and whyR:find('not started by the RealNG app', 1, true), 'a server without a supervisor: no restart')
   T.check(core.restartState(mine, order).restartable == false, '... and no button')
   roadsM.readyAround = readyAround0
   readFile = readFile0

@@ -1,4 +1,4 @@
--- luajit mod/tests/test_codeswap.lua  (codeswap.lua): another copy of BeamNG.Earth mounted under the running code (a
+-- luajit mod/tests/test_codeswap.lua  (codeswap.lua): another copy of RealNG mounted under the running code (a
 -- BeamMP server's copy replacing the player's) gets its code loaded: the running copy's extensions unloaded and its
 -- modules forgotten, the mounted copy's extensions loaded; nothing while no copy is mounted, or the same one is, or the
 -- rollback file is there. (The BeamMP 1-2 fps: a 1.9.1 server's copy under a newer app's code required a module only

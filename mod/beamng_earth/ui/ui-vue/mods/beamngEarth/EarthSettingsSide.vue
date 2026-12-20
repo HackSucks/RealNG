@@ -1,9 +1,9 @@
 <template>
-  <!-- Beside BeamNG.Earth's settings: the connection, an update, what the setting pointed at does. The pause menu's
-       BeamNG.Earth tab shows it as the tab's second card; the full settings page (EarthSettings.vue) beside its rows,
+  <!-- Beside RealNG's settings: the connection, an update, what the setting pointed at does. The pause menu's
+       RealNG tab shows it as the tab's second card; the full settings page (EarthSettings.vue) beside its rows,
        with Back (prop back). -->
   <div class="earth-side" :dir="direction">
-    <BngCardHeading>BeamNG.Earth</BngCardHeading>
+    <BngCardHeading>RealNG</BngCardHeading>
     <div class="earth-status" :class="'is-' + bannerLevel">{{ bannerText || connectionText }}</div>
     <div v-if="update" class="earth-update">
       <span>{{ t('settings.updateYouHave', { latest: update.latest, current: update.current }) }}</span>

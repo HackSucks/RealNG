@@ -7,11 +7,11 @@
     <!-- the list -->
     <template v-if="!openCard">
       <div class="addons-intro">
-        Add-ons are made by other people, not by BeamNG.Earth. Each one is downloaded from its author's own GitHub
+        Add-ons are made by other people, not by RealNG. Each one is downloaded from its author's own GitHub
         releases.
       </div>
       <div v-if="inMp" class="addons-note is-warn">A BeamMP server is joined: add-ons can be installed or changed after you leave it.</div>
-      <div v-if="!connected" class="addons-note is-warn">The BeamNG.Earth app is not connected: the list needs it.</div>
+      <div v-if="!connected" class="addons-note is-warn">The RealNG app is not connected: the list needs it.</div>
       <div v-else-if="!loaded" class="addons-note">Loading the list...</div>
       <div v-if="listError" class="addons-note is-error">{{ listError }}</div>
 
@@ -30,7 +30,7 @@
         <div class="addon-summary">{{ c.summary }}</div>
         <div class="addon-meta">
           <span class="addon-badge" :class="{ 'is-on': c.installed && c.active !== false, 'is-update': c.update }">{{ stateLine(c) }}</span>
-          <span v-if="c.reviewed" class="addon-badge is-reviewed">Reviewed by BeamNG.Earth</span>
+          <span v-if="c.reviewed" class="addon-badge is-reviewed">Reviewed by RealNG</span>
           <span v-if="c.local" class="addon-badge is-local">Local</span>
           <span v-if="c.added" class="addon-badge is-added">Added by you</span>
           <span v-if="c.latestDate" class="addon-date">{{ day(c.latestDate) }}</span>
@@ -65,26 +65,26 @@
         <span class="addon-name">{{ openCard.name }}</span>
         <span class="addon-author">by {{ openCard.author }}</span>
       </div>
-      <div class="addon-third">Third-party add-on, not made by BeamNG.Earth. {{ openCard.licence }}</div>
+      <div class="addon-third">Third-party add-on, not made by RealNG. {{ openCard.licence }}</div>
       <div class="addon-meta">
         <span class="addon-badge" :class="{ 'is-on': openCard.installed && openCard.active !== false, 'is-update': openCard.update }">{{ stateLine(openCard) }}</span>
-        <span v-if="openCard.reviewed" class="addon-badge is-reviewed">Reviewed by BeamNG.Earth</span>
+        <span v-if="openCard.reviewed" class="addon-badge is-reviewed">Reviewed by RealNG</span>
         <span v-if="openCard.local" class="addon-badge is-local">Local</span>
         <span v-if="openCard.added" class="addon-badge is-added">Added by you</span>
         <span v-if="openCard.size" class="addon-date">{{ size(openCard.size) }}</span>
       </div>
       <div v-if="openCard.note && !(openCard.kind === 'companion' && openCard.canInstall)" class="addons-note">{{ openCard.note }}</div>
-      <div v-if="openCard.tooNew" class="addons-note is-warn">This add-on needs a newer BeamNG.Earth: update BeamNG.Earth first.</div>
+      <div v-if="openCard.tooNew" class="addons-note is-warn">This add-on needs a newer RealNG: update RealNG first.</div>
 
       <!-- the notice before the first install -->
       <div v-if="consentFor === openCard.id" class="addon-consent">
         <div class="addon-consent-title">Install {{ openCard.name }}?</div>
         <div>
-          This add-on is made by <b>{{ openCard.author }}</b>, not by BeamNG.Earth.
-          <template v-if="openCard.added"><b>You added it yourself: it is not on BeamNG.Earth's list and nobody has checked it.</b> Install it only if you trust its author.</template>
-          <template v-if="openCard.reviewed">BeamNG.Earth has looked through this version's files.</template>
-          <template v-else>BeamNG.Earth has not reviewed this version.</template>
-          <template v-if="openCard.kind === 'companion'">It is a program that runs on this computer beside the game (with BeamNG.Earth's own Python), with the same access as any program you run.</template>
+          This add-on is made by <b>{{ openCard.author }}</b>, not by RealNG.
+          <template v-if="openCard.added"><b>You added it yourself: it is not on RealNG's list and nobody has checked it.</b> Install it only if you trust its author.</template>
+          <template v-if="openCard.reviewed">RealNG has looked through this version's files.</template>
+          <template v-else>RealNG has not reviewed this version.</template>
+          <template v-if="openCard.kind === 'companion'">It is a program that runs on this computer beside the game (with RealNG's own Python), with the same access as any program you run.</template>
           <template v-else>It runs inside your game like any other mod you install, with the same access.</template>
           <template v-if="openCard.local">It is a file on this computer (the local list).</template>
           <template v-else>It is downloaded from github.com/{{ openCard.repo }}</template><template v-if="lines(openCard.oldFiles).length">; the older copies {{ lines(openCard.oldFiles).join(", ") }} in your mods folder are removed</template>.
@@ -121,7 +121,7 @@
           @click="removeAsk = openCard.id"
         >Remove</BngButton>
       </div>
-      <!-- a program beside the game: installed and run by BeamNG.Earth (addonrun.py) -->
+      <!-- a program beside the game: installed and run by RealNG (addonrun.py) -->
       <div v-else-if="openCard.kind === 'companion' && openCard.canInstall" class="addons-actions">
         <BngButton
           v-if="!openCard.installed || openCard.update"
@@ -137,7 +137,7 @@
           :accent="ACCENTS.outlined"
           :disabled="busy(openCard)"
           @click="manage(openCard, openCard.autostart ? 'autostart_off' : 'autostart_on')"
-        >{{ openCard.autostart ? "Starts with BeamNG.Earth: on" : "Starts with BeamNG.Earth: off" }}</BngButton>
+        >{{ openCard.autostart ? "Starts with RealNG: on" : "Starts with RealNG: off" }}</BngButton>
         <BngButton v-if="openCard.installed" :accent="ACCENTS.outlined" :disabled="busy(openCard)" @click="removeAsk = openCard.id">Remove</BngButton>
       </div>
       <div v-if="openCard.kind === 'companion' && openCard.running && openCard.lanPage" class="addons-note">

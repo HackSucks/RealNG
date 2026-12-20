@@ -486,7 +486,7 @@ def dae_xml(name: str, png_name: str | None, lods: list[tuple[SignLod, Mesh]]) -
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
   <asset>
     <contributor>
-      <author>BeamNG Earth</author>
+      <author>RealNG</author>
       <authoring_tool>Python generator</authoring_tool>
     </contributor>
     <created>2026-10-23T00:00:00</created>

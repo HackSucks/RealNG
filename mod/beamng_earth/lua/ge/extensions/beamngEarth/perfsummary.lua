@@ -376,7 +376,7 @@ function M.take(now, drops)
 end
 
 -- The setup a session's first report carries (TELEMETRY.md section 2), from report.collectHardware()'s table and the
--- BeamNG.Earth settings: model names, rounded amounts, settings values. No user name, path, id or serial.
+-- RealNG settings: model names, rounded amounts, settings values. No user name, path, id or serial.
 M.RES = { { 0, 'other' }, { 1280, '720p' }, { 1920, '1080p' }, { 2560, '1440p' }, { 3440, 'ultrawide' }, { 3840, '4k' } }
 M.GAME_SETTINGS = { 'GraphicOverallQuality', 'GraphicMeshQuality', 'GraphicTextureQuality', 'GraphicTerrainQuality',
   'GraphicLightingQuality', 'GraphicShadowsQuality', 'GraphicAnisotropic', 'GraphicAntialiasType', 'GraphicAntialias',

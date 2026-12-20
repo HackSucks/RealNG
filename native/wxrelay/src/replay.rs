@@ -15,8 +15,8 @@ pub type EnvelopeSigner<'a> = dyn Fn(&[u8]) -> [u8; 64] + 'a;
 const MRMS_URL: &str = "https://registry.opendata.aws/noaa-mrms-pds";
 const ATTRIBUTION: &str = concat!(
     "Radar data: NOAA Multi-Radar/Multi-Sensor System (MRMS), accessed from ",
-    "https://registry.opendata.aws/noaa-mrms-pds, public domain. Resampled and quantised by BeamNG.Earth; ",
-    "this is a modified derivative, not an official NOAA/NWS product, and NOAA does not endorse BeamNG.Earth. ",
+    "https://registry.opendata.aws/noaa-mrms-pds, public domain. Resampled and quantised by RealNG; ",
+    "this is a modified derivative, not an official NOAA/NWS product, and NOAA does not endorse RealNG. ",
     "Canadian radar data was provided courtesy of Environment Canada.",
 );
 const MAX_INPUT_FILES: usize = 65_536;

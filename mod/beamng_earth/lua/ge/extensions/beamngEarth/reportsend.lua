@@ -1,6 +1,6 @@
 -- The in-game reports' extra data and their "Send to the developers" window (report.lua; the user, 2026-11-12:
 -- "Could we update the in game reporter to send reports directly to our mini pc server?" and "update the reporter with
--- any info and data that would be useful to us"). Reports are PRIVATE: sent to the BeamNG.Earth developers only (the
+-- any info and data that would be useful to us"). Reports are PRIVATE: sent to the RealNG developers only (the
 -- project's own server), never published (the user's call, 2026-11-12).
 --
 --   view()          where the player looked: the camera (game coords, lat / lon, heading, pitch, FOV), the point under
@@ -284,7 +284,7 @@ function M.clickSend(choices)
   return true
 end
 
-M.PRIVACY ='Sent privately to the BeamNG.Earth developers (the project\'s own server); not published. Kept 90 days. '
+M.PRIVACY ='Sent privately to the RealNG developers (the project\'s own server); not published. Kept 90 days. '
   .. 'Nothing is sent until you click Send, and sending works with anonymous usage statistics off too: each report '
   .. 'is your own choice. User names and home folders are removed; a random install id (no name or account) is sent '
   .. 'with it so we can tell reports from one computer apart.'
@@ -295,7 +295,7 @@ function M.draw(imgui)
   if not w then return end
   im.SetNextWindowSize(im.ImVec2(620, 560), im.Cond_FirstUseEver)
   local keep = im.BoolPtr(true)
-  if im.Begin(i18n.label('report.upload.window', nil, 'Send this report to the BeamNG.Earth developers') .. '###bngeSend', keep, 0) then
+  if im.Begin(i18n.label('report.upload.window', nil, 'Send this report to the RealNG developers') .. '###bngeSend', keep, 0) then
     local d = w.data or {}
     local st = status[w.name]
     wrapped(i18n.critical('report.upload.privacy', nil, M.PRIVACY))

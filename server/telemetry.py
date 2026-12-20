@@ -340,7 +340,7 @@ class Reporter:
 
     def _post(self, body):
         req = urllib.request.Request(self.url, json.dumps(body, separators=(",", ":")).encode("utf-8"),
-                                     {"Content-Type": "application/json", "User-Agent": "BeamNG.Earth"})
+                                     {"Content-Type": "application/json", "User-Agent": "RealNG"})
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT_S, context=netfetch.windows_ssl_context()) as r:
                 return 200 <= r.status < 300

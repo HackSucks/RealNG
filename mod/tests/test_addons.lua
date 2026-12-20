@@ -160,7 +160,7 @@ A.onMessage({ type = 'addon_apply', id = 'truck', op = 'update', file = 'truck-m
 A.tick(0.1)
 T.check(mmCalls[1] == 'updateZipMod truck-mod.zip truck-mod.zip.bnge-tmp', 'an update: the game\'s own updateZipMod')
 T.check(#unloaded == 1 and unloaded[1] == 'truckX_core', 'its loaded extension unloaded first (not a loaded one of ours)')
-T.check(loadedExt.beamngEarth_core == true, 'BeamNG.Earth\'s own extension never unloaded')
+T.check(loadedExt.beamngEarth_core == true, 'RealNG\'s own extension never unloaded')
 T.check(package.loaded['truckX/data'] == nil and package.loaded['truckX.more'] == nil and package.loaded['other/mod'] ~= nil,
   'its required modules forgotten (both name forms), others kept')
 local txt = A.uiState().addons[1].status.text

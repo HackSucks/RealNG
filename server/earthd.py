@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BeamNG.Earth companion server (protocol 4). See docs/V1_3_SPEC.md, docs/V1_2_DESIGN.md
+"""RealNG companion server (protocol 4). See docs/V1_3_SPEC.md, docs/V1_2_DESIGN.md
 (and V1_1_SPEC.md).
 
     python3 server/earthd.py [--port 47613] [--user-dir DIR] [--cache-dir DIR] [--far-format cdae|dae]
@@ -230,8 +230,8 @@ def _catchup_note(conn, on):
         send({"type": "catchup", "on": bool(on)})
 
 
-# The BeamNG.Earth server list (native/serverlist behind Caddy on the project's mini PC): server_list()
-UPDATE_MOD_TOO_OLD = ("This copy of the BeamNG.Earth mod is older than the app, so it cannot say which version you "
+# The RealNG server list (native/serverlist behind Caddy on the project's mini PC): server_list()
+UPDATE_MOD_TOO_OLD = ("This copy of the RealNG mod is older than the app, so it cannot say which version you "
                       "chose. Nothing was downloaded: restart the game so it loads the current mod, or use Open "
                       "releases page.")
 SERVER_LIST_URL = os.environ.get("BNGE_SERVER_LIST_URL", "https://earth.tgforever.net/servers")
@@ -7011,7 +7011,7 @@ class Server:
         lease) with the key this server wrote in the game's own folder (a stray local client knows neither); never when
         the supervisor's limit is reached (the server would stay stopped: the request is refused instead)."""
         if not self.restartable:
-            return ("this world server was not started by the BeamNG.Earth app (its launcher or start.py), so it "
+            return ("this world server was not started by the RealNG app (its launcher or start.py), so it "
                     "cannot start itself again: stop it and start it again by hand")
         lease = getattr(conn, "lease", None)
         if lease is None or lease.connection is not conn:
@@ -9861,7 +9861,7 @@ class Connection:
         self.s.route_pool.submit(run)
 
     async def server_list(self):
-        """The BeamNG.Earth server list (native/serverlist, SERVER_LIST_URL) for the mod's tab in BeamMP's server browser
+        """The RealNG server list (native/serverlist, SERVER_LIST_URL) for the mod's tab in BeamMP's server browser
         (serverlist.lua): fetched here, as the game's Lua may only open connections to local addresses ("connect
         restricted"). A 'server_list' message with the servers, or with an error."""
         def get():
@@ -9945,11 +9945,11 @@ class Connection:
         log.info("update now: %s downloaded to %s", version, path)
         mine = selfupdate.packaged_path()
         if mine and os.path.realpath(mine) == os.path.realpath(path):    # (Linux: the AppImage itself was replaced)
-            text = (f"BeamNG.Earth {version} is installed in {os.path.basename(path)}. Close the game and start "
-                    f"BeamNG.Earth again to use it.")
+            text = (f"RealNG {version} is installed in {os.path.basename(path)}. Close the game and start "
+                    f"RealNG again to use it.")
         else:
-            text = (f"BeamNG.Earth {version} is downloaded. Close the game: the next time you start "
-                    f"BeamNG.Earth it starts {os.path.basename(path)}.")
+            text = (f"RealNG {version} is downloaded. Close the game: the next time you start "
+                    f"RealNG it starts {os.path.basename(path)}.")
         status("ready", text, version=version)
 
     async def addons_list(self, refresh=False):
@@ -10059,7 +10059,7 @@ class Connection:
         try:
             await asyncio.get_running_loop().run_in_executor(None, self.s.addons().run_op, aid, op)
             text = {"start": "Running.", "stop": "Stopped.", "uninstall": "Removed.", "autostart_on":
-                    "Starts with BeamNG.Earth.", "autostart_off": "Starts only when you press Start."}[op]
+                    "Starts with RealNG.", "autostart_off": "Starts only when you press Start."}[op]
             self.send({"type": "addon_status", "id": aid, "state": "done", "text": text})
         except addonsmod.AddonError as e:
             self.send({"type": "addon_status", "id": aid, "state": "error", "text": str(e)})
@@ -10312,7 +10312,7 @@ class Connection:
             return
         if self.s.mapdata is None:
             self.send({"type": "places_result", "id": rid, "places": [], "complete": False, "pending": False,
-                       "error": "no map data (BeamNG.Earth's roads are off)"})
+                       "error": "no map data (RealNG's roads are off)"})
             return
         loop = asyncio.get_running_loop()
         pool = self.s.api_pool
@@ -10437,7 +10437,7 @@ class Connection:
         lookup = self._place_lookup()
         if lookup is None:
             self.send({"type": "place_details_result", "id": rid, "details": [], "missing": [w[0] for w in wanted],
-                       "error": "no place tiles (BeamNG.Earth's roads are off, or BNGE_MAP_SOURCE=parquet)"})
+                       "error": "no place tiles (RealNG's roads are off, or BNGE_MAP_SOURCE=parquet)"})
             return
         try:
             found, missing = await asyncio.get_running_loop().run_in_executor(self.s.details_pool, lookup.find, wanted)
@@ -11045,23 +11045,23 @@ class Connection:
         1.7.2: no geotiles, every rebase rebuilt the world round the car: 'severe performance issues', players'
         reports 2026-11-07). hello.release (release.lua, packaged with the mod) names its release when it has one."""
         if not isinstance(msg.get("modVersion"), str) or "vegFlat" not in msg:
-            return                      # (not a BeamNG.Earth mod's hello: every one since 1.7.0 names these)
+            return                      # (not a RealNG mod's hello: every one since 1.7.0 names these)
         mine = updatesmod.local_version() or ""
         theirs = msg.get("release") if isinstance(msg.get("release"), str) else ""
         import geotiles
         old_paths = msg.get("geoTiles") != geotiles.Z or msg.get("roadGeo") != roadsmod.ROAD_GEO
         if theirs and mine and theirs != mine:
-            log.warning("hello: the mod is BeamNG.Earth %s, this app %s", theirs, mine)
-            self.status(f"The BeamNG.Earth mod in your game is {theirs}, your app is {mine}. On a BeamMP server its owner "
+            log.warning("hello: the mod is RealNG %s, this app %s", theirs, mine)
+            self.status(f"The RealNG mod in your game is {theirs}, your app is {mine}. On a BeamMP server its owner "
                         "should run the same version as the players (the server's mod replaces yours): mismatched "
                         "versions load the world slower.")
         elif old_paths:
-            log.warning("hello: the mod is BeamNG.Earth 1.7.1 or older (no geotiles): the slow tile paths")
-            self.status("The BeamNG.Earth mod in your game is much older than your app (1.7.1 or older), so the world "
-                        "loads the slow way. On a BeamMP server: ask its owner to update the server's BeamNG.Earth mod.")
+            log.warning("hello: the mod is RealNG 1.7.1 or older (no geotiles): the slow tile paths")
+            self.status("The RealNG mod in your game is much older than your app (1.7.1 or older), so the world "
+                        "loads the slow way. On a BeamMP server: ask its owner to update the server's RealNG mod.")
         elif not getattr(self, "waterguard_ok", True):
-            self.status("The BeamNG.Earth mod in your game is older than your app: the world loads, but its underwater "
-                        "tunnels may flood. On a BeamMP server: ask its owner to update the server's BeamNG.Earth mod.")
+            self.status("The RealNG mod in your game is older than your app: the world loads, but its underwater "
+                        "tunnels may flood. On a BeamMP server: ask its owner to update the server's RealNG mod.")
 
     def dispatch(self, msg):
         if getattr(self, "closing", False):
@@ -11294,7 +11294,7 @@ class Connection:
                          ",".join(map(str, sorted(self.s.game_cpus))))
         elif kind == "prepare_anchor":
             self.spawn(self.prepare_anchor(msg))
-        elif kind == "server_list":             # the BeamNG.Earth servers for the tab in BeamMP's browser
+        elif kind == "server_list":             # the RealNG servers for the tab in BeamMP's browser
             self.spawn(self.server_list())
         elif kind == "share_hello":             # a BeamMP session (mpsession): our share code and weight for the plugin
             import mpshare
@@ -14525,13 +14525,13 @@ async def main_async(args, restart=None):
                      "0.0.0.0" if args.companion_feed == "lan" else "127.0.0.1", fport)
         except OSError as e:
             server.feed = None
-            # (its port taken: another BeamNG.Earth server runs, a test's beside the player's own, or a second app; the
+            # (its port taken: another RealNG server runs, a test's beside the player's own, or a second app; the
             # feed is optional, the first one keeps it)
             if getattr(e, "errno", None) in (errno.EADDRINUSE, 10048):
-                log.info("companion feed off: port %s is taken (another BeamNG.Earth server has it)", args.companion_port)
+                log.info("companion feed off: port %s is taken (another RealNG server has it)", args.companion_port)
             else:
                 log.warning("companion feed off: %s", e)
-    # the programs beside the game set to start with BeamNG.Earth (addons.py, addonrun.py); ended with the server
+    # the programs beside the game set to start with RealNG (addons.py, addonrun.py); ended with the server
     import atexit
     atexit.register(lambda: getattr(server, "_addons", None) is not None and server._addons.runner.stop_all())
     try:
@@ -14779,10 +14779,10 @@ def pick_app_path(what):
     """The system's window for the cache folder or the BeamMP launcher: apppaths.pick's (state, path)."""
     ap, bm = _app_modules()
     if what == "cache":
-        return ap.pick("folder", "BeamNG.Earth: the folder for the download cache",
+        return ap.pick("folder", "RealNG: the folder for the download cache",
                        start=ap.saved_cache_dir() or ap.default_cache_dir())
     cur = bm.remembered(ap.data_dir()) or bm.find(ap.data_dir())
-    return ap.pick("file", f"BeamNG.Earth: your BeamMP launcher ({bm.EXE})",
+    return ap.pick("file", f"RealNG: your BeamMP launcher ({bm.EXE})",
                    start=os.path.dirname(cur) if cur else None, name=bm.EXE)
 
 
@@ -14794,11 +14794,11 @@ def set_app_path(what, path):
         if err:
             return {"what": what, "ok": False, "text": err}
         return {"what": what, "ok": True,
-                "text": f"{d or ap.default_cache_dir()}: used from the next start of BeamNG.Earth"}
+                "text": f"{d or ap.default_cache_dir()}: used from the next start of RealNG"}
     exe = bm.remember(ap.data_dir(), path)
     if not exe:
         return {"what": what, "ok": False, "text": f"no {bm.EXE} in {ap.clean(path)}"}
-    return {"what": what, "ok": True, "text": f"{exe}: used from the next start of BeamNG.Earth"}
+    return {"what": what, "ok": True, "text": f"{exe}: used from the next start of RealNG"}
 
 
 

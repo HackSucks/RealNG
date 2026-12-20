@@ -12,7 +12,7 @@ correspondent à l'étape historique 1.7.3 et ne sont pas nécessaires sur ce ch
 ## Lancer sur Windows
 
 Fermer BeamNG.drive et le serveur précédent. Après application de l'extension,
-depuis le dossier `BeamNG.Earth-PR` :
+depuis le dossier `RealNG-PR` :
 
 ```powershell
 py -3.12 .\install.py
@@ -23,7 +23,7 @@ py -3.12 .\start.py -- --regional-poles europe
 ```
 
 Accepter le remplacement de la copie du mod si demandé. Garder le serveur ouvert,
-puis ouvrir le niveau BeamNG.Earth en Freeroam. Le fichier `tester_france.bat`
+puis ouvrir le niveau RealNG en Freeroam. Le fichier `tester_france.bat`
 active ces trois réglages puis lance le serveur dans son propre environnement.
 Les nouveaux modèles de maisons, leur sélection régionale et leurs limites
 sont décrits dans [FRANCE_HOUSES.md](FRANCE_HOUSES.md).

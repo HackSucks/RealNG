@@ -1,4 +1,4 @@
-# Contributing to BeamNG.Earth
+# Contributing to RealNG
 
 For anyone who sends a fix, a feature, data or docs, and for AI coding agents working for them (an agent also reads
 [docs/AI_AGENT_GUIDE.md](docs/AI_AGENT_GUIDE.md)). The aim: your pull request (PR) can be merged on the first round.

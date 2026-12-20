@@ -1,4 +1,4 @@
-//! BNWT ("BeamNG.Earth world input tile"): our own prebaked z14 input tiles (server/bnwt.py, tools/build_bnwt.py).
+//! BNWT ("RealNG world input tile"): our own prebaked z14 input tiles (server/bnwt.py, tools/build_bnwt.py).
 //!
 //! A tile is one map cell (z14) and holds, per layer, exactly the Features the generator's own source path gives for
 //! that cell (overture.Reader.query or pmtiles.Reader.query: ids, geometry, attribute columns, rule tables, the

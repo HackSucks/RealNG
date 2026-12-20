@@ -2,7 +2,7 @@
 """Run a command while OBS records the screen (tools/autodrive_perf.py's OBS handling: only when OBS is not already
 open, only our own instance stopped, audio dropped, a small copy for sending). The video lands in --out.
 
-  python3 tools/record.py --out ~/Videos/BeamNG.Earth/run1 -- python3 tools/drive.py --out ... --speed 45 --km 15
+  python3 tools/record.py --out ~/Videos/RealNG/run1 -- python3 tools/drive.py --out ... --speed 45 --km 15
 """
 import argparse
 import os

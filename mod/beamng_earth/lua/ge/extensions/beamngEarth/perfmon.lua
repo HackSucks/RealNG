@@ -1,4 +1,4 @@
--- BeamNG.Earth dev tool: frame-time sampler. Not loaded by default; load with
+-- RealNG dev tool: frame-time sampler. Not loaded by default; load with
 --   extensions.load('beamngEarth_perfmon')
 -- and poll beamngEarth_perfmon.snapshot() (returns stats since the previous snapshot).
 -- Harness frames (docs/V1_4_SPEC.md 3.0): a test harness calls tagHarness() from the code it runs

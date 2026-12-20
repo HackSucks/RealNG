@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A release's GitHub notes: its CHANGELOG.md section, then the launch steps (docs/LAUNCH_STEPS.md) at the end.
 
-The user, 2026-11-04: "Add this at the end to every future release change log" (the "How to launch BeamNG.Earth"
+The user, 2026-11-04: "Add this at the end to every future release change log" (the "How to launch RealNG"
 section first written for 1.8.1-beta).
 
     python3 tools/release_notes.py 1.8.2-beta > .claude/work/release_notes_1.8.2-beta.md

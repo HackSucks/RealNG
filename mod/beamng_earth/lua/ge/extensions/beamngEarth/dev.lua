@@ -1,4 +1,4 @@
--- BeamNG.Earth dev tools: GE extension 'beamngEarth_dev' (docs/DEVTOOLS.md). In-world overlays
+-- RealNG dev tools: GE extension 'beamngEarth_dev' (docs/DEVTOOLS.md). In-world overlays
 -- (debugDrawer, per-tile material tint) and imgui panels to see the LODs, the loading and the
 -- physics ground while driving. Opt-in: everything is off at start, nothing persists but the
 -- radii (settings.lua), and with every overlay and panel off the hooks return at their first line.
@@ -6,7 +6,7 @@
 -- Console:
 --   beamngEarth_dev.set('<name>', true|false)   names: M.OVERLAYS, M.PANELS
 --   beamngEarth_dev.preset('lod'|'loading'|'physics'|'all'|'off')   beamngEarth_dev.toggleLast()
---   (an input action, unbound by default: "BeamNG.Earth: toggle dev overlays")
+--   (an input action, unbound by default: "RealNG: toggle dev overlays")
 --
 -- Overlays:
 --   tint      every far tile's own imagery Material gets a diffuseColor multiply by level (green =
@@ -26,12 +26,12 @@
 --   wireframe the whole scene as triangle edges (the engine's GFXDevice.renderWireframe, the world editor's
 --             "Wireframe Mode"): how the ground, the far tiles (adaptive from L1) and the roads are built (the user,
 --             2026-10-22: "create a wiremesh view debug so i can see how its build"). Input action
---             "BeamNG.Earth: wireframe view" (Ctrl+Alt+W).
+--             "RealNG: wireframe view" (Ctrl+Alt+W).
 --   rings     near radii around the player, the rebase and prefetch circles around the anchor
 --             origin, the far-field square (server RADIUS, a Chebyshev half-size).
 --   probe     a vertical line at the car: the physics ground, the tile under the car (level, its
 --             crossover offset); red when the tile is not the exact level or more than PROBE_TOL off.
--- Panels (one imgui window "BeamNG.Earth Dev"): stats, graphs (60 s), mini-map (click a tile to
+-- Panels (one imgui window "RealNG Dev"): stats, graphs (60 s), mini-map (click a tile to
 -- inspect it), controls (overlays, presets, freeze LOD, force rebase, budget, sky), log (events).
 --
 -- Cost: tiles come from a spatial index (tileindex.lua) that farfield keeps current through
@@ -933,7 +933,7 @@ local function drawPanels(st)
   winOpen = winOpen or im.BoolPtr(true)
   winOpen[0] = true
   im.SetNextWindowSize(im.ImVec2(480, 0), im.Cond_FirstUseEver)
-  if im.Begin('BeamNG.Earth Dev', winOpen) then
+  if im.Begin('RealNG Dev', winOpen) then
     if on.controls and im.CollapsingHeader1('Controls', im.TreeNodeFlags_DefaultOpen) then drawControls(st) end
     if on.stats and im.CollapsingHeader1('Stats', im.TreeNodeFlags_DefaultOpen) then
       for _, l in ipairs(stats.lines) do text(l) end

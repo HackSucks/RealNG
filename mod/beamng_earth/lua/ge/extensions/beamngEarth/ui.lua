@@ -1,4 +1,4 @@
--- The "BeamNG.Earth" imgui window (docs/V1_SPEC.md "Mod UI (v1)", docs/V1_1_SPEC.md). Engine-only module.
+-- The "RealNG" imgui window (docs/V1_SPEC.md "Mod UI (v1)", docs/V1_1_SPEC.md). Engine-only module.
 -- Plain strings go through TextUnformatted: Text/TextWrapped treat their argument as a
 -- printf format (common/extensions/ui/imgui_luaintf.lua:291-310).
 -- Once the pause-menu settings page exists (settings.lua, docs/DEVTOOLS.md) the window is a compact
@@ -33,7 +33,7 @@ local function ms(v) return v and string.format('%.0f ms', v) or '-' end
 -- The compact HUD: one status line, the far-field line and quick buttons.
 local function drawCompact(view)
   im.SetNextWindowSize(im.ImVec2(380, 0), im.Cond_FirstUseEver)
-  if im.Begin('BeamNG.Earth##hud', openPtr, im.WindowFlags_AlwaysAutoResize) then
+  if im.Begin('RealNG##hud', openPtr, im.WindowFlags_AlwaysAutoResize) then
     text(string.format('%s  |  anchor %s  |  %s', view.connection, view.anchorId and ('#' .. view.anchorId) or i18n.t('hud.window.none', nil, 'none'),
       view.dist and string.format('rebase in %.1f km', math.max(0, view.toRebase) / 1000) or '-'))
     if view.farText then text(view.farText) end
@@ -45,7 +45,7 @@ local function drawCompact(view)
     end
     if im.Button(i18n.t('hud.window.expanded', nil, 'Full window')) then M.compact = false end
     im.SameLine()
-    text(i18n.t('hud.window.settings', nil, 'Settings: pause menu > BeamNG.Earth'))
+    text(i18n.t('hud.window.settings', nil, 'Settings: pause menu > RealNG'))
   end
   im.End()
 end
@@ -70,7 +70,7 @@ function M.draw(view, actions)
   end
 
   im.SetNextWindowSize(im.ImVec2(420, 0), im.Cond_FirstUseEver)
-  if im.Begin('BeamNG.Earth', openPtr, im.WindowFlags_AlwaysAutoResize) then
+  if im.Begin('RealNG', openPtr, im.WindowFlags_AlwaysAutoResize) then
     text('Server: ' .. view.connection)
     text('Anchor: ' .. (view.anchorId and ('#' .. view.anchorId .. '  ' .. fmtLatLon(view.anchorLat, view.anchorLon)) or i18n.t('hud.window.none', nil, 'none')))
     text('Player: ' .. fmtLatLon(view.playerLat, view.playerLon))

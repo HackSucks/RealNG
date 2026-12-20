@@ -363,7 +363,7 @@ def directories(entries, root_max=16384 - 127):
 
 
 def write_pmtiles(path, entries, data_path, bounds, n_rows, z=SHARD_ZOOM, root_max=16384 - 127, data_start=0,
-                  data_len=None, title="BeamNG.Earth OSM road tags", fmt=f"otg{FORMAT}"):
+                  data_len=None, title="RealNG OSM road tags", fmt=f"otg{FORMAT}"):
     """The archive at path: header, root directory, metadata, leaves, then the tile data (data_path's data_len bytes
     from data_start; the entries' offsets are from there). title / fmt: the metadata's name and format (another
     dataset's archive: build_osm_building_years.py)."""
@@ -462,7 +462,7 @@ def etag_of(src):
     if not src.startswith(("http://", "https://")):
         st = os.stat(src)
         return f"{st.st_size}-{int(st.st_mtime)}"
-    req = urllib.request.Request(src, method="HEAD", headers={"User-Agent": "BeamNG.Earth osmtags build"})
+    req = urllib.request.Request(src, method="HEAD", headers={"User-Agent": "RealNG osmtags build"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return (r.headers.get("ETag") or "").strip()
 

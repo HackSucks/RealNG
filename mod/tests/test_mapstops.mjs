@@ -241,7 +241,7 @@ assert.ok(st.checkDest([a], { lat: null, lon: 1 }).error, 'not a place')
       h.estimate(route); h.confirmArea()
       if (route) assert.match(h.call(add).script, /, 7, 4\)/, 'route confirmation sends both revisions')
       h.call(add).cb(null)
-      assert.equal(h.areaAsk.value.error(), 'BeamNG.Earth nie został wczytany')
+      assert.equal(h.areaAsk.value.error(), 'RealNG nie został wczytany')
       assert.equal(h.areaAsk.value.busy, false)
     }
     {

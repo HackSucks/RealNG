@@ -22,13 +22,13 @@ FLAG = "lua/ge/extensions/beamngEarth/skypatch_flag.lua"     # (the mod's horizo
 FLAG_TEXT = "-- written by the launcher's skypatch.py: the game's sky shader is patched\nreturn true\n"
 FUNC = "float4 RenderCameraVolumePS(GeometryOutput Input)"
 OLD = "return float4(0.0, 0.0, 0.0, 1.0);"
-NEW = "return float4(0.0, 0.0, 0.0, 0.0); // BeamNG.Earth skypatch.py: no air on the way, no haze (alpha = fog)"
-MARK = "BeamNG.Earth skypatch.py"
+NEW = "return float4(0.0, 0.0, 0.0, 0.0); // RealNG skypatch.py: no air on the way, no haze (alpha = fog)"
+MARK = "RealNG skypatch.py"
 # the compute shader that includes it gets a marker line: the game's compiled-shader cache (temp/shaders/shaders.vk.db)
 # is keyed by that file's own text, and with it unchanged the old build of the include was used (black again on a
 # clean start, 2026-11-07)
 MAIN = "shaders/common/sky/skyCameraVolume.hlsl"
-MAIN_MARK = "// BeamNG.Earth skypatch.py: its include RenderSkyRayMarching.h.hlsl is patched (no haze from above the air)\n"
+MAIN_MARK = "// RealNG skypatch.py: its include RenderSkyRayMarching.h.hlsl is patched (no haze from above the air)\n"
 # copies an earlier version of this put in our mod (the game never read them): removed
 OLD_MOD_FILES = (SHADER, "shaders/common/sky/skyCameraVolume.hlsl")
 

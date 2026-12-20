@@ -1,4 +1,4 @@
-# BeamNG.Earth dev tools (spec, 2026-10-10)
+# RealNG dev tools (spec, 2026-10-10)
 
 User request: "add some dev tools so I can visualise the LODs, the loading and anything else that
 might be useful". In-game, opt-in, zero cost when off. Built after v1.4 M0/M1 (they touch the same
@@ -12,8 +12,8 @@ own. Mods call it from a Vue mod entry `/ui/ui-vue/mods/<mod>/index.js` (`onLoad
 `import { lua } from "@/bridge"`), e.g. the user's taa_standalone mod (index.js + TaaSettings.vue,
 using BngSwitch / BngSlider / BngButton from `@/common/components/base`).
 
-BeamNG.Earth uses that:
-- a tab of our own, **"BeamNG.Earth"** (since 2026-10-28, as BeamMP does): one side button per settings page
+RealNG uses that:
+- a tab of our own, **"RealNG"** (since 2026-10-28, as BeamMP does): one side button per settings page
   (EarthSettingsPage.vue with props {page}), EarthSettingsSide.vue (connection, help) as the tab's second card; the
   same pages as a full page of their own (route beamngEarthSettings, EarthSettings.vue) for the main menu. The
   schema and the shared state are in earthSettingsStore.js;
@@ -145,13 +145,13 @@ One or two lines at the top centre of the screen (`beamngEarth/banner.lua`, draw
 say what is wrong with the world server and what the player can do; hidden while all is well, in the
 pause menu and the big map (like the credits overlay), and outside our world (our level, or another
 level after a console teleport).
-- States: `starting` ("looking for the BeamNG.Earth server on this PC", the first 6 s, or connected and
-  waiting for the hello), `noserver` ("BeamNG.Earth server not running on this PC - start BeamNG.Earth with
-  its launcher (or:  python3 server/earthd.py)", red), `lost` ("Lost the BeamNG.Earth server on this PC -
+- States: `starting` ("looking for the RealNG server on this PC", the first 6 s, or connected and
+  waiting for the hello), `noserver` ("RealNG server not running on this PC - start RealNG with
+  its launcher (or:  python3 server/earthd.py)", red), `lost` ("Lost the RealNG server on this PC -
   reconnecting (attempt n). Is its launcher window still open?", amber; n = connection attempts since the
   loss, net.lua), `offline` ("Server OK, internet data sources unreachable - using cached data (areas never
   visited have no terrain)", from the server's status note), `degraded` ("Server OK, some internet data
-  sources not answering: <the server's note>"), `recovered` ("BeamNG.Earth server connected", green, 4 s
+  sources not answering: <the server's note>"), `recovered` ("RealNG server connected", green, 4 s
   after a lost or missing server came back; not after a normal start), `ok` (hidden). Every line says
   which side is at fault: the program on this PC, or the internet data sources behind it (2026-10-17).
 - The edge guard (`edgeguard.lua`, "Robustness" 2) adds a second line and raises the level: "Near the
@@ -164,7 +164,7 @@ level after a console teleport).
   font: `GetFont()` throws in 0.39), measured only when the text or the viewport width changes. An
   imgui error turns it off once (logged), never every frame.
 - Settings page: the same line in a bar under the header (`status.banner` = `core.banner()`:
-  `{ id, level, text, guard }`; text "BeamNG.Earth server connected" while all is well), coloured by level
+  `{ id, level, text, guard }`; text "RealNG server connected" while all is well), coloured by level
   with a left border (a plain div, nothing focusable; no glyphs).
 - Tests: `mod/tests/test_banner.lua` (states, the note parser, the "connected" line, drawing,
   hiding, the error path, no per-frame allocation), `mod/tests/test_core_robustness.lua` (the whole
@@ -173,7 +173,7 @@ level after a console teleport).
   big map, the settings page bar.
 
 ## Entry point
-- A **"Dev"** collapsible section / tab in the existing BeamNG.Earth window (ui.lua), plus a console
+- A **"Dev"** collapsible section / tab in the existing RealNG window (ui.lua), plus a console
   API `beamngEarth_dev.set('<overlay>', true|false)` and `beamngEarth_dev.preset('lod'|'loading'|'off')`.
 - A key binding (default unbound; user picks) to toggle the last-used preset.
 - State persists per session only (no settings file writes).
@@ -232,8 +232,8 @@ level after a console teleport).
 ## Built (2026-10-10, branch feature/devtools; offline-tested, in-game checks pending)
 - `beamngEarth/dev.lua` (extension `beamngEarth_dev`, loaded by the modScript, everything off):
   overlays tint / outlines / loading / physics / physicsTerrain / rings / probe and panels
-  stats / graphs / map / controls / log in one imgui window "BeamNG.Earth Dev"; presets off, lod,
-  loading, physics, all; `toggleLast()` on an input action ("BeamNG.Earth: toggle dev overlays",
+  stats / graphs / map / controls / log in one imgui window "RealNG Dev"; presets off, lod,
+  loading, physics, all; `toggleLast()` on an input action ("RealNG: toggle dev overlays",
   Options > Controls > Debug, unbound). With everything off `onUpdate` returns at its first line
   and farfield has no watcher (test_dev "off: the hook touches nothing").
 - `beamngEarth/tileindex.lua`: per-level hash grids (cell = max(tile, 512 m)); a query visits
@@ -252,7 +252,7 @@ level after a console teleport).
   material), "hide far tiles beyond X km" (it would fight farfield's own hide state), the motion
   blur hold test and screenshot-with-overlays buttons, "reload far field" (Controls has
   reconnect / resync instead).
-- Pause menu: `ui/ui-vue/mods/beamngEarth/index.js` registers the button "BeamNG.Earth" (id
+- Pause menu: `ui/ui-vue/mods/beamngEarth/index.js` registers the button "RealNG" (id
   `beamngEarth-settings`, icon globe) in the shared Mods tab and opens `EarthSettings.vue`
   (structure and bridge pattern of taa_standalone: BngSwitch / BngSlider / BngButton, custom
   dropdown, `bngApi.engineLua` with callbacks). `beamngEarth/settings.lua` (extension
@@ -280,7 +280,7 @@ level after a console teleport).
   Go / Rename (inline field, OK / Cancel) / Delete (the button reads "Confirm" for 4 s), and the
   recent places (name or lat/lon, "level start" tag) with Go / Save (Go sends the row's lat/lon
   with its index, so a double click cannot land on the row that moved up). Go is disabled with a note
-  ("Companion server not connected", "Load the BeamNG.Earth level first") when it cannot teleport; errors and
+  ("Companion server not connected", "Load the RealNG level first") when it cannot teleport; errors and
   "Going to ..." show in a line at the top. BngInput fields (`v-bng-text-input`, so typing does not
   drive the car), BngButton text buttons, no glyphs, no ::before / ::after. The 2 s poll also
   refreshes the lists (`uiPlaces`), so a teleport from the console or the level start shows up.

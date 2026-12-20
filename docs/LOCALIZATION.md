@@ -1,6 +1,6 @@
-# BeamNG.Earth localization
+# RealNG localization
 
-Choose **Interface → Interface language** from the BeamNG.Earth settings page. **Automatic (game language)** follows BeamNG.drive. You can also choose a language manually. The list is built from the installed catalogs.
+Choose **Interface → Interface language** from the RealNG settings page. **Automatic (game language)** follows BeamNG.drive. You can also choose a language manually. The list is built from the installed catalogs.
 
 The in-game preference lives in `settings/beamngEarth-language.json` in the current BeamNG user folder. The mod saves it separately from graphics, world, and server settings. Changing it updates the mod's open Vue views, the pause menu buttons, and Lua messages as they are redrawn. An already displayed game confirmation dialog retains the text with which it opened. The host game's HUD app library and key bindings follow the game's language. Route metadata is presented to BeamNG when the routes register.
 
@@ -10,7 +10,7 @@ The launcher selects a language at process startup. Use `--language pl-PL` or `B
 
 The language picker covers the 13 official BeamNG.drive interface variants. The game locale IDs below match the translation folders shipped with BeamNG.drive 0.40.6. [Steam language list](https://store.steampowered.com/app/284160/BeamNGdrive/)
 
-| Display name | BeamNG.Earth catalog | BeamNG.drive locale |
+| Display name | RealNG catalog | BeamNG.drive locale |
 | --- | --- | --- |
 | English | `en` | `en-US` |
 | Deutsch (Deutschland) | `de-DE` | `de_DE` |

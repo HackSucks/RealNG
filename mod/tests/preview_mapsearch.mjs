@@ -62,10 +62,10 @@ for (const mode of ['results', 'wider', 'empty', 'idle', 'focused']) {
     displayResults: fixture.map(r => sm.present(r, { lat: 39.28, lon: -76.59 })),
     searchPreview: mode === 'results' ? { x: 900, y: 430, offscreen: false, result: fixture[0] } : null,
   }
-  writeFileSync(`${out}/${mode}.html`, `<!doctype html><meta charset="utf-8"><title>BeamNG.Earth search — offline fixture</title>
+  writeFileSync(`${out}/${mode}.html`, `<!doctype html><meta charset="utf-8"><title>RealNG search — offline fixture</title>
 <style>${css}\nbody{margin:0;font-family:Arial,sans-serif}.earth-map{background:radial-gradient(ellipse at 70% 40%,#465447,#263b36 55%,#263039)}.fixture-grid{position:absolute;inset:0;background-image:linear-gradient(#9bb6ad14 1px,transparent 1px),linear-gradient(90deg,#9bb6ad14 1px,transparent 1px);background-size:96px 96px}.fixture-road{position:absolute;width:960px;height:200px;left:600px;top:340px;border:9px double #9a9a8670;transform:rotate(-26deg);border-radius:50%}.fixture-footer{position:absolute;bottom:22px;left:20px;color:#b2c4c0;font-size:12px}.marker{position:absolute}</style>
 <div class="earth-map"><div class="fixture-grid"></div><div class="fixture-road"></div><div id="pin"></div>
-<div class="map-top"><div class="map-title">BeamNG.Earth map</div><div id="mount" style="display:contents"></div>
+<div class="map-top"><div class="map-title">RealNG map</div><div id="mount" style="display:contents"></div>
 <button class="map-btn">+ </button><button class="map-btn">−</button><button class="map-btn">Me</button><button class="map-btn">Layers</button></div>
 <div class="fixture-footer">Offline search UI fixture · fictional nearby destinations · not an in-game capture</div></div>
 <template id="fixture">${template}</template><template id="marker">${marker}</template>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start the BeamNG.Earth world server with the recommended options (Windows and Linux).
+"""Start the RealNG world server with the recommended options (Windows and Linux).
 
     python start.py                 start the server (leave the window open while you play)
     python start.py --keep-mod      leave the game's copy of the mod as it is (by default a copy that differs
@@ -66,7 +66,7 @@ def has_flag(help_text, flag):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Start the BeamNG.Earth world server with the recommended options.")
+    ap = argparse.ArgumentParser(description="Start the RealNG world server with the recommended options.")
     ap.add_argument("--update-mod", action="store_true", help="(the default now) copy the mod into the game when it differs")
     ap.add_argument("--keep-mod", action="store_true", help="leave the game's copy of the mod as it is")
     ap.add_argument("--user-dir", help="BeamNG.drive user folder (default: the one install.py found)")
@@ -117,7 +117,7 @@ def main():
     if install_now:
         install.install_mod(mod_dir, True, dry_run=False, env=install_env(first[0], cmd[4:]))
 
-    install.say(f"BeamNG.Earth {install.version()}: starting the world server")
+    install.say(f"RealNG {install.version()}: starting the world server")
     install.say(f"  BeamNG.drive user folder: {user_dir}")
     if experimental:
         install.say("  Experimental features on (the settings page): " + ", ".join(experimental))
@@ -128,7 +128,7 @@ def main():
     if skipped:
         install.say(f"  (this server version has no {', '.join(skipped)}; left out)")
     install.say("  Leave this window open while you play; close it (or press Ctrl+C) to stop the server.")
-    install.say("  Now start BeamNG.drive and pick the 'BeamNG.Earth' level in Freeroam.")
+    install.say("  Now start BeamNG.drive and pick the 'RealNG' level in Freeroam.")
     log_path = server_log_path(rotate=False)
     if log_path:
         install.say(f"  Server log: {log_path}")

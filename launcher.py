@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BeamNG.Earth launcher: one start for everything (the AppImage and the .exe run this; from the source folder:
+"""RealNG launcher: one start for everything (the AppImage and the .exe run this; from the source folder:
 python launcher.py).
 
   1. copies the mod into the game's user folder when it differs (one zip, one version),
@@ -138,7 +138,7 @@ DISCORD = "https://discord.gg/tgf"
 
 
 def support_notice(multiplayer=False):
-    """Where to get help (the BeamMP team, 2026-10-27: players kept asking them about BeamNG.Earth): the Discord once at
+    """Where to get help (the BeamMP team, 2026-10-27: players kept asking them about RealNG): the Discord once at
     every start; once BeamMP is up, what it means for multiplayer (said once each: the user, 2026-10-27)."""
     if not multiplayer:
         say(t("launcher.support.line1"))
@@ -146,12 +146,12 @@ def support_notice(multiplayer=False):
         return
     _out("")
     _out("  " + "=" * 78)
-    _out("  BeamNG.Earth is not like a normal BeamNG mod: it needs this app running")
+    _out("  RealNG is not like a normal BeamNG mod: it needs this app running")
     _out("  next to the game. If something is not working in multiplayer, it is almost")
-    _out("  certainly a BeamNG.Earth problem, not a BeamMP one: ask on the TGForever")
+    _out("  certainly a RealNG problem, not a BeamMP one: ask on the TGForever")
     _out("  Discord above, and do NOT contact the BeamMP team or open BeamMP support")
     _out("  tickets about it.")
-    _out("  BeamNG.Earth servers are in the \"BeamNG.Earth\" tab of BeamMP's server browser.")
+    _out("  RealNG servers are in the \"RealNG\" tab of BeamMP's server browser.")
     _out("  " + "=" * 78)
 
 
@@ -386,7 +386,7 @@ def watch_parent(world_server=False):
                 # Access denied or a failed wait does not establish that the
                 # launcher exited. Retry without killing a possibly live session.
                 if not warned:
-                    aside(f"[BeamNG.Earth] cannot confirm launcher state (Windows error {error}); retrying")
+                    aside(f"[RealNG] cannot confirm launcher state (Windows error {error}); retrying")
                     warned = True
                 time.sleep(2)
         while os.getppid() == parent:
@@ -399,7 +399,7 @@ def watch_parent(world_server=False):
         # Thread.start waits for the new thread, a console can block; the line is put on the aside channel once the
         # kill is sent, and no thread is started on this path at all, round 9, Codex r259n P2 #3)
         parent_gone = gone()
-        line = "[BeamNG.Earth] the launcher is gone: the world server stops" if parent_gone else None
+        line = "[RealNG] the launcher is gone: the world server stops" if parent_gone else None
         try:            # (whatever the tree's stop raises, _exit below is reached: tq259 round 6 own pass)
             if IS_WIN:
                 try:            # (dev's drain only when the launcher ASKED for the stop (gone() False): on its death
@@ -568,7 +568,7 @@ def run_server(argv):
         def guard():
             watch_parent(world_server=True)
             if not disarm_parent_death():
-                print("[BeamNG.Earth] the parent-death signal could not be turned off: its launcher check stays",
+                print("[RealNG] the parent-death signal could not be turned off: its launcher check stays",
                       flush=True)
         earthd.START_GUARD = guard
     sys.argv = ["earthd"] + argv
@@ -889,7 +889,7 @@ class RestartingServer:
             return False
         if not self.limiter.allow(time.time()):     # (the server refuses requests past it: srvrestart.budget_refusal)
             problem(f"The world server exited asking to restart more than {sr.MAX_RESTARTS} times in "
-                    f"{sr.WINDOW_S / 60:g} minutes; it stays stopped.", "Close the game, then start BeamNG.Earth again.")
+                    f"{sr.WINDOW_S / 60:g} minutes; it stays stopped.", "Close the game, then start RealNG again.")
             return False
         self.restarts += 1
         row(t("launcher.label.worldServer"), "restarting (asked from the game's settings page): the settings are read again")
@@ -1246,7 +1246,7 @@ def server_up(server, log_path, port, game_started):
         row(t("launcher.label.worldServer"), t("launcher.server.running"))
         return
     problem("the world server did not start listening; " + (
-        "close the game, then start BeamNG.Earth again." if game_started else "the game was not started."),
+        "close the game, then start RealNG again." if game_started else "the game was not started."),
         server_start_diagnostic(server, log_path) + f"\nFull startup log: {log_path}")
     raise SystemExit(1)
 
@@ -2400,9 +2400,9 @@ def direct_start(launch, use_gcpatch=False, game_args=(), user_dir=None, steam_a
         time.sleep(1)
     if proc.poll() is None:
         return proc
-    hint = {"epic": "Open the Epic Games Launcher, start BeamNG.drive from your library once, then start BeamNG.Earth "
+    hint = {"epic": "Open the Epic Games Launcher, start BeamNG.drive from your library once, then start RealNG "
                     "again. ",
-            "steam": "This copy may need Steam: start BeamNG.Earth with --launch steam. "}.get(store, "")
+            "steam": "This copy may need Steam: start RealNG with --launch steam. "}.get(store, "")
     log = os.path.join(user_dir, "beamng.log") if user_dir else "beamng.log in the game's user folder"
     problem(f"BeamNG.drive ended right after its start without Steam (exit code {proc.returncode}): {exe}",
             hint + f"The game's own log may say why: {log}")
@@ -2410,7 +2410,7 @@ def direct_start(launch, use_gcpatch=False, game_args=(), user_dir=None, steam_a
 
 
 # A game update turns every mod off (core_modmanager.getModsDisabledAfterUpdate: "Mods will be disabled after updating
-# from version ...") until the player turns them back on in the main menu; without that BeamNG.Earth is just not there
+# from version ...") until the player turns them back on in the main menu; without that RealNG is just not there
 # (BeamNG 0.40, 2026-10-19). The game's log is read while it starts and the player told what to do.
 MODS_OFF_LINES = ("Mods will be disabled after updating",       # (the first start after the update)
                   "Mods disabled by setting disableModsAfterUpdate")  # (each start while the setting is on)
@@ -2419,7 +2419,7 @@ GAME_LOG_WATCH_S = 600       # s after the game's start the log is watched
 
 def clear_level_flag(user_dir):
     """The engine patches' level flag (temp/beamngearth_gcpatch_on, groundcover.lua) removed before a fresh game start:
-    a game that crashed or was killed on the BeamNG.Earth map leaves it behind, and the patches would then run in the
+    a game that crashed or was killed on the RealNG map leaves it behind, and the patches would then run in the
     menus and on other maps until the mod next loads and unloads our level."""
     if not user_dir:
         return
@@ -2450,17 +2450,17 @@ def watch_game_log(user_dir, since):
             except OSError:
                 continue
             if any(line.encode() in data for line in MODS_OFF_LINES):
-                problem("BeamNG.drive was updated and turned all mods off, BeamNG.Earth too.",
+                problem("BeamNG.drive was updated and turned all mods off, RealNG too.",
                         "In the game's main menu, choose to enable your mods again (or Mods > Manage, turn "
-                        "BeamNG.Earth on), then pick Freeroam > BeamNG.Earth. The world server keeps running; "
-                        "from the next start BeamNG.Earth turns them back on itself.")
+                        "RealNG on), then pick Freeroam > RealNG. The world server keeps running; "
+                        "from the next start RealNG turns them back on itself.")
                 return
 
     threading.Thread(target=run, name="watch-game-log", daemon=True).start()
 
 
 # The engine patches' status files (tools/gcpatch: Linux; enginepatch.py / enginepatch_terfast.py: Windows), one line
-# "<unix time> ...: <state>" each, written at the game's start and again whenever the BeamNG.Earth level starts. A patch
+# "<unix time> ...: <state>" each, written at the game's start and again whenever the RealNG level starts. A patch
 # that does not apply (a game update it does not recognise: BeamNG 0.40.6 dropped terfast and texkeep unseen, 2026-11-22)
 # is said here as a problem, not left in a file nobody reads; the mod says it in the game too (enginepatches.lua).
 ENGINE_PATCHES = {"gcpatch": "enginePatch.grass", "texkeep": "enginePatch.textures",
@@ -2689,7 +2689,7 @@ def server_stopped_text(server, code):
         detail = localized_prompt("launcher.server.noCrashSign") or "No crash sign recognised in its log."
     text = t("launcher.server.stopped", status=status, detail=detail)
     return (text if text != "—" else
-            f"The world server stopped{status}. {detail} See its log for details; restart BeamNG.Earth to reconnect.")
+            f"The world server stopped{status}. {detail} See its log for details; restart RealNG to reconnect.")
 
 
 def wait_for_game(proc, server=None):
@@ -2846,7 +2846,7 @@ def windows_console():
                 else:
                     sys.stdout = sys.stderr = con
                 sys.stdin = open("CONIN$", "r", encoding="utf-8", errors="replace")
-        k32.SetConsoleTitleW("BeamNG.Earth")
+        k32.SetConsoleTitleW("RealNG")
     except (OSError, AttributeError):
         pass
 
@@ -3008,7 +3008,7 @@ def hand_over():
     old = selfupdate.packaged_path()
     if old:                             # (the new copy keeps this file: the player's shortcut starts it, GitHub #900)
         env[selfupdate.HANDED_OVER_FROM] = old
-    print(f"Starting the updated BeamNG.Earth: {os.path.basename(new)}", flush=True)
+    print(f"Starting the updated RealNG: {os.path.basename(new)}", flush=True)
     try:
         proc = subprocess.Popen([new] + sys.argv[1:], env=env, cwd=os.path.dirname(new),
                                 **({"creationflags": subprocess.CREATE_NEW_CONSOLE} if IS_WIN
@@ -3026,11 +3026,11 @@ def hand_over():
             return True
     sac = smart_app_control_on() or "4551" in str(code)
     if sac:
-        problem(f"Windows Smart App Control blocked the updated BeamNG.Earth ({os.path.basename(new)}).",
-                "It only runs apps from a verified publisher, and BeamNG.Earth is not code-signed yet (it is "
+        problem(f"Windows Smart App Control blocked the updated RealNG ({os.path.basename(new)}).",
+                "It only runs apps from a verified publisher, and RealNG is not code-signed yet (it is "
                 "planned). This version keeps working, and that version will not be offered again.")
     else:
-        problem(f"The updated BeamNG.Earth ({os.path.basename(new)}) closed right after starting ({code}).",
+        problem(f"The updated RealNG ({os.path.basename(new)}) closed right after starting ({code}).",
                 "Starting this version instead. An antivirus may have blocked it: the in-game Update now (Settings, "
                 "About) downloads it again.")
     try:
@@ -3070,7 +3070,7 @@ def prune_old_copies(environ=None):
     except Exception:
         return []
     if gone:
-        print(f"Removed {len(gone)} old BeamNG.Earth file(s): {', '.join(gone)}", flush=True)
+        print(f"Removed {len(gone)} old RealNG file(s): {', '.join(gone)}", flush=True)
     return gone
 
 
@@ -3083,7 +3083,7 @@ def update_popup(text, run=None, which=None, windows=None):
     Linux: zenity or kdialog when installed."""
     if not isinstance(text, str) or not any(c.isalnum() for c in text):
         return None
-    title = localized_prompt("launcher.title.update") or "BeamNG.Earth update"
+    title = localized_prompt("launcher.title.update") or "RealNG update"
     windows = IS_WIN if windows is None else windows
     if windows:
         try:
@@ -3133,7 +3133,7 @@ def bounded(fn, seconds):
 
 
 def update_at_start(args, ask=input, popup=update_popup, packaged=None, check=None, download=None, start=None):
-    """Before the game starts: when GitHub has a newer BeamNG.Earth, ask in a pop-up (update_popup; the console window
+    """Before the game starts: when GitHub has a newer RealNG, ask in a pop-up (update_popup; the console window
     when no pop-up can be shown) whether to install it now; yes downloads it beside this file (selfupdate.download,
     the same as the in-game "Update now") and starts it instead. True when the new copy was started. Offline, up to
     date, a source copy, --no-update-check or nowhere to ask: False and nothing asked."""
@@ -3279,7 +3279,7 @@ def main():
     if hand_over():
         return
     prune_old_copies()
-    ap = argparse.ArgumentParser(description="Start the BeamNG.Earth world server and BeamNG.drive.")
+    ap = argparse.ArgumentParser(description="Start the RealNG world server and BeamNG.drive.")
     ap.add_argument("--no-game", action="store_true", help="only the server (start the game yourself)")
     ap.add_argument("--no-gcpatch", action="store_true",
                     help="the game without the engine patches (Linux: the preload library; Windows: enginepatch.py)")
@@ -3322,7 +3322,7 @@ def main():
                          "launch options already set wins")
     ap.add_argument("--no-terminal", action="store_true", help="Linux: no terminal window (log to a file)")
     ap.add_argument("--no-update-check", action="store_true",
-                    help="do not ask GitHub for a newer BeamNG.Earth before the game starts")
+                    help="do not ask GitHub for a newer RealNG before the game starts")
     ap.add_argument("extra", nargs=argparse.REMAINDER, help="after --: more options for the server")
     ap.add_argument("--language", metavar="LOCALE", help="launcher language (default: system language)")
     args = ap.parse_args()
@@ -3470,7 +3470,7 @@ def ask_game_dir(ask=None, searched=True):
     return d
 
 
-_BEAMMP_NOTICE = "BeamMP (multiplayer: play on BeamNG.Earth servers with other players) is not installed."
+_BEAMMP_NOTICE = "BeamMP (multiplayer: play on RealNG servers with other players) is not installed."
 _BEAMMP_QUESTIONS = {
     True: ("launcher.multiplayer.installWindows", "Install the official BeamMP launcher now (a few MB from GitHub)?"),
     False: ("launcher.multiplayer.buildLinux", "Build BeamMP's launcher from its source now (a few minutes, once)?"),
@@ -3495,7 +3495,7 @@ def beammp_disclosure(windows):
 def beammp_install(user_dir, dd, ask=None):
     """BeamMP isn't installed: the player is asked (the user, 2026-10-24: "Yes/No/No and dont ask again", on both
     systems). Yes: the official launcher downloaded (bmplaunch.download). No: not this time. Don't ask again: the
-    setting "Start BeamMP with BeamNG.Earth" turned off (turning it on again in the game asks again). Returns the
+    setting "Start BeamMP with RealNG" turned off (turning it on again in the game asks again). Returns the
     launcher's path, or None."""
     import bmplaunch
     ask = ask or input
@@ -3521,8 +3521,8 @@ def beammp_install(user_dir, dd, ask=None):
         return exe
     if answer in ("d", "don't", "dont", "never"):
         bmplaunch.set_on_launch(user_dir, False)
-        say("  Not installed, and not asked again. To use multiplayer later, turn on \"Start BeamMP with BeamNG.Earth\"")
-        say("  in the game: Pause menu, Mods, BeamNG.Earth.")
+        say("  Not installed, and not asked again. To use multiplayer later, turn on \"Start BeamMP with RealNG\"")
+        say("  in the game: Pause menu, Mods, RealNG.")
         return None
     # A translated refusal or any other unrecognized input must leave setup untouched. Only "y" and whole words are
     # a yes: a bare "s" (Portuguese "sim", Spanish "sí") could be an English player's "skip" (the user, 2026-12-14).
@@ -3530,7 +3530,7 @@ def beammp_install(user_dir, dd, ask=None):
         say(t("launcher.multiplayer.skipInstall"))
         return None
     import install
-    ua = f"BeamNG.Earth/{install.version()}"
+    ua = f"RealNG/{install.version()}"
     if not IS_WIN:
         return bmplaunch.build_linux(dd, ua, say=lambda m: say("  " + m))
     exe = bmplaunch.download(dd, ua, say=lambda m: say("  " + m))
@@ -3565,7 +3565,7 @@ def beammp_up(user_dir, build, args, launch=None):
                            "launcher finds the game only there). Single player works as usual.")
         return None
     if not bmplaunch.on_launch(user_dir, dd):
-        row(t("launcher.label.multiplayer"), "BeamMP not started (turned off: BeamNG.Earth settings, \"Start BeamMP with BeamNG.Earth\")")
+        row(t("launcher.label.multiplayer"), "BeamMP not started (turned off: RealNG settings, \"Start BeamMP with RealNG\")")
         return None
     if getattr(args, "beammp_launcher", None):
         if bmplaunch.remember(dd, args.beammp_launcher):
@@ -3578,7 +3578,7 @@ def beammp_up(user_dir, build, args, launch=None):
             say(localized_prompt("launcher.multiplayer.noticeUnavailable") or _BEAMMP_REFUSAL)
         else:
             import install      # (the previously approved system build is too old for BeamMP's mod)
-            exe = bmplaunch.build_linux(dd, f"BeamNG.Earth/{install.version()}", say=lambda m: say("  " + m)) or exe
+            exe = bmplaunch.build_linux(dd, f"RealNG/{install.version()}", say=lambda m: say("  " + m)) or exe
     if not exe:
         exe = beammp_install(user_dir, dd)
     if exe and not IS_WIN:
@@ -3608,7 +3608,7 @@ def beammp_up(user_dir, build, args, launch=None):
     try:
         version = bmplaunch.log_version(bmplaunch.read_log(log_path, exe))
         row(t("launcher.label.multiplayer"), f"BeamMP{' v' + version if version else ''} ready: in the game, Multiplayer, then a server "
-            "running BeamNG.Earth")
+            "running RealNG")
         support_notice(multiplayer=True)
     except BaseException:
         bmplaunch.stop(proc)
@@ -3623,7 +3623,7 @@ def beammp_up(user_dir, build, args, launch=None):
                 if not IS_WIN and exe == os.path.join(dd, "beammp", bmplaunch.EXE):
                     bmplaunch.save_settings(dd, rebuild=True)
                     problem("BeamMP's launcher built here is older than BeamMP's mod (\"Invalid lua communication\").",
-                            "It is built again from BeamMP's newest source at the next start of BeamNG.Earth.")
+                            "It is built again from BeamMP's newest source at the next start of RealNG.")
                     return
                 problem(f"BeamMP's launcher{' v' + version if version else ''} ({exe}) cannot talk to BeamMP's mod in "
                         "the game (\"Invalid lua communication\" in its log): it is older than the mod it downloaded.",
@@ -3640,7 +3640,7 @@ def beammp_up(user_dir, build, args, launch=None):
 
 def run(args):
     import install
-    title(f"BeamNG.Earth {install.version()}")
+    title(f"RealNG {install.version()}")
     support_notice()
     pick = overture_pick(args)          # (decided while the start goes on; every server of this session gets it)
     if update_at_start(args):           # the new copy runs now (in its own window)
@@ -3735,9 +3735,9 @@ def run(args):
             cache_given = cache
             row(t("launcher.label.downloadCache"), cache)
     if server_port_busy(port):
-        problem(f"another BeamNG.Earth world server is already running (port {port} is in use), maybe "
+        problem(f"another RealNG world server is already running (port {port} is in use), maybe "
                 "left over from an earlier start.",
-                "Close its window (or end 'BeamNG.Earth' in the task manager), then start again.")
+                "Close its window (or end 'RealNG' in the task manager), then start again.")
         sys.exit(1)
     if getattr(args, "clear_cache", False):
         clear_cache(cache_given)
@@ -3785,7 +3785,7 @@ def run(args):
             # (multiplayer is optional: a damaged BeamMP launcher folder, WinError 1392 "the file or directory is
             # corrupted and unreadable", stopped the app before the game started, GitHub #282)
             row(t("launcher.label.multiplayer"), f"BeamMP not started ({e}); if this repeats, delete the BeamMP-Launcher folder in "
-                               "%LOCALAPPDATA% (BeamNG.Earth downloads it again)")
+                               "%LOCALAPPDATA% (RealNG downloads it again)")
             beammp = None
         if args.no_game:
             say()
@@ -3798,7 +3798,7 @@ def run(args):
                 problem("a BeamNG.drive process is running in the background without a window (left over from a "
                         "game that crashed or did not close?), so the game cannot start.",
                         "Open Task Manager (Ctrl+Shift+Esc) > Details, end every BeamNG.drive.x64.exe, then start "
-                        "BeamNG.Earth again.")
+                        "RealNG again.")
             if not reload_game:
                 row(t("launcher.label.game"), t("launcher.game.alreadyRunning"))
             elif install.reload_running_game(user_dir):

@@ -37,7 +37,7 @@ Procedural buildings whose footprint lies under the model are left out, so they 
 ## Sharing a model with everyone
 
 Upload it to [3dmr.eu](https://3dmr.eu) (an OpenStreetMap account is the login; choose the licence, CC0 or
-CC BY 4.0) and tag the OpenStreetMap object it stands for with `3dmr=<the model's id>`. Every BeamNG.Earth
+CC BY 4.0) and tag the OpenStreetMap object it stands for with `3dmr=<the model's id>`. Every RealNG
 player then gets it where it stands, downloaded when they first drive near it. 3dmr.eu's guide asks for
 metres and the model's front towards the south; the server also turns it to match the OpenStreetMap
 building's outline.

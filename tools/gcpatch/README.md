@@ -1,6 +1,6 @@
-# gcpatch: engine patches for BeamNG.Earth (Linux preload library; Windows: `enginepatch.py`, `enginepatch_terfast.py`, `enginepatch_cloudctl.py`)
+# gcpatch: engine patches for RealNG (Linux preload library; Windows: `enginepatch.py`, `enginepatch_terfast.py`, `enginepatch_cloudctl.py`)
 
-One preload library, `libbngearth_gcpatch.so`, with five independently switchable patches. Each acts only on the BeamNG.Earth
+One preload library, `libbngearth_gcpatch.so`, with five independently switchable patches. Each acts only on the RealNG
 map, has its own off switch and its own status file in the game's user folder `temp/`:
 
 | patch | source | what it does | off switch | status file |
@@ -13,7 +13,7 @@ map, has its own off switch and its own status file in the game's user folder `t
 
 ## Grass: keep the grass when the physics block moves
 
-BeamNG.Earth moves its hidden physics TerrainBlock under the player every ~128 m. The engine
+RealNG moves its hidden physics TerrainBlock under the player every ~128 m. The engine
 then frees every grass cell on that block. The mod hides this by regenerating the grass in the
 same frame, at the cost of one slower frame per move (docs/ARCHITECTURE.md "Ground surfaces").
 This preload library removes the cause instead. It changes one byte of the engine's GroundCover
@@ -25,7 +25,7 @@ floating-origin rebases.
   0.39.4 address. In another build (a game update) it searches the game's code for the same bytes, with
   the frame size and the two jump distances masked, and patches only a single match. If the handler
   changed, it does nothing (the status file says so).
-- Only on the BeamNG.Earth map. The mod creates `temp/beamngearth_gcpatch_on` in the game's user folder when its
+- Only on the RealNG map. The mod creates `temp/beamngearth_gcpatch_on` in the game's user folder when its
   level starts and removes it when the level ends; the library looks for that file every 250 ms and puts the byte
   back to stock without it, so other maps (a terrain edited in the World Editor) keep the stock behaviour.
 - Nothing on disk changes. Without the launch option the game is stock.
@@ -59,7 +59,7 @@ for the hole scan): the same box, radius, layer mask and hole flag, bit for bit.
   suspended for the three writes and none may be inside the bytes replaced (GetThreadContext). The Windows build
   keeps the height scale at another offset and reaches the TerrainFile through another field of the resource's
   holder; the cell layout is the same.
-- The stock code runs outside the BeamNG.Earth level, and for any input the fast path does not expect.
+- The stock code runs outside the RealNG level, and for any input the fast path does not expect.
 - `BNGEARTH_TERFAST_CHECK=1`: both run and the status file counts differences, per kind (bounds, layers, holes; the hole
   flag compared right after the stock loop, through a stub in place of the call that follows it;
   `BNGEARTH_TERFAST_CHECKLOG=1` logs the first 40 differing leaves to `temp/beamngEarth_terfast_check.log`). Checked 2026-11-13: Steam Deck, a
@@ -156,7 +156,7 @@ after the engine's and overwrites dtReal:
 - a hitch (a frame longer than the last 16 ordinary frames' longest + max(10 ms, the mean); at most 3 in a row, more
   is a new frame rate) enters as an ordinary frame, its excess goes to a debt paid back at 10 % (no frame runs faster
   than 1.1x for it; at most 0.5 s owed, beyond that dropped);
-- outside the BeamNG.Earth level, during an OpenXR session and for any input it does not expect it leaves the
+- outside the RealNG level, during an OpenXR session and for any input it does not expect it leaves the
   engine's dtReal alone. The raw frame time Lua sees is unchanged.
 
 The hook: FrameTime::update ends in a tail call (the MainLoopTimer add, xmm0 = raw) after it stored dtReal; that
@@ -197,7 +197,7 @@ more than 50 ms in a frame (a longer dtReal loses the rest).
 ## cloudctl: volumetric cloud settings
 
 The Linux preload and Windows launcher follow the existing 250 ms level-flag poll. Cloudctl requires the
-BeamNG.Earth level flag and a valid `temp/beamngearth_clouds_ctl` in the game user folder. The two
+RealNG level flag and a valid `temp/beamngearth_clouds_ctl` in the game user folder. The two
 backends identify the singleton from unique masked signatures, check the settings layout, and verify the
 live CloudLayer id and vtable. The launcher uses ReadProcessMemory and WriteProcessMemory. A write targets
 one aligned 4-byte field. Cloudctl saves each original value at its first write and restores it on a live
@@ -295,7 +295,7 @@ the DX12 / Vulkan builds.
 see the windows-test-pc notes):
 1. Offline, any copy of the game: `python enginepatch.py --scan "C:\...\BeamNG.drive\Bin64\BeamNG.drive.x64.exe"`
    prints the call's address and the globals (or why the build does not match).
-2. Start the app (for A/B runs with `set BNGEARTH_DTSMOOTH_CTL=1` in `run_dev.cmd`), load BeamNG.Earth. `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\temp\beamngEarth_dtsmooth.txt` should read
+2. Start the app (for A/B runs with `set BNGEARTH_DTSMOOTH_CTL=1` in `run_dev.cmd`), load RealNG. `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\temp\beamngEarth_dtsmooth.txt` should read
    `ready: applied ... (launcher patch, block at 0x..., call at 0x...)`, then `applied: steady game speed` in the
    level and `stock: another level (... frames, ... capped ...)` back in the menu; the app's console shows the same.
 3. With `BNGEARTH_DTSMOOTH_WIN=0` it must say `off (BNGEARTH_DTSMOOTH_WIN=0)`; with `BNGEARTH_DTSMOOTH_OFF=1`, `off`.
@@ -323,7 +323,7 @@ Now:
   **exactly once**. Callees and constants are read from the matched code at fixed offsets of the signature and
   checked there (their own signatures, the float values).
 - Not applied is never silent: the status line says `not applied: another game build (<which function: N matches>;
-  build id <ELF build id>); stock`, and says it again every time the BeamNG.Earth level starts (also `off`); the
+  build id <ELF build id>); stock`, and says it again every time the RealNG level starts (also `off`); the
   launcher prints a problem for it (`watch_patch_status`), the mod shows a warning toast once a game run and logs it
   (`enginepatches.lua`), the performance telemetry's setup carries each patch's state (`enginePatches`: on / off /
   failed / none), and `tools/compat_check.py` checks all five.
@@ -351,7 +351,7 @@ Then restart the game.
 After the game starts, look at
 `~/.local/share/BeamNG/BeamNG.drive/current/temp/beamngEarth_gcpatch.txt` (and `beamngEarth_texkeep.txt`,
 `beamngEarth_terfast.txt`, `beamngEarth_dtsmooth.txt`, `beamngEarth_cloudctl.txt`).
-It contains one line, such as `applied: grass kept across terrain block moves (BeamNG.Earth level)`,
+It contains one line, such as `applied: grass kept across terrain block moves (RealNG level)`,
 `stock: another level`, or the reason it did nothing.
 
 ## Turn off

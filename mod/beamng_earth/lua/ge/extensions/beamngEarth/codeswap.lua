@@ -1,4 +1,4 @@
--- Another copy of BeamNG.Earth mounted under the running one: its Lua swapped in (2026-11-11, BeamMP's 1-2 fps).
+-- Another copy of RealNG mounted under the running one: its Lua swapped in (2026-11-11, BeamMP's 1-2 fps).
 --
 -- A BeamMP server sends its own copy of the mod (mods/multiplayer/beamng_earth.zip) and BeamMP turns the player's off
 -- (mods/unpacked/beamng_earth) when they join, and back on when they leave. The game swaps the files, not the Lua that
@@ -127,7 +127,7 @@ function M.swap(why, reload)
   local ext = rawget(_G, 'extensions')
   local log = rawget(_G, 'log')
   if log then
-    pcall(log, 'W', 'beamngEarth', string.format('another copy of BeamNG.Earth is mounted (%s): its code loaded in place '
+    pcall(log, 'W', 'beamngEarth', string.format('another copy of RealNG is mounted (%s): its code loaded in place '
       .. 'of the running one (%d extensions)', tostring(why), #names))
   end
   if ext and type(ext.unload) == 'function' then

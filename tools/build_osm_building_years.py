@@ -185,7 +185,7 @@ def build(src, out, bbox=None, workers=4, log=print, z=SHARD_ZOOM, part_bytes=PA
     tiles = cut(keys, years, bb, z, clip)
     log(f"{len(keys):,} dated buildings in {len(tiles):,} tiles, {time.time() - t0:.0f} s")
     return write_build(tiles, encode_tile, out, z=z, part_bytes=part_bytes, bbox=bbox, prefix="osmyears",
-                       title="BeamNG.Earth OSM building years", fmt=f"oby{FORMAT}", fmt_num=FORMAT,
+                       title="RealNG OSM building years", fmt=f"oby{FORMAT}", fmt_num=FORMAT,
                        source=src if src.startswith("http") else os.path.basename(src), source_etag=etag0,
                        log=log, t0=t0)
 

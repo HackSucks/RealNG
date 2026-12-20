@@ -106,7 +106,7 @@ export class Offline {
     if (s === 'failed') {
       title.textContent = "The world server didn't start"
       body.textContent = this.error
-      hint.innerHTML = `Start it yourself: double-click <code>${this.script()}</code> in the BeamNG.Earth folder, then try again.`
+      hint.innerHTML = `Start it yourself: double-click <code>${this.script()}</code> in the RealNG folder, then try again.`
       detail('')
       return focus()
     }
@@ -116,7 +116,7 @@ export class Offline {
       : 'The viewer shows what the world server builds for the game, so it needs the server running.'
     if (canStart) hint.innerHTML = `This runs <code>${this.script()}</code> in a new window. The game doesn't need to be open.`
     else if (this.cfg.earthd && !/^(127\.|localhost|\[::1\])/.test(this.cfg.earthd)) hint.textContent = `The viewer is set to a server on another computer, ${this.cfg.earthd}. Start it there, then try again.`
-    else hint.innerHTML = `Start it with <code>${this.script()}</code> in the BeamNG.Earth folder, then try again.`
+    else hint.innerHTML = `Start it with <code>${this.script()}</code> in the RealNG folder, then try again.`
     detail(net.lastError)
     focus()
   }

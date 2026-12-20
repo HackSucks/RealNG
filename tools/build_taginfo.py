@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "docs/osm-tag-sources.json"
-URL = "https://github.com/TecnaGamer/BeamNG.Earth/blob/main/"
+URL = "https://github.com/HackSucks/RealNG/blob/realng/"
 
 
 def constants(path, names):
@@ -54,9 +54,9 @@ def outputs():
                      "doc_url": config["project"]["doc_url"]})
         links = ", ".join(f"[{p}]({URL}{p})" for p in entry["paths"])
         rows.append(f"| `{key}` | {description} | {links} |")
-    project = {"data_format": 1, "data_url": "https://raw.githubusercontent.com/TecnaGamer/BeamNG.Earth/main/docs/taginfo.json",
+    project = {"data_format": 1, "data_url": "https://raw.githubusercontent.com/HackSucks/RealNG/realng/docs/taginfo.json",
                "project": config["project"], "tags": tags}
-    markdown = """# OpenStreetMap tags used by BeamNG.Earth
+    markdown = """# OpenStreetMap tags used by RealNG
 
 This is a curated inventory of direct OSM inputs and the keys retained by the project's weekly data builders.
 It is not a claim that every value of each key is rendered, nor an exhaustive list of the OSM data transformed
@@ -73,7 +73,7 @@ Once these files are merged, submit the following line to the alphabetically sor
 [taginfo/taginfo-projects](https://github.com/taginfo/taginfo-projects/blob/master/CONTRIBUTING.md):
 
 ```text
-beamng_earth https://raw.githubusercontent.com/TecnaGamer/BeamNG.Earth/main/docs/taginfo.json
+beamng_earth https://raw.githubusercontent.com/HackSucks/RealNG/realng/docs/taginfo.json
 ```
 
 Register after the URL is available on the upstream default branch. The JSON uses Taginfo data format 1;

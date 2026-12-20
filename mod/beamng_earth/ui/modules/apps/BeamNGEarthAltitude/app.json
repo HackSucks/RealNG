@@ -11,11 +11,11 @@
     "height": "86px",
     "width": "190px"
   },
-  "author": "BeamNG.Earth",
+  "author": "RealNG",
   "version": "1.0",
   "directive": "beamngEarthAltitude",
   "appName": "beamngEarthAltitude",
-  "category": "BeamNG.Earth",
+  "category": "RealNG",
   "isAuxiliary": false,
   "interactive": "no"
 }

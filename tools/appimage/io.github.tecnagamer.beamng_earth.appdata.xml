@@ -7,7 +7,7 @@
      appstreamcli 0.15.2 (Ubuntu 22.04) and 1.0.5 (Debian 13); <developer> is the 1.0 form (0.15 only notes it). -->
 <component type="desktop-application">
   <id>io.github.tecnagamer.beamng_earth</id>
-  <name>BeamNG.Earth</name>
+  <name>RealNG</name>
   <summary>Drive the real world in BeamNG.drive</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
@@ -20,13 +20,13 @@
       satellite imagery, with roads, bridges, buildings and trees from open map data.
     </p>
     <p>
-      This app installs the BeamNG.Earth mod, starts the world server that builds the map around you as you drive,
+      This app installs the RealNG mod, starts the world server that builds the map around you as you drive,
       and starts the game. It needs BeamNG.drive from Steam.
     </p>
   </description>
   <launchable type="desktop-id">io.github.tecnagamer.beamng_earth.desktop</launchable>
-  <url type="homepage">https://github.com/TecnaGamer/BeamNG.Earth</url>
-  <url type="bugtracker">https://github.com/TecnaGamer/BeamNG.Earth/issues</url>
+  <url type="homepage">https://github.com/HackSucks/RealNG</url>
+  <url type="bugtracker">https://github.com/HackSucks/RealNG/issues</url>
   <categories>
     <category>Game</category>
   </categories>

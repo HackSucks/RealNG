@@ -21,7 +21,7 @@ around the centre, plus <dir>/index.html. The photos are © their Mapillary cont
 
 The access token is read from ~/.config/beamng-earth/mapillary.token (or $MAPILLARY_TOKEN) and only
 sent in the Authorization header; it is never printed or written anywhere else.
-Data: ~/Documents/BeamNG.Earth/docs/research/streetview/<name>/ (git-ignored).
+Data: ~/Documents/RealNG/docs/research/streetview/<name>/ (git-ignored).
 """
 import argparse
 import datetime
@@ -364,7 +364,7 @@ def cmd_compare(a):
     html = ["<!doctype html><meta charset=utf-8><title>Street view: %s</title>" % a.name,
             "<style>body{font:14px sans-serif;margin:16px;background:#111;color:#ddd}img{max-width:100%}"
             "figure{margin:0 0 24px}</style>",
-            f"<h1>{a.name}: Mapillary photo | BeamNG.Earth</h1><p>{meta['credit']}</p>"]
+            f"<h1>{a.name}: Mapillary photo | RealNG</h1><p>{meta['credit']}</p>"]
     for fn, p in rows:
         html.append(f"<figure><img src='{fn}'><figcaption>{p['lat']:.6f}, {p['lon']:.6f} heading {p['heading']}° "
                     f"fov {p['fov']}° · {p['captured'][:10]} · photo by {p['creator']} (Mapillary, CC BY-SA 4.0) · "

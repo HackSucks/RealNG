@@ -1,6 +1,6 @@
 # hosting/
 
-Files to run BeamNG.Earth's backend services on a machine of your own. The full picture (the tile bucket, the CDN,
+Files to run RealNG's backend services on a machine of your own. The full picture (the tile bucket, the CDN,
 the data builds, what each service does and why) is in [docs/HOSTING.md](../docs/HOSTING.md); this page is the
 practical part.
 
@@ -85,7 +85,7 @@ never does.
 On the machine, as the service user:
 
 ```sh
-# 1. the code, copied from ONE BeamNG.Earth commit (a release tag is best)
+# 1. the code, copied from ONE RealNG commit (a release tag is best)
 mkdir -p ~/bnge-builder/aerial/tools ~/bnge-builder/aerial/server && chmod 700 ~/bnge-builder
 #    from a checkout of that commit:
 #    tools/aerial_ondemand.py tools/build_aerial_packs.py   -> ~/bnge-builder/aerial/tools/

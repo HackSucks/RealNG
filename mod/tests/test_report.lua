@@ -105,7 +105,7 @@ ui_imgui = {
   WindowFlags_AlwaysAutoResize = 0, WindowFlags_NoInputs = 0,
 }
 report.onUpdate()
-T.check(#pages == 1 and pages[1]:find('https://github.com/TecnaGamer/BeamNG.Earth/issues/new?', 1, true) == 1,
+T.check(#pages == 1 and pages[1]:find('https://github.com/HackSucks/RealNG/issues/new?', 1, true) == 1,
   'the saved issue URL goes through core.openPage')
 T.check(#browserPages == 0, 'the report does not bypass the companion with the game browser')
 beamngEarth_core = nil
@@ -149,7 +149,7 @@ T.check(report.status().sendOpen and #netSent == 0 and not files[folder .. 'send
 clicks['—###bngeSendGo'] = true
 report.onUpdate()
 T.check(#netSent == 0 and not files[folder .. 'send.json'], 'an unreadable button cannot queue the report')
-T.check(table.concat(shown, ' '):find('Sent privately to the BeamNG.Earth developers', 1, true) ~= nil,
+T.check(table.concat(shown, ' '):find('Sent privately to the RealNG developers', 1, true) ~= nil,
   'the English privacy disclosure remains visible')
 -- (Codex r1 P2-2 on #1484 slice a) an ellipsis, a zero-width space or a Hangul filler is no more readable than the em dash
 -- (Codex r2 finding 1: nor Japanese punctuation, U+30FB x3, or a lone combining mark, U+3099)
@@ -164,7 +164,7 @@ for _, unreadable in ipairs({'…', '\226\128\139', '\227\133\164', '\227\131\18
   clicks = { [unreadable .. '###bngeSendGo'] = true }
   report.onUpdate()
   T.check(#netSent == 0 and not files[folder .. 'send.json'], 'an unreadable button cannot queue the report: ' .. unreadable)
-  T.check(table.concat(shown, ' '):find('Sent privately to the BeamNG.Earth developers', 1, true) ~= nil,
+  T.check(table.concat(shown, ' '):find('Sent privately to the RealNG developers', 1, true) ~= nil,
     'the English privacy disclosure replaces an unreadable one: ' .. unreadable)
 end
 -- (Codex r3 finding 4 on #1484 slice a) a label translation with ImGui's '##' would hide the disclosure or the action:

@@ -1,5 +1,5 @@
 -- luajit mod/tests/test_beammp.lua  (BeamMP support, beammp.lua): session detection through BeamMP's MPCoreNetwork,
--- when the "install BeamNG.Earth" window is due (BeamMP session, our level, no world generator for RECOMMEND_WAIT_S,
+-- when the "install RealNG" window is due (BeamMP session, our level, no world generator for RECOMMEND_WAIT_S,
 -- not hidden this session, not turned off), the wait reset by a connection, and the install page opened through the
 -- BeamMP launcher when it can.
 local dir = (arg[0]:match('^(.*)[/\\]') or '.')
@@ -115,7 +115,7 @@ do
   local OURS = 'multiplayer ' .. beammp.APP_LAYOUT .. ' multiplayer'
   local BEAMMP = 'multiplayer beammp multiplayer'
 
-  -- a BeamNG.Earth server: one layout request reaches the game, ours (BeamMP's, rewritten); no second switch later
+  -- a RealNG server: one layout request reaches the game, ours (BeamMP's, rewritten); no second switch later
   beammp.reset()
   freshGameState('beamngEarth')                 -- (core.lua onClientPostStartMission in our level)
   runPostJoin()
@@ -221,7 +221,7 @@ beammp.openInstallPage()
 T.check(opened == 'game ' .. beammp.INSTALL_URL, 'opened by the game: ' .. tostring(opened))
 _G.openWebBrowser = nil
 
--- leaving a server: the player's own BeamNG.Earth (switched off by BeamMP at the join) back on once the session is
+-- leaving a server: the player's own RealNG (switched off by BeamMP at the join) back on once the session is
 -- over, by a job in the game's job system (it outlives our modules: the code swap, the server copy's deletion)
 do
   local realLog = _G.log

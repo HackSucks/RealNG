@@ -197,7 +197,7 @@ def main():
             data = json.load(fh)
     else:
         print("downloading", NE_URL, file=sys.stderr)
-        req = urllib.request.Request(NE_URL, headers={"User-Agent": "BeamNG.Earth build_map_highways"})
+        req = urllib.request.Request(NE_URL, headers={"User-Agent": "RealNG build_map_highways"})
         with urllib.request.urlopen(req, timeout=300) as r:
             data = json.loads(r.read().decode("utf-8"))
     out = build(data["features"])

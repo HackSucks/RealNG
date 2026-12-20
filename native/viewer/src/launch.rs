@@ -85,7 +85,7 @@ fn spawn(dir: &Path, script: &Path) -> Result<&'static str, String> {
     let name = script.file_name().and_then(|n| n.to_str()).unwrap_or("run_server.bat");
     // `start "title" /D dir script`: a new console window, as a double-click on the file opens
     Command::new("cmd")
-        .raw_arg(format!("/C start \"BeamNG.Earth world server\" /D \"{}\" \"{name}\"", dir.display()))
+        .raw_arg(format!("/C start \"RealNG world server\" /D \"{}\" \"{name}\"", dir.display()))
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())

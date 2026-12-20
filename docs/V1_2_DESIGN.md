@@ -1,4 +1,4 @@
-# BeamNG.Earth v1.2: ground that stays put under the car, no pops nearby, no time warp
+# RealNG v1.2: ground that stays put under the car, no pops nearby, no time warp
 
 Status: design for implementation. Date 2026-10-10. Target BeamNG.drive 0.39.4 (Linux, Vulkan).
 This supersedes the parts of `docs/V1_1_SPEC.md` it changes.

@@ -1,6 +1,6 @@
 {
-  "title": "BeamNG.Earth",
-  "description": "The whole Earth, streamed around you by the BeamNG.Earth companion server. Start the server, then pick a place below or teleport from the BeamNG.Earth window. Preview: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).",
+  "title": "RealNG",
+  "description": "The whole Earth, streamed around you by the RealNG companion server. Start the server, then pick a place below or teleport from the RealNG window. Preview: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).",
   "previews": [
     "beamng_earth_preview.jpg"
   ],
@@ -13,7 +13,7 @@
   "suitablefor": "Freeroam, road trips, exploring, off-roading",
   "features": "The real planet from open data: terrain, roads, bridges, tunnels, buildings, forests, lakes, seas, airports and live weather",
   "country": "Every country",
-  "authors": "BeamNG.Earth",
+  "authors": "RealNG",
   "defaultSpawnPointName": "spawn_default",
   "supportsTraffic": true,
   "supportsTimeOfDay": true,

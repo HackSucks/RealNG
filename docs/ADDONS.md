@@ -1,8 +1,8 @@
 # Add-ons
 
-Add-ons are mods and tools other people make for BeamNG.Earth. The in-game **Add-ons** settings page lists a short,
+Add-ons are mods and tools other people make for RealNG. The in-game **Add-ons** settings page lists a short,
 curated set of them, shows each one's README and changelog from its own GitHub page, and installs, updates, turns off
-and on and removes the ones that are game mods. Other mods talk to BeamNG.Earth through its modding API
+and on and removes the ones that are game mods. Other mods talk to RealNG through its modding API
 (`beamngEarth_api`); programs beside the game read the player's position from the companion feed.
 
 The first two add-ons:
@@ -13,7 +13,7 @@ The first two add-ons:
 - **BeamNG.Earth Live GPS** (Leopri2008/BeamNG.Earth-LiveGPS): a Python program beside the game plus an Android app,
   not a game mod. The page shows it with its README, changelog and download buttons.
 
-Both licences forbid redistribution: BeamNG.Earth never bundles or mirrors their files. The player's own BeamNG.Earth
+Both licences forbid redistribution: RealNG never bundles or mirrors their files. The player's own RealNG
 app downloads each from its author's GitHub releases.
 
 ## How it works
@@ -54,9 +54,9 @@ authors agreed and whose files were checked. Per add-on:
 | `uiApps` | (`beamng-mod`) its UI apps, named in the "installed" message |
 | `links` | extra downloads `[{label, asset}]` (Live GPS's APK and script) |
 | `trust` | `latest` (any release of the author's) or `reviewed` (only files listed in `reviewed`) |
-| `reviewed` | `[{tag, sha256}]`: files BeamNG.Earth has looked through (a badge on the page) |
+| `reviewed` | `[{tag, sha256}]`: files RealNG has looked through (a badge on the page) |
 | `feedOrigins` | local web pages of the add-on that may read the companion feed (`http://127.0.0.1:<port>`) |
-| `minEarth` | the oldest BeamNG.Earth version it works with |
+| `minEarth` | the oldest RealNG version it works with |
 
 ### GitHub, frugally
 
@@ -79,7 +79,7 @@ Release notes are cut at their first `<details>` line (Trucking folds every earl
 lists the releases one by one instead).
 
 A click on a link asks the server to open it in the browser (`open_page`); the server opens only a URL that was in
-an add-on's text or is a page of a registry repo, besides BeamNG.Earth's own links (`addons.Addons.openable`,
+an add-on's text or is a page of a registry repo, besides RealNG's own links (`addons.Addons.openable`,
 `updates.open_page(allow=...)`).
 
 ### Installing a game mod
@@ -87,7 +87,7 @@ an add-on's text or is a page of a registry repo, besides BeamNG.Earth's own lin
 Replacing a mod's files under a running game broke its UI apps (2026-10-24), so the server never touches the mods
 folder's real files:
 
-1. **Install / Update** the first time for an add-on shows a notice: who made it, that BeamNG.Earth did not make it
+1. **Install / Update** the first time for an add-on shows a notice: who made it, that RealNG did not make it
    (and whether it reviewed that version), that it runs like any mod with the same access, where it comes from, and
    which older copies are removed. The agreement is kept per add-on and author (`/settings/beamngEarth_addons.json`);
    a new author in the registry asks again. The server refuses an install without it too.
@@ -120,7 +120,7 @@ The code supports two policies per add-on, and the badge:
 - **B, reviewed only** (`trust: reviewed`): only files whose SHA-256 is in `reviewed`. Safe, but every update waits
   for a review and a registry change.
 - **C, latest with a badge**: `trust: latest` plus `reviewed` entries: the newest release installs, a reviewed one
-  shows "Reviewed by BeamNG.Earth" (on the card and in the notice).
+  shows "Reviewed by RealNG" (on the card and in the notice).
 - **D**: where the page lives: in game only for now; the launcher window could show the same list later.
 
 ## For add-on authors
@@ -131,17 +131,17 @@ game's folders (`lua/`, `ui/`, `scripts/`, `vehicles/` ...) at the zip's top, no
 the release body (Markdown); a README with the description. Tell us your old file names if you renamed the zip.
 
 Later (phase 4) an add-on can describe itself with `beamng-earth-addon.json` at its repo's root (kind, asset name,
-mod file, old names, UI apps, compatible BeamNG.Earth versions, a companion's command and port); the registry entry
+mod file, old names, UI apps, compatible RealNG versions, a companion's command and port); the registry entry
 then only names the repo and whether it is listed.
 
 ## Modding API v1: `beamngEarth_api`
 
-A GE Lua extension (`lua/ge/extensions/beamngEarth/api.lua`) for other mods, instead of reading BeamNG.Earth's
+A GE Lua extension (`lua/ge/extensions/beamngEarth/api.lua`) for other mods, instead of reading RealNG's
 internals (`beamngEarth_core._state()`, `require('beamngEarth/gps')` ...), which change between versions. Names and
 fields change only with a new major version; additions bring a new minor version and a `has()` name.
 
 ```lua
-local api = rawget(_G, 'beamngEarth_api')     -- nil: BeamNG.Earth not installed, or older than the API
+local api = rawget(_G, 'beamngEarth_api')     -- nil: RealNG not installed, or older than the API
 if api and api.version() == 1 then
   if api.ready() then
     local p = api.pose()
@@ -155,8 +155,8 @@ end
 | `version()` | `major, minor` (1, 14) |
 | `has(name)` | `'pose'`, `'place'`, `'teleport'`, `'gps'`, `'notify'`, `'events'`, `'options'` (1.1), `'gpsRoute'` (1.2), `'inTunnel'`, `'weather'` (1.3), `'places'`, `'buildings'` (1.4), `'speedLimit'` (1.5), `'routeGeometry'`, `'transform'` (1.6), `'routeSteps'`, `'rebase'` (1.7), `'cachedPlaces'` (1.8), `'contentChanged'`, `'loadedBuildings'`, `'towns'`, `'collisionReady'` (1.12), `'groundHeight'`, `'frameChange'` (1.13), `'placeDetails'` (1.14: true only once the connected app says it answers it, its hello's `apiCaps`) |
 | `earthVersion()` | the app's version (`"1.8.2-beta"`) once connected, else nil |
-| `connected()` | the BeamNG.Earth app connected |
-| `inWorld()` | the BeamNG.Earth level loaded |
+| `connected()` | the RealNG app connected |
+| `inWorld()` | the RealNG level loaded |
 | `ready()` | the world loaded round the player, no teleport under way (a rebase does not count) |
 | `pose()` | `{lat, lon, alt, heading, speed, ve, vn, vu, camera, x, y, z, anchorLat, anchorLon}` or nil |
 | `position()` | `lat, lon` or nil |
@@ -314,7 +314,7 @@ end
 
 For mods that scan the level the way they scan a stock map: a stock level has its buildings, roads and lamps from
 the moment it loads, so a mod that walks `scenetree.findClassObjects('TSStatic')` once at the level's start knows
-them all. BeamNG.Earth's level has none then. Its world is streamed round the player and changes as they drive,
+them all. RealNG's level has none then. Its world is streamed round the player and changes as they drive,
 so a scan at the start finds nothing, and one made later goes stale as tiles come and go. 1.12 says when to look
 again and has the data so a mod need not walk the scene at all.
 
@@ -334,7 +334,7 @@ What the scene holds, the stock way:
   teleport, the 3D map open, or the car stopped for a few seconds. A border crossed while driving waits for one.
   Outside those regions the police file is removed and the game's own selection applies.
 
-`onBeamNGEarthContentChanged(info)` comes at most once every 3 s (`api.CONTENT_GAP_S`), only in BeamNG.Earth's
+`onBeamNGEarthContentChanged(info)` comes at most once every 3 s (`api.CONTENT_GAP_S`), only in RealNG's
 level, and only after something changed. Everything that changed since the last one is merged into it:
 
 - `kinds`: a table with `buildings = true` (drawn building meshes made or deleted), `roads` (road, sidewalk,
@@ -393,7 +393,7 @@ The call returns the request's id, or `nil, why`.
 
 `collisionReady(x, y, radius)` (`has('collisionReady')`) returns true when the road tiles' colliders round `x, y`
 (nil for both: the player), within `radius` m (default 0), are made and in the physics. These are the sidewalks
-and kerbs, bridge decks, tunnels and buildings. It returns false while they are not, and nil off BeamNG.Earth's
+and kerbs, bridge decks, tunnels and buildings. It returns false while they are not, and nil off RealNG's
 level. Colliders are made near the car, so far parts of the road graph often have none yet. Something that probes
 the ground with `castRayStatic` or `be:getSurfaceHeightBelow` (a raised sidewalk beside a graph edge, for example)
 should not keep a miss where this is false, and should probe again after an `onBeamNGEarthContentChanged` with
@@ -402,16 +402,16 @@ should not keep a miss where this is false, and should probe again after an `onB
 ### The ground (1.13)
 
 A stock level's TerrainBlock covers the whole map, so `core_terrain.getTerrainHeight` and `be:getSurfaceHeightBelow`
-answer the ground wherever a mod looks. BeamNG.Earth has one terrain block, about 1 km across, that follows the player;
+answer the ground wherever a mod looks. RealNG has one terrain block, about 1 km across, that follows the player;
 past it the land is drawn by far tiles with no collision. There the stock queries go wrong (measured in game at
 Boulder, Colorado, where the land is 1,550 to 2,950 m up within 24 km):
 
 | call | on the block (about 500 m round the player) | past it |
 |---|---|---|
 | `be:getSurfaceHeightBelow(p)`, `castRayStatic` (stock) | right (terrain, and the colliders of roads, sidewalks, decks and buildings near the car) | 0: the physics has a flat surface at z = 0 there, whatever the land's height (from below it, a miss: -1e20 / the full length) |
-| `be:getSurfaceHeightBelow(p)` on BeamNG.Earth's level, 1.13 | right (unchanged) | the land's height where the physics answered 0 for a point over the land (0 until it is known); `castRayStatic` unchanged |
+| `be:getSurfaceHeightBelow(p)` on RealNG's level, 1.13 | right (unchanged) | the land's height where the physics answered 0 for a point over the land (0 until it is known); `castRayStatic` unchanged |
 | `core_terrain.getTerrainHeight(p)` (stock) | right | the block's floor (its lowest ground) for every point |
-| `core_terrain.getTerrainHeight(p)` on BeamNG.Earth's level, 1.13 | right (unchanged) | the land's height, as `groundHeight` (the block's floor only until it is known) |
+| `core_terrain.getTerrainHeight(p)` on RealNG's level, 1.13 | right (unchanged) | the land's height, as `groundHeight` (the block's floor only until it is known) |
 | `api.groundHeight(x, y)` | right | the land's height |
 
 `groundHeight(x, y)` (`has('groundHeight')`) returns `z, kind`, in game coordinates of the current frame:
@@ -419,7 +419,7 @@ Boulder, Colorado, where the land is 1,550 to 2,950 m up within 24 km):
 - `kind` is `'terrain'` on the terrain block: what vehicles drive on, the same answer as `getTerrainHeight` there.
 - `'land'` past it: the land's height as the far field draws it (the app's elevation data at the resolution of the
   distance from the origin, the far field's own scale; under water the ground under it). Nothing collides there.
-- `nil` off BeamNG.Earth's level, while it is not known yet, where there is no elevation data, or when a mod asks
+- `nil` off RealNG's level, while it is not known yet, where there is no elevation data, or when a mod asks
   for too many new points at once.
 
 It is the bare ground: buildings, bridges, roads and trees are not counted (`getSurfaceHeightBelow` stands on those
@@ -444,8 +444,8 @@ end
 app, not from rays through the drawn scene (those cost up to 50 ms the first time they cross a mesh). It costs
 nothing until something calls it.
 
-While BeamNG.Earth's level is loaded, the stock `core_terrain.getTerrainHeight` and `be:getSurfaceHeightBelow` answer
-the same past the block, so mods written for stock maps find the ground without knowing about BeamNG.Earth.
+While RealNG's level is loaded, the stock `core_terrain.getTerrainHeight` and `be:getSurfaceHeightBelow` answer
+the same past the block, so mods written for stock maps find the ground without knowing about RealNG.
 `getSurfaceHeightBelow` keeps its own answer everywhere it is not that plane's 0: on the block, on colliders, for a
 point under the land, from below z = 0. The land there is still not solid: something dropped on it falls to the
 plane, so a mod that spawns vehicles or props far from the car should check `kind == 'terrain'` or
@@ -455,7 +455,7 @@ and `castRayStatic` are unchanged.
 ### Things in the world across a rebase or a teleport (1.13)
 
 Game coordinates are metres from the world's origin, and the origin moves: every few km while the player drives
-(`purpose` `'rebase'`) and at every teleport. BeamNG.Earth moves its own world and every vehicle with it, in the frame
+(`purpose` `'rebase'`) and at every teleport. RealNG moves its own world and every vehicle with it, in the frame
 of `onBeamNGEarthRebased`. What an add-on keeps in game coordinates itself (a storm, a marker, a route, a spawn
 point) does not move: unless the add-on moves it, it ends up the rebase's distance away from where it was, and after a
 teleport it comes along with the player.
@@ -483,7 +483,7 @@ end
   camera, a trailer target) moves with the player instead.
 - Between a rebase's two frames (`rebasing()` true) the vehicles are already moved and the event has not come: leave
   kept positions alone until it comes.
-- Vehicles are BeamNG.Earth's to move: never move one in `onBeamNGEarthRebased`.
+- Vehicles are RealNG's to move: never move one in `onBeamNGEarthRebased`.
 
 Prop "vehicles" (a model whose `info.json` says `"Type": "Prop"`: cones, barriers, a mod's debris) are moved as
 vehicles are, but since 1.13 they are not treated as player cars. A player car far away gets colliders made round it,
@@ -510,7 +510,7 @@ end
 
 `places` is a list of rows from a `places` answer (or of `{id, lat, lon}`), at most 20 (`api.DETAILS_MAX`). The
 callback hears once: `{details, missing, error}`. The call returns `nil, 'Companion server not connected'` when the
-request could not be sent (no callback follows), and `nil, 'the app is older than this mod'` beside a BeamNG.Earth app
+request could not be sent (no callback follows), and `nil, 'the app is older than this mod'` beside a RealNG app
 that does not answer it: `has('placeDetails')` is true only once the connected app's hello lists it (`apiCaps`, an
 optional hello field; the protocol stays 4), so ask `has()` after the app connected, not only at load.
 
@@ -537,7 +537,7 @@ number.
 
 Next for v1.x (proposals): `session` events (BeamMP join / leave), the player's own settings that matter to
 add-ons (units), an add-on panel inside the Add-ons page, and road information at the player (the road's name and
-class from BeamNG.Earth's map data).
+class from RealNG's map data).
 
 ## Companion feed
 
@@ -613,7 +613,7 @@ whether it has `ui/` files), and the mod (`addons.lua`):
 - on **Install**, **Update** and **Turn on**: the mod manager runs its modScripts, which load the new code;
 - when it has UI files: reloads the UI a moment later (`reloadUI`), so its apps appear or go.
 
-BeamNG.Earth's own extensions are never unloaded. A mod's files that replace the game's own (`lua/ge/extensions/core/...`:
+RealNG's own extensions are never unloaded. A mod's files that replace the game's own (`lua/ge/extensions/core/...`:
 found from the game's folder, `BNGEARTH_GAME_DIR`) are not unloaded live: the page asks for a restart for those, and
 for vehicle Lua says it applies when the vehicle is spawned again.
 
@@ -629,10 +629,10 @@ A `companion` entry with `run` options is installed and run from the page:
 | `lan` | it serves the player's Wi-Fi too (a phone): the page shows the address to type there |
 
 Install copies the release's Python file (checked against GitHub's SHA-256) into `<data>/addons/<id>/`. **Start** runs
-it with BeamNG.Earth's own Python (`BeamNG.Earth --run-addon FILE ARGS`; the dev tree: `python3 launcher.py
+it with RealNG's own Python (`RealNG --run-addon FILE ARGS`; the dev tree: `python3 launcher.py
 --run-addon ...`), so players need no Python, with the companion feed's address in `BNE_FEED`; it ends with the server,
 and its output goes to `run.log` beside it. Its environment is the server's, without the variables meant for the
-server's own workers only (`childenv.WORKER_ONLY`: the DEM answer ledger's key). **Starts with BeamNG.Earth** starts
+server's own workers only (`childenv.WORKER_ONLY`: the DEM answer ledger's key). **Starts with RealNG** starts
 it when the server starts. A companion
 entry without `run` is downloads only.
 

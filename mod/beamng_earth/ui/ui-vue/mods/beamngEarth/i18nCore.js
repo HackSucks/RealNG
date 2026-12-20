@@ -140,7 +140,7 @@ export function createTranslator(manifest, english) {
   function issue(message) {
     if (issues.has(message)) return
     issues.add(message)
-    if (debug) console.warn("BeamNG.Earth i18n", message)
+    if (debug) console.warn("RealNG i18n", message)
   }
 
   function load(locale, entries) {

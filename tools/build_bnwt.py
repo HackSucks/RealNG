@@ -346,7 +346,7 @@ def attribution_text(archive):
     layers = bnwt.ARCHIVES[archive]["layers"]
     themes = sorted({overture.LAYERS[ly]["theme"] for ly in layers})
     sec = SECTIONS[bnwt.ARCHIVES[archive]["section"]]
-    lines = [f"BeamNG.Earth world input tiles (BNWT format {bnwt.FORMAT}), derived from Overture Maps data.", "",
+    lines = [f"RealNG world input tiles (BNWT format {bnwt.FORMAT}), derived from Overture Maps data.", "",
              f"[{bnwt.ARCHIVES[archive]['section']}] archive {archive}, layers: " + ", ".join(layers),
              f"Licence: {sec['licence']} ({sec['url']})", f"Attribution: {overture.ATTRIBUTION}"]
     lines += [f"Sources ({t}): {overture.THEME_LICENCES.get(t, '')}" for t in themes]

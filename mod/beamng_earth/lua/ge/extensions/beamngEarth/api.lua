@@ -1,10 +1,10 @@
--- beamngEarth_api: BeamNG.Earth's modding API for other mods (docs/ADDONS.md "Modding API v1"). A stable surface over
+-- beamngEarth_api: RealNG's modding API for other mods (docs/ADDONS.md "Modding API v1"). A stable surface over
 -- the mod's internals, so an add-on asks this instead of beamngEarth_core._state() and our module tables (Trucking's
 -- earthAdapter.lua reads core._state().anchor:enuToGeodetic, places.here, statusbar.location, gps.setDestination and
 -- core.teleport today: each change of ours could break it). Its names and fields only change with a new major
 -- version (version()); new functions come with a new minor version and a has() name.
 --
---   local api = rawget(_G, 'beamngEarth_api')            -- nil: BeamNG.Earth is not installed (or too old)
+--   local api = rawget(_G, 'beamngEarth_api')            -- nil: RealNG is not installed (or too old)
 --   if api and api.version() == 1 and api.ready() then
 --     local p = api.pose()                                 -- { lat, lon, alt, heading, speed, ve, vn, vu, ... }
 --   end
@@ -29,7 +29,7 @@
 -- Options (1.1, has('options')): an add-on declares them in its beamngEarth_addon.json ({"options": [{"key": "port",
 -- "label": "Port", "type": "int", "default": 47700, "min": 1024, "max": 65535}]}, docs/ADDONS.md); the player sets them
 -- on its Options tab; api.addonOptions(id) is { key = value } (the defaults until then), or nil before the list came.
--- Places (1.4, has('places') / has('buildings')): api.places(lat, lon, opts, callback) asks the BeamNG.Earth app for
+-- Places (1.4, has('places') / has('buildings')): api.places(lat, lon, opts, callback) asks the RealNG app for
 -- Overture's places round a point (every kind, docs/ADDONS.md); the callback gets each answer (one at once from the map
 -- cells on disk, one more later when some were missing: result.pending says whether another is coming).
 -- Pure reads are cheap (no allocation beyond the returned table); nothing here blocks or talks to the network itself
@@ -104,18 +104,18 @@ function M.has(name)
   if FEATURES[name] ~= true then return false end
   return not COMPANION[name] or appHas(name)
 end
--- BeamNG.Earth's app version ("1.8.2-beta"), once its app is connected; nil before.
+-- RealNG's app version ("1.8.2-beta"), once its app is connected; nil before.
 function M.earthVersion()
   local c = core()
   local h = c and c.serverHello and c.serverHello()
   return h and type(h.appVersion) == 'string' and h.appVersion or nil
 end
--- The BeamNG.Earth app (the companion that builds the world) connected?
+-- The RealNG app (the companion that builds the world) connected?
 function M.connected()
   local ok, net = pcall(require, 'beamngEarth/net')
   return ok and net.isConnected() == true
 end
--- The BeamNG.Earth level loaded?
+-- The RealNG level loaded?
 function M.inWorld()
   local st = state()
   return st ~= nil and st.inOurLevel == true
@@ -251,12 +251,12 @@ end
 ------------------------------------------------------------------------------------------
 -- actions
 
--- Teleport the player to lat, lon (name: for the recent places, optional), as the map's Go does. True once BeamNG.Earth
+-- Teleport the player to lat, lon (name: for the recent places, optional), as the map's Go does. True once RealNG
 -- took it (the place loads and the player is set down some seconds later: onBeamNGEarthTeleported), else false and
--- why ('Load the BeamNG.Earth level first', 'Companion server not connected', bad coordinates ...).
+-- why ('Load the RealNG level first', 'Companion server not connected', bad coordinates ...).
 function M.teleport(lat, lon, name)
   local places = mod('places')
-  if not places then return false, 'BeamNG.Earth is not loaded' end
+  if not places then return false, 'RealNG is not loaded' end
   return places.goTo(lat, lon, type(name) == 'string' and name or nil)
 end
 
@@ -266,7 +266,7 @@ function M.gpsSet(lat, lon, name)
   lat, lon = tonumber(lat), tonumber(lon)
   if not lat or not lon or lat < -90 or lat > 90 or lon < -180 or lon > 180 then return false, 'bad coordinates' end
   local gps = mod('gps')
-  if not gps then return false, 'BeamNG.Earth is not loaded' end
+  if not gps then return false, 'RealNG is not loaded' end
   return gps.setDestination(lat, lon, type(name) == 'string' and name or nil) == true
 end
 
@@ -274,7 +274,7 @@ end
 -- destination, at most 11 (10 waypoints), planned as one route. True, or false and why.
 function M.gpsSetRoute(points)
   local gps = mod('gps')
-  if not gps or not gps.setRoute then return false, 'BeamNG.Earth is not loaded' end
+  if not gps or not gps.setRoute then return false, 'RealNG is not loaded' end
   return gps.setRoute(points)
 end
 
@@ -387,7 +387,7 @@ end
 -- The ground's height at x, y (game coordinates) anywhere the world is drawn (1.13, has('groundHeight')): z and kind,
 -- 'terrain' on the terrain block round the player (what vehicles drive on: the same as core_terrain.getTerrainHeight
 -- there) or 'land' past it (the land's height as the far field draws it, from the app's elevation data; nothing
--- collides there), or nil: off BeamNG.Earth's level, not known yet (asked for: ask again in a frame or a few), no
+-- collides there), or nil: off RealNG's level, not known yet (asked for: ask again in a frame or a few), no
 -- elevation there, or too many new points at once (about 2000 lattice corners a second). Buildings, roads and trees are
 -- not the ground here (be:getSurfaceHeightBelow and castRayStatic hit those, and only where colliders are made). Costs
 -- the game nothing beyond a table lookup once known.

@@ -1,15 +1,15 @@
-// Keep BeamNG.drive's grass when a TerrainBlock is re-imported or moved (BeamNG.Earth; docs/ARCHITECTURE.md
+// Keep BeamNG.drive's grass when a TerrainBlock is re-imported or moved (RealNG; docs/ARCHITECTURE.md
 // "Ground surfaces"). Loaded into the game with LD_PRELOAD (Steam launch options, see README.md).
 //
 // The engine's GroundCover terrain-update handler frees every grass cell over a TerrainBlock that was
-// imported or moved. BeamNG.Earth moves its physics block under the player every ~128 m while the ground
+// imported or moved. RealNG moves its physics block under the player every ~128 m while the ground
 // it samples stays the same, so that free is pure waste (and a visible blink or a slow frame). This
 // library changes one byte of the handler in the game's memory at startup: `and esi, 0x0E` (keep the
 // height / layer / empty update bits) becomes `and esi, 0`, so the handler returns before freeing
 // anything. Its lightmap path (free everything) stays. The mod rebuilds the grass itself where the
 // world really moves (teleports, floating-origin rebases).
 //
-// Only while the BeamNG.Earth level runs (the user, 2026-10-20: the mod effectively off on other maps, where a terrain
+// Only while the RealNG level runs (the user, 2026-10-20: the mod effectively off on other maps, where a terrain
 // edited in the World Editor needs its grass updated): the mod creates the flag file temp/beamngearth_gcpatch_on in
 // the game's user folder when its level starts and removes it when it ends (groundcover.lua; lower case: the game's
 // file system writes new names so); a thread here looks for it every BNGE_FLAG_POLL_MS and writes the byte back and forth.
@@ -58,7 +58,7 @@ static void report(const char *fmt, const char *detail) {
     snprintf(msg, sizeof msg, fmt, detail ? detail : "");
     bnge_report("bngearth-gcpatch", "beamngEarth_gcpatch.txt", msg);
 }
-// (off / not applied: said again at every start of the BeamNG.Earth level, bnge_report_sticky)
+// (off / not applied: said again at every start of the RealNG level, bnge_report_sticky)
 static void report_sticky(const char *fmt, const char *detail) {
     char msg[256];
     snprintf(msg, sizeof msg, fmt, detail ? detail : "");
@@ -120,7 +120,7 @@ static void *watch_flag(void *arg) {
                 report_sticky("stopped: mprotect refused%s", NULL);
                 g_imm = NULL;
             } else {
-                report(want ? "applied: grass kept across terrain block moves (BeamNG.Earth level)%s"
+                report(want ? "applied: grass kept across terrain block moves (RealNG level)%s"
                             : "stock: another level (the grass follows terrain edits)%s", want ? g_how : NULL);
             }
         }
@@ -184,7 +184,7 @@ static void init_grass(void) {
     if (*imm != STOCK) { report_sticky("not applied: unexpected byte (another build)%s", NULL); return; }
     g_imm = imm;
     g_how = how;
-    report("ready: applied while the BeamNG.Earth level runs%s", how);
+    report("ready: applied while the RealNG level runs%s", how);
 }
 
 // The watcher thread only for a patch that can act: the grass byte found, or the cloud settings ready (off or another

@@ -1,6 +1,6 @@
 <template>
-  <!-- BeamNG.Earth's settings as a page of its own (a route: the main menu has no pause menu; in a level the pause
-       menu's BeamNG.Earth tab shows the same pages, EarthSettingsPage.vue): the game's LayoutMenu (its tabs, cards,
+  <!-- RealNG's settings as a page of its own (a route: the main menu has no pause menu; in a level the pause
+       menu's RealNG tab shows the same pages, EarthSettingsPage.vue): the game's LayoutMenu (its tabs, cards,
        back handling and controller hints), the pages' rows (EarthSettingsBody.vue) and the side card
        (EarthSettingsSide.vue), one shared state (earthSettingsStore.js). -->
   <LayoutMenu

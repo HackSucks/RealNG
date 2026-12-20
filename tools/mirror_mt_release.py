@@ -34,7 +34,7 @@ def main(argv=None):
         parser.error(f"invalid release {args.release!r}")
     try:
         if args.source is None:
-            request = urllib.request.Request(mtrelease.COVERAGE_URL, headers={"User-Agent": "BeamNG.Earth-mirror/1"})
+            request = urllib.request.Request(mtrelease.COVERAGE_URL, headers={"User-Agent": "RealNG-mirror/1"})
             with urllib.request.urlopen(request, timeout=30) as response:
                 body = response.read(MAX_LIST_BYTES + 1)
             if len(body) > MAX_LIST_BYTES:

@@ -1,4 +1,4 @@
-// BeamNG.Earth altitude as a UI app: the car's height above sea level (the world's own heights: the terrain is built
+// RealNG altitude as a UI app: the car's height above sea level (the world's own heights: the terrain is built
 // from the elevation data's sea-level heights), above the ground under it, and its climb rate. Asks the game 4 times a
 // second (one small Lua call); in the game's units (Options > Display, uiUnitLength): feet and ft/min (miles once more
 // than 10 miles up), or metres and m/s (km once more than 10 km up).

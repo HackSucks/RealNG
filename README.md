@@ -1,10 +1,10 @@
-# BeamNG.Earth
+# RealNG
 
 > **RealNG fork:** this repository is [HackSucks/RealNG](https://github.com/HackSucks/RealNG), a fork of
-> BeamNG.Earth that fixes reported road, building, streaming and engine-patch problems. See
-> [REALNG.md](REALNG.md) for the issue log, the RealNG defaults and the diagnostics. The mod, level and
-> cache identifiers still use the upstream BeamNG.Earth names so an existing install keeps working; the
-> upstream project is [TecnaGamer/BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth).
+> [TecnaGamer/BeamNG.Earth](https://github.com/TecnaGamer/BeamNG.Earth) that fixes reported road, building,
+> streaming and engine-patch problems. See [REALNG.md](REALNG.md) for the issue log, the RealNG defaults and
+> the diagnostics. The mod, level and cache identifiers still use the upstream BeamNG.Earth names so an
+> existing install keeps working.
 
 A 1:1 scale, streamed Earth for [BeamNG.drive](https://www.beamng.com/): drive anywhere on the
 planet on real elevation data and satellite imagery, with distance-based level of detail and the
@@ -12,17 +12,17 @@ real curvature of the Earth.
 
 **TLDR:** a streamed, 1:1 scale Earth for BeamNG.drive (beta).
 
-**Download (BeamNG.Earth 1.11.5 beta; all releases: [latest release](https://github.com/TecnaGamer/BeamNG.Earth/releases/latest)):**
+**Download (RealNG 1.11.5 beta; all releases: [latest release](https://github.com/HackSucks/RealNG/releases/latest)):**
 
 | Your system | Download (direct) | Then |
 |---|---|---|
-| Windows PC | [BeamNG.Earth-1.11.5-beta.exe](https://github.com/TecnaGamer/BeamNG.Earth/releases/download/v1.11.5-beta/BeamNG.Earth-1.11.5-beta.exe) | Start Steam, double-click it (if Windows warns: More info, then Run anyway), keep the console window open. |
-| Linux PC or Steam Deck (Desktop Mode) | [BeamNG.Earth-1.11.5-beta-x86_64.AppImage](https://github.com/TecnaGamer/BeamNG.Earth/releases/download/v1.11.5-beta/BeamNG.Earth-1.11.5-beta-x86_64.AppImage) | Start Steam, make it executable (`chmod +x`), run it. |
-| Hosting a BeamMP server | [BeamNG.Earth-BeamMP-Server-1.11.5-beta.zip](https://github.com/TecnaGamer/BeamNG.Earth/releases/download/v1.11.5-beta/BeamNG.Earth-BeamMP-Server-1.11.5-beta.zip) | Unzip into your server and add BeamMP's own server program from their releases. |
+| Windows PC | [RealNG-1.11.5-beta.exe](https://github.com/HackSucks/RealNG/releases/download/v1.11.5-beta/RealNG-1.11.5-beta.exe) | Start Steam, double-click it (if Windows warns: More info, then Run anyway), keep the console window open. |
+| Linux PC or Steam Deck (Desktop Mode) | [RealNG-1.11.5-beta-x86_64.AppImage](https://github.com/HackSucks/RealNG/releases/download/v1.11.5-beta/RealNG-1.11.5-beta-x86_64.AppImage) | Start Steam, make it executable (`chmod +x`), run it. |
+| Hosting a BeamMP server | [RealNG-BeamMP-Server-1.11.5-beta.zip](https://github.com/HackSucks/RealNG/releases/download/v1.11.5-beta/RealNG-BeamMP-Server-1.11.5-beta.zip) | Unzip into your server and add BeamMP's own server program from their releases. |
 
-Not sure? Windows: the `.exe`. Linux or Steam Deck: the `.AppImage`. Then in the game: Freeroam, pick the **BeamNG.Earth**
+Not sure? Windows: the `.exe`. Linux or Steam Deck: the `.AppImage`. Then in the game: Freeroam, pick the **RealNG**
 level. Step by step: [Install and play](#install-and-play).
-Help: [discord.gg/tgf](https://discord.gg/tgf) (#beamng-earth). All files: [the release page](https://github.com/TecnaGamer/BeamNG.Earth/releases/tag/v1.11.5-beta).
+Help: [discord.gg/tgf](https://discord.gg/tgf) (#beamng-earth). All files: [the release page](https://github.com/HackSucks/RealNG/releases/tag/v1.11.5-beta).
 
 **Install:** run the download; it installs the mod and starts the server and the game ([Install and play](#install-and-play)).
 **Chat and help:** [discord.gg/tgf](https://discord.gg/tgf), #beamng-earth. **Support:** [Ko-fi](https://ko-fi.com/tecnagamer) or [Patreon](https://www.patreon.com/tecnagamer).
@@ -34,12 +34,12 @@ Status: beta (see VERSION). Driven and tested on BeamNG.drive 0.40.6 on Linux (V
 #beamng-earth channel to chat about the mod, get help, report bugs, help with its development, and get an IP to join a
 BeamMP.Earth server (see [Multiplayer](#multiplayer-beammp)).
 
-> **Help with multiplayer comes from the TGForever Discord too.** BeamNG.Earth isn't like a normal BeamNG mod (it
-> runs its own app next to the game), so if something isn't working with BeamMP, it's almost certainly a BeamNG.Earth
+> **Help with multiplayer comes from the TGForever Discord too.** RealNG isn't like a normal BeamNG mod (it
+> runs its own app next to the game), so if something isn't working with BeamMP, it's almost certainly a RealNG
 > problem, not a BeamMP one. Please **don't contact the BeamMP team or open BeamMP support tickets** about it.
 
-You can help support development by reporting [issues](https://github.com/TecnaGamer/BeamNG.Earth/issues), contributing code and sending pull requests, or donating on [Ko-fi](https://ko-fi.com/tecnagamer) or [Patreon](https://www.patreon.com/tecnagamer). Thank You!
-Before sending code, read [CONTRIBUTING.md](https://github.com/TecnaGamer/BeamNG.Earth/blob/main/CONTRIBUTING.md) (AI coding agents: [docs/AI_AGENT_GUIDE.md](https://github.com/TecnaGamer/BeamNG.Earth/blob/main/docs/AI_AGENT_GUIDE.md)).
+You can help support development by reporting [issues](https://github.com/HackSucks/RealNG/issues), contributing code and sending pull requests, or donating on [Ko-fi](https://ko-fi.com/tecnagamer) or [Patreon](https://www.patreon.com/tecnagamer). Thank You!
+Before sending code, read [CONTRIBUTING.md](https://github.com/HackSucks/RealNG/blob/realng/CONTRIBUTING.md) (AI coding agents: [docs/AI_AGENT_GUIDE.md](https://github.com/HackSucks/RealNG/blob/realng/docs/AI_AGENT_GUIDE.md)).
 
 ## Features (working today)
 **The world**
@@ -249,7 +249,7 @@ Before sending code, read [CONTRIBUTING.md](https://github.com/TecnaGamer/BeamNG
   buildings measured, tiled pitched roofs instead of predicted flat blocks). Downloaded per map cell in the background
   beside the map data, about 0.1-0.6 MB once; `BNE_BDTOPO=off` turns it off.
 - Measured massing in New York City: the setbacks, wedding-cake towers and crowns of the city's 3-D Building Model
-  (NYC Open Data, 2014) as building parts on the map's outlines, downloaded per map cell from BeamNG.Earth's data site
+  (NYC Open Data, 2014) as building parts on the map's outlines, downloaded per map cell from RealNG's data site
   (`BNE_NYC_MASSING=off` turns it off). Rooftop water tanks on the city's mid-rise roofs use the stock water-tower model.
 - Rooftops everywhere: a mechanical penthouse on towers, a stair / lift bulkhead on mid-rise blocks, and rooftop
   air-conditioning units spread by roof size on shops, offices and warehouses, each kept inside the roof's outline.
@@ -324,8 +324,8 @@ Before sending code, read [CONTRIBUTING.md](https://github.com/TecnaGamer/BeamNG
   following the local time. Returning to a recently viewed road keeps established lights bright.
 
 **Multiplayer (BeamMP, in testing)**
-- Play the real world together on a BeamMP server (every player runs the BeamNG.Earth app, which starts BeamMP with
-  the game): BeamNG.Earth servers are their own **BeamNG.Earth** category in BeamMP's server browser, players who join are
+- Play the real world together on a BeamMP server (every player runs the RealNG app, which starts BeamMP with
+  the game): RealNG servers are their own **RealNG** category in BeamMP's server browser, players who join are
   sent to the others, cars show in the right place and with their crash damage in everyone's world, and other players
   show on the world map (see "Multiplayer" below).
 
@@ -343,7 +343,7 @@ Before sending code, read [CONTRIBUTING.md](https://github.com/TecnaGamer/BeamNG
   globe with its photos, search for places, pick a spot with a click, set a GPS route or teleport there; its compass
   needle turns with the view. The map key opens the 2D or 3D map, whichever you used last, and each has a button for
   the other. Any camera more than about 150 miles up sees the Earth as a globe too.
-- **Altitude** HUD app (hidden by default; add it from the apps menu, under BeamNG.Earth): height above sea level and
+- **Altitude** HUD app (hidden by default; add it from the apps menu, under RealNG): height above sea level and
   above the ground, and how fast you climb or fall, in the game's units (feet or metres).
 - GPS routes to any destination (OSRM on OpenStreetMap), with the stock route arrows on the road and the route
   on the game's minimap (bottom left), which shows the roads around you. The first 20 km (12 miles) of the
@@ -396,9 +396,9 @@ Before sending code, read [CONTRIBUTING.md](https://github.com/TecnaGamer/BeamNG
   the world server runs in fewer processes with smaller caches and a coarser distant land, and the first start picks
   the Low preset; expect some stutter while the world loads. With about 4 GB the game alone does not fit: the app
   warns clearly (in its window and in the game) and runs its smallest server. (`BNGE_LEAN=off` turns the low-memory
-  server off.) The same low-memory server runs on any computer whose **Max RAM for BeamNG.Earth** is set low.
-- Quality presets (Low / Medium / High / Ultra / Extreme) in BeamNG.Earth's own pause-menu tab (pause menu >
-  BeamNG.Earth > Graphics; every settings page is listed down the side there), each fine-tunable; the first start
+  server off.) The same low-memory server runs on any computer whose **Max RAM for RealNG** is set low.
+- Quality presets (Low / Medium / High / Ultra / Extreme) in RealNG's own pause-menu tab (pause menu >
+  RealNG > Graphics; every settings page is listed down the side there), each fine-tunable; the first start
   picks Low, Medium or High for your hardware (Medium on a Steam Deck). **Extreme** puts every setting at its most,
   out to the real horizon, for the strongest PCs (it is never picked for you). (The "Even frame pacing" setting is gone:
   steady game speed is the default now, from the engine patch dtsmooth, at no frame-rate cost.) The
@@ -510,7 +510,7 @@ Before sending code, read [CONTRIBUTING.md](https://github.com/TecnaGamer/BeamNG
   left covered, white bridge decks. `BNE_WINTER=light`, `heavy` or `ice` forces a fixed light-snow, snowstorm or
   ice-storm state; `BNE_WINTER_ROADS=off` leaves the snowy streets out); **Wet roads** (`BNE_WET_ROADS=on`: rain leaves the roads wet for hours as they dry, less grip and tyre spray; part of Winter too); **New puddles (server)** (`BNE_PUDDLES=v2`: the weather comes with the last day of real rain, so the Weather page's New puddle look starts with the puddles a wet morning left; later versions add new puddle shapes and water along the kerbs); **Leaf cycle** (`BNE_LEAF_CYCLE=on`, with Winter: broadleaf trees colour and lose their leaves over several weeks in autumn, one tree at a time, and leaf out the same way in spring, by the place's latitude, height and climate); **Local snow** (`BNE_LOCAL_WEATHER=snowfield`, needs Winter: the snow on the ground worked out for every 0.25° area round you by height (every 150 m) and slope, from that area's own weather and NOAA's daily satellite snow map, so mountains are white only above their real snowline and mild places stay bare; more weather downloads while on); **Local road state** (`BNE_ROAD_STATE=local`, needs Winter: the snow on road markings, bridge decks, sidewalks and snowbanks worked out for every ~250 m stretch of road by its own height and slope, changes rolling through the area a few stretches at a time). A switch set by hand in the
   server's environment wins over the page.
-- **Max RAM for BeamNG.Earth** (Performance settings page): the most memory the world server may hold, all its
+- **Max RAM for RealNG** (Performance settings page): the most memory the world server may hold, all its
   processes together (the game's own memory is not counted). **Auto** (the default) takes a third of your computer's
   memory below 24 GB (about 5 GB on a 16 GB PC, at least 1.5 GB) and 60 % of it on a bigger computer, at most 24 GB
   (about 19 GB on a 32 GB PC); or pick 3 to 32 GB. The
@@ -524,15 +524,15 @@ Before sending code, read [CONTRIBUTING.md](https://github.com/TecnaGamer/BeamNG
   NO_PROXY or the system's proxy setting; SOCKS proxies are not supported).
 - Updates: the mod tells you in game (and on its settings page, with a link) when a newer version is on GitHub;
   with the downloaded app (.exe / AppImage), **Update now** downloads it next to your copy, checks it against
-  GitHub's checksum, and the next time you start BeamNG.Earth the new version starts (your old file and shortcut
+  GitHub's checksum, and the next time you start RealNG the new version starts (your old file and shortcut
   keep working). Older copies the updater downloaded itself are removed at start, except the previous version and
   the one your shortcut starts; a copy you downloaded by hand is never touched.
-- **Add-ons** settings page: mods and tools other people made for BeamNG.Earth (a short list we keep: for now
+- **Add-ons** settings page: mods and tools other people made for RealNG (a short list we keep: for now
   Worldwide Trucking Career: Dangerous Contracts and BeamNG.Earth Live GPS), each with its description and changelog
   from its own GitHub page. Game mods install, update, turn off and on, and uninstall from the page, through the game's
-  own mod manager, after a notice naming the author (they are not made by BeamNG.Earth); each download comes from the
+  own mod manager, after a notice naming the author (they are not made by RealNG); each download comes from the
   author's own GitHub releases and is checked against GitHub's checksum. Not while a BeamMP server is joined. Other
-  mods can use BeamNG.Earth through its modding API (`beamngEarth_api`, which also says when the streamed world
+  mods can use RealNG through its modding API (`beamngEarth_api`, which also says when the streamed world
   changes and lists the buildings and towns round a point), and programs beside the game can read your position
   from `http://127.0.0.1:47615/v1/pose` (this computer only): see [docs/ADDONS.md](docs/ADDONS.md). Like the stock
   maps, the level has a police vehicle group of the region you are in and its buildings in a `Buildings` group, and
@@ -556,10 +556,10 @@ Before sending code, read [CONTRIBUTING.md](https://github.com/TecnaGamer/BeamNG
 as you visit places, up to 20 GB by default; Settings > Storage > "Cache size limit" takes any size in GB, 0 for no limit), and an internet
 connection (the map is downloaded while you play).
 
-1. **Download** the file for your system from the [Releases](https://github.com/TecnaGamer/BeamNG.Earth/releases)
+1. **Download** the file for your system from the [Releases](https://github.com/HackSucks/RealNG/releases)
    page:
-   - **Windows:** `BeamNG.Earth-<version>.exe`. Windows may warn about an unknown app: **More info > Run anyway**.
-   - **Linux:** `BeamNG.Earth-<version>-x86_64.AppImage`. Make it executable (right-click > Properties >
+   - **Windows:** `RealNG-<version>.exe`. Windows may warn about an unknown app: **More info > Run anyway**.
+   - **Linux:** `RealNG-<version>-x86_64.AppImage`. Make it executable (right-click > Properties >
      "Allow executing", or `chmod +x`).
 2. **Run it** (with Steam running). A console window opens (like BeamMP's launcher); it copies the mod into the
    game, starts the world server and starts BeamNG.drive. Closing the game stops the server.
@@ -577,7 +577,7 @@ connection (the map is downloaded while you play).
      (`~/.var/app/com.valvesoftware.Steam/...`) and the game starts through Steam (without the grass patch).
    - The Windows build shows BeamNG's launch options dialog (renderer, safe mode) as usual; `--gfx dx11` /
      `--gfx vk` / `--gfx dx12` skip it with that renderer.
-3. **Play:** in the game, go to **Freeroam** and pick the **BeamNG.Earth** level. A welcome page explains the
+3. **Play:** in the game, go to **Freeroam** and pick the **RealNG** level. A welcome page explains the
    basics the first time. Press **M** for the world map: search a place or an address, right-click to teleport,
    left-click to set a GPS route, and **Autodrive** to let the car drive it.
 
@@ -605,7 +605,7 @@ downloaded file (or this folder); the map cache is `.cache/beamng-earth` in your
 
 **The map cache on another drive:** in the game, settings page > Download cache > **Cache folder**: **Change...** opens
 your system's folder window, or type or paste a folder and press **Use**. Or start the app once with `--cache-dir PATH`
-(e.g. a shortcut to `BeamNG.Earth-<version>.exe --cache-dir "D:\BeamNG.Earth cache"`). It is used from the next start
+(e.g. a shortcut to `RealNG-<version>.exe --cache-dir "D:\RealNG cache"`). It is used from the next start
 and remembered; `default` goes back. Move the old cache folder there first to keep what is already downloaded.
 
 **Deleting the whole map cache:** start the app once with `--clear-cache`. Its folders are moved aside at once and
@@ -651,7 +651,7 @@ their lettering uses the bundled DejaVu Sans Bold font on every platform.
 2. Copy (or sync) `mod/beamng_earth/` to
    `<BeamNG user folder>/current/mods/unpacked/beamng_earth/`.
 3. Start the server: `python3 server/earthd.py`
-4. Start BeamNG.drive and load the **BeamNG.Earth** level. The mod connects to the server and
+4. Start BeamNG.drive and load the **RealNG** level. The mod connects to the server and
    streams the world; the status bar at the top shows where you are and the loading, **M** opens the
    world map (search, teleport, GPS routes, Autodrive).
 
@@ -660,7 +660,7 @@ docstring; for the .exe run `tools/build_bootloader.py` first: a bootloader buil
 false positives); GitHub Actions (`.github/workflows/release.yml`) builds both and publishes the release `v<VERSION>`
 whenever `main` gets a `VERSION` without one. Release zip of the source: `python3 tools/package.py`.
 
-BeamNG.Earth can follow any of the 13 official BeamNG.drive interface languages. Each language's catalog covers all 1,210 shared keys of the in-game interface and the launcher; anything missing falls back to English. The launcher follows the system language (`--language pl-PL` or `BNE_LANGUAGE=pl-PL` chooses another). The Add-ons page is still in English. [Localization guide](docs/LOCALIZATION.md)
+RealNG can follow any of the 13 official BeamNG.drive interface languages. Each language's catalog covers all 1,210 shared keys of the in-game interface and the launcher; anything missing falls back to English. The launcher follows the system language (`--language pl-PL` or `BNE_LANGUAGE=pl-PL` chooses another). The Add-ons page is still in English. [Localization guide](docs/LOCALIZATION.md)
 
 Tests: `cd server && python3 -m unittest discover -s tests -t tests` and
 `cd mod/tests && for f in test_*.lua; do luajit $f; done` (no luajit: `pip install lupa`, then
@@ -671,21 +671,21 @@ For native thread-crash diagnostics without starting the game, see
 
 ## Multiplayer (BeamMP)
 
-BeamNG.Earth runs on [BeamMP](https://beammp.com/) servers (in testing): drive the real world together.
+RealNG runs on [BeamMP](https://beammp.com/) servers (in testing): drive the real world together.
 
-> **Support for BeamNG.Earth on BeamMP comes from us, not from BeamMP.** For questions or help with joining or hosting
-> a BeamNG.Earth server, join the TGForever Discord: **[discord.gg/tgf](https://discord.gg/tgf)**. BeamNG.Earth
+> **Support for RealNG on BeamMP comes from us, not from BeamMP.** For questions or help with joining or hosting
+> a RealNG server, join the TGForever Discord: **[discord.gg/tgf](https://discord.gg/tgf)**. RealNG
 > isn't like a normal BeamNG mod: it needs its own app running next to the game. If something isn't working, it's
-> almost certainly a BeamNG.Earth problem, not a BeamMP one, so please **don't contact the BeamMP team or open BeamMP
-> support tickets** when you run into trouble getting BeamNG.Earth to work with BeamMP.
+> almost certainly a RealNG problem, not a BeamMP one, so please **don't contact the BeamMP team or open BeamMP
+> support tickets** when you run into trouble getting RealNG to work with BeamMP.
 >
-> **BeamNG.Earth servers are hidden from players who don't run BeamNG.Earth.** BeamMP can't install BeamNG.Earth for
+> **RealNG servers are hidden from players who don't run RealNG.** BeamMP can't install RealNG for
 > a player who joins, because it needs its own app (a launcher and a world server that builds the world on each
-> player's computer). So BeamMP's own server list never shows these servers. Players with the BeamNG.Earth app find
-> them in the BeamNG.Earth category of BeamMP's server browser, or join by Direct Connect.
+> player's computer). So BeamMP's own server list never shows these servers. Players with the RealNG app find
+> them in the RealNG category of BeamMP's server browser, or join by Direct Connect.
 
 **Joining a server**
-1. Start the BeamNG.Earth app (the same version as the server's). It starts BeamMP with the game: the official BeamMP
+1. Start the RealNG app (the same version as the server's). It starts BeamMP with the game: the official BeamMP
    launcher, unchanged (BeamMP's code is AGPL-3.0, [github.com/BeamMP](https://github.com/BeamMP)). If BeamMP isn't
    installed, the app asks once: **Yes / No / Don't ask again / Have it already** (the last one asks where your
    launcher is: Enter opens your system's file window, or type or paste the path; `--beammp-launcher PATH` sets it
@@ -697,17 +697,17 @@ BeamNG.Earth runs on [BeamMP](https://beammp.com/) servers (in testing): drive t
      SteamOS has podman; about a minute on a Steam Deck). A launcher you built yourself is used when found
      (a `BeamMP-Launcher` folder in your home folder or one folder down, e.g. `~/Games/BeamMP-Launcher`, or
      `~/.local/share`; or answer "Have it already", or set `BEAMMP_LAUNCHER`).
-   - The setting **Start BeamMP with BeamNG.Earth** (Pause menu > BeamNG.Earth > Multiplayer) turns this off or
+   - The setting **Start BeamMP with RealNG** (Pause menu > RealNG > Multiplayer) turns this off or
      back on; `--no-beammp` starts the game without BeamMP once. If BeamMP is not ready within 30 seconds the app
      stops it and carries on in single player (`--beammp-wait SECONDS` waits longer, up to 600).
 2. In the game: main menu > More > BeamMP, log in (an account or a guest).
-3. Pick the **BeamNG.Earth** category in BeamMP's server browser: the servers running BeamNG.Earth (search,
-   filters, favorites and details as for the other servers), the official server at the top. They are listed only there, for players who have BeamNG.Earth. A private server: Direct Connect with its address (the
-   [TGForever Discord server](https://discord.gg/tgf) has some). Every player needs the BeamNG.Earth app running: each builds the
+3. Pick the **RealNG** category in BeamMP's server browser: the servers running RealNG (search,
+   filters, favorites and details as for the other servers), the official server at the top. They are listed only there, for players who have RealNG. A private server: Direct Connect with its address (the
+   [TGForever Discord server](https://discord.gg/tgf) has some). Every player needs the RealNG app running: each builds the
    world on their own computer.
    (Starting the BeamMP launcher yourself first still works: the app then starts just the world server.)
 
-Leaving a server turns BeamNG.Earth back on (joining one switches your other mods off).
+Leaving a server turns RealNG back on (joining one switches your other mods off).
 
 You are sent to where the others are. Cars show in the right place in everyone's world; other players show on the
 world map (**M**) as green arrows; players far away (another country) are hidden until you meet. A far player's car
@@ -721,17 +721,17 @@ server keeps what its players build of the slowest part of the world, the road l
 (compressed, a few hundred KB each), and sends it to every player who comes there later, this session or the next. A
 player near the others gets much of it from the server instead of building it, which is quickest on slower
 computers. It all goes through the BeamMP connection itself, nothing to set up or forward, and only between players
-running the same BeamNG.Earth version with the same settings. A server can also hold baked packs of whole areas (put
+running the same RealNG version with the same settings. A server can also hold baked packs of whole areas (put
 `.bnge` files in `Resources/Server/BeamNGEarth/bake/`), and the machine running the server can build ahead of
 the players itself (the share helper, below).
 
-**Hosting a server:** download `BeamNG.Earth-BeamMP-Server-<version>.zip` from the
-[Releases](https://github.com/TecnaGamer/BeamNG.Earth/releases) page and follow the guide inside
-(`BeamNG.Earth-README.md`). In short: unzip it into a BeamMP server's folder, set
+**Hosting a server:** download `RealNG-BeamMP-Server-<version>.zip` from the
+[Releases](https://github.com/HackSucks/RealNG/releases) page and follow the guide inside
+(`RealNG-README.md`). In short: unzip it into a BeamMP server's folder, set
 `Map = "/levels/beamng_earth/info.json"` in `ServerConfig.toml`, forward the server's port (TCP and UDP) for players
-over the internet, and start it (its log shows `[BeamNG.Earth] plugin loaded`). Which list it is on:
-`Private = false` with your AuthKey puts it on the BeamNG.Earth list (the in-game category) and the plugin keeps it off
-BeamMP's own public list, so players without BeamNG.Earth never see it; `Private = true`, or no AuthKey: on no list,
+over the internet, and start it (its log shows `[RealNG] plugin loaded`). Which list it is on:
+`Private = false` with your AuthKey puts it on the RealNG list (the in-game category) and the plugin keeps it off
+BeamMP's own public list, so players without RealNG never see it; `Private = true`, or no AuthKey: on no list,
 players use Direct Connect. The plugin lists the server once a minute with `curl` (Linux, and Windows 10 and later).
 Update the server zip with every release: it carries the mod the server sends to players. The server's time and weather for everyone
 (`G.TIME`: real or a fixed / running time such as `'20:30'`; `G.WEATHER`: real, real-host (everyone gets the weather
@@ -747,9 +747,9 @@ its environment (`BEAMMP_AUTH_KEY`, `BEAMMP_NAME`, `BNGE_WEATHER`, ...; see "Doc
 The server keeps its players' shared world building in `Resources/Server/BeamNGEarth/store` (up to `G.SHARE_STORE_MB`,
 2 GB by default; the pieces used longest ago go first) and sends at most `G.SHARE_OUT_KBPS` (1 MB/s) of it, both near
 the top of `main.lua`. **Share helper** (in testing): to let the server's machine build ahead of its players, run
-BeamNG.Earth's world server next to it, from the source:
+RealNG's world server next to it, from the source:
 `python3 server/sharehelper.py --share-dir <BeamMP server>/Resources/Server/BeamNGEarth --cache <a folder for its map
-data> --procs 4`. It needs the same BeamNG.Earth version as the players and a few GB of disk for each area.
+data> --procs 4`. It needs the same RealNG version as the players and a few GB of disk for each area.
 
 ## Usage statistics (telemetry)
 
@@ -767,8 +767,8 @@ The public numbers (players online, peaks, history, countries with at least 5 pl
 
 **Nothing is sent until you choose.** The welcome screen asks first, with a main switch and two parts (performance
 data, network load); how the boxes start depends on your computer's time zone (nothing ticked in the EU and some
-other places). Change it any time in BeamNG.Earth's settings page, Interface (from the next report on), or set the
-environment variable `BNE_TELEMETRY=off` before starting BeamNG.Earth. Reports are never sent in offline mode
+other places). Change it any time in RealNG's settings page, Interface (from the next report on), or set the
+environment variable `BNE_TELEMETRY=off` before starting RealNG. Reports are never sent in offline mode
 (`--offline`). Every field, why we want it and what happens to it: [TELEMETRY.md](TELEMETRY.md).
 
 ## Sending a report to the developers
@@ -781,7 +781,7 @@ would be sent, with the files to read, and nothing is sent until you click **Sen
 - the location: exact, or rounded to about 1 km with a box (the map ids, street names and the roads and buildings near
   the spot are then left out too; the screenshot can still show where you are);
 - the view: camera, heading, the point and object under the screen's centre, the car's position and speed;
-- game and PC: game and mod versions, graphics settings, CPU / GPU / memory, BeamNG.Earth's settings, the names of
+- game and PC: game and mod versions, graphics settings, CPU / GPU / memory, RealNG's settings, the names of
   enabled mods, the last 60 s of frame times, weather and time of day;
 - the world server's state: its version and settings (`BNE_*` / `BNGE_*` overrides; secret ones only as "set"),
   memory, loading backlog, the data sources and the map features at the spot;
@@ -789,7 +789,7 @@ would be sent, with the files to read, and nothing is sent until you click **Sen
   minutes.
 
 User names, home folders, e-mail and IP addresses are removed from all of it, also from the copy kept on your
-computer. Reports are sent **privately** to the BeamNG.Earth developers (the project's own server,
+computer. Reports are sent **privately** to the RealNG developers (the project's own server,
 `earth.tgforever.net`) and are **not published**; they are kept 90 days. A random install id (no name or account)
 goes with each report so reports from one computer can be told apart. Sending is your choice each time, so it works
 with the usage statistics off too. The send runs in the background, is retried, and a report not sent yet goes at the
@@ -801,11 +801,11 @@ The repository contains only code; all map data is downloaded at runtime and cac
 - Imagery: state and national orthophoto services where they are open (Maryland, a dozen more US
   states, Switzerland, France, Portugal, Spain, the Netherlands, Germany's states, Poland (GUGiK), Japan, parts of Australia and
   Canada, and more), USDA NAIP and USGS The National Map (public domain; "Map services and data available from U.S. Geological Survey, National Geospatial Program") in the US, and
-  Sentinel-2 everywhere: BeamNG.Earth's own tiles of ESA WorldCover's 2021 Sentinel-2 composite ("Contains modified
+  Sentinel-2 everywhere: RealNG's own tiles of ESA WorldCover's 2021 Sentinel-2 composite ("Contains modified
   Copernicus Sentinel data 2021 (ESA WorldCover Sentinel-2 composite, CC BY 4.0)") and, at sea and as the fallback,
   Sentinel-2 cloudless 2016 by EOX IT Services GmbH (https://cloudless.eox.at, contains modified Copernicus Sentinel
   data 2016 & 2017, CC BY 4.0). EOX's 2023 release (CC BY-NC-SA 4.0, non-commercial) is no longer used.
-- Elevation: Mapterhorn (https://mapterhorn.com/attribution; zooms 0-12 served from BeamNG.Earth's own tile host,
+- Elevation: Mapterhorn (https://mapterhorn.com/attribution; zooms 0-12 served from RealNG's own tile host,
   repacked from Mapterhorn's archive as Mapterhorn allows), AWS Terrain Tiles / Mapzen; the polar caps from
   85 deg on: Copernicus DEM GLO-30 (produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus
   Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA).

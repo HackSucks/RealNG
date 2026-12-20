@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build dist/BeamNG.Earth-<VERSION>.zip, the download for players.
+"""Build dist/RealNG-<VERSION>.zip, the download for players.
 
     python3 tools/package.py [--out DIR] [--beammp]
 
-The zip has one top folder, BeamNG.Earth-<VERSION>/, with the mod, the server (no tests, no
+The zip has one top folder, RealNG-<VERSION>/, with the mod, the server (no tests, no
 __pycache__), the installer and launchers, and the player docs. The version is the VERSION file.
 
---beammp also builds dist/BeamNG.Earth-BeamMP-Server-<VERSION>.zip: unzipped into a BeamMP server's folder it adds
+--beammp also builds dist/RealNG-BeamMP-Server-<VERSION>.zip: unzipped into a BeamMP server's folder it adds
 Resources/Client/beamng_earth.zip (the mod, sent to every player who joins), Resources/Server/BeamNGEarth (the
 plugin, beammp/Server) and the server's README (beammp/README.md).
 """
@@ -134,12 +134,12 @@ def beammp_zip(out_dir, ver):
             z.writestr(info, f"return {ver!r}\n")
     finally:
         shutil.rmtree(made, ignore_errors=True)
-    path = os.path.join(out_dir, f"BeamNG.Earth-BeamMP-Server-{ver}.zip")
+    path = os.path.join(out_dir, f"RealNG-BeamMP-Server-{ver}.zip")
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.writestr("Resources/Client/beamng_earth.zip", mod.getvalue(), zipfile.ZIP_STORED)
         for rel in tree_files("beammp/Server"):
             z.write(os.path.join(ROOT, "beammp/Server", rel), f"Resources/Server/{rel}")
-        z.write(os.path.join(ROOT, "beammp/README.md"), "BeamNG.Earth-README.md")
+        z.write(os.path.join(ROOT, "beammp/README.md"), "RealNG-README.md")
         z.write(os.path.join(ROOT, "LICENSE"), "LICENSE-Earth.txt")
         z.write(os.path.join(ROOT, "CREDITS.md"), "CREDITS-Earth.md")
     print(f"{path}: {os.path.getsize(path) / 1e6:.1f} MB")
@@ -151,7 +151,7 @@ def main():
     ap.add_argument("--beammp", action="store_true", help="also the BeamMP server's drop-in zip")
     args = ap.parse_args()
     ver = version()
-    top = f"BeamNG.Earth-{ver}"
+    top = f"RealNG-{ver}"
     os.makedirs(args.out, exist_ok=True)
     path = os.path.join(args.out, top + ".zip")
     files = collect()

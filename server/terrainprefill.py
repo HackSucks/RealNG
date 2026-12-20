@@ -330,7 +330,7 @@ class Sources:
                     if os.path.basename(dirpath).lower() in off:
                         continue            # (off in the mod manager: not mounted)
                     if os.path.isdir(os.path.join(root, *OUR_CODE.split("/"))):
-                        continue            # (a copy of BeamNG.Earth under another name)
+                        continue            # (a copy of RealNG under another name)
                     for sub, _, files in os.walk(root, onerror=walk_error):
                         for name in files:
                             vfs = os.path.relpath(os.path.join(sub, name), root).replace(os.sep, "/").lower()
@@ -349,7 +349,7 @@ class Sources:
                         unknown = True
                         continue
                     if any(n.startswith(OUR_CODE.lower()) for n in names):
-                        continue    # (a copy of BeamNG.Earth: a BeamMP server's download of it, a renamed zip)
+                        continue    # (a copy of RealNG: a BeamMP server's download of it, a renamed zip)
                     found.update(n for n in names if n.startswith(self.OVERLAY_PREFIXES))
             self._overlay, self._overlay_unknown = found, unknown
         return self._overlay

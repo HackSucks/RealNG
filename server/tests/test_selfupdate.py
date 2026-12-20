@@ -14,16 +14,16 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import selfupdate  # noqa: E402
 
-DATA = b"new BeamNG.Earth build" * 1000
+DATA = b"new RealNG build" * 1000
 ELF = b"\x7fELF"
 DIGEST = hashlib.sha256(DATA).hexdigest()
-URL = selfupdate.ASSET_PREFIX + "v9.9.9-beta/BeamNG.Earth-9.9.9-beta.exe"
+URL = selfupdate.ASSET_PREFIX + "v9.9.9-beta/RealNG-9.9.9-beta.exe"
 
 
-def release(digest=DIGEST, url=URL, name="BeamNG.Earth-9.9.9-beta.exe"):
+def release(digest=DIGEST, url=URL, name="RealNG-9.9.9-beta.exe"):
     return {"tag_name": "v9.9.9-beta", "assets": [
-        {"name": "BeamNG.Earth-9.9.9-beta-x86_64.AppImage", "size": 5,
-         "browser_download_url": selfupdate.ASSET_PREFIX + "v9.9.9-beta/BeamNG.Earth-9.9.9-beta-x86_64.AppImage",
+        {"name": "RealNG-9.9.9-beta-x86_64.AppImage", "size": 5,
+         "browser_download_url": selfupdate.ASSET_PREFIX + "v9.9.9-beta/RealNG-9.9.9-beta-x86_64.AppImage",
          "digest": "sha256:" + "0" * 64},
         {"name": name, "size": len(DATA), "browser_download_url": url, "digest": "sha256:" + digest}]}
 
@@ -64,7 +64,7 @@ def opener(rel, body=DATA):
 class PickTest(unittest.TestCase):
     def test_platform_asset_with_digest(self):
         v, name, url, size, digest = selfupdate.pick(release(), ".exe")
-        self.assertEqual((v, name, digest), ("9.9.9-beta", "BeamNG.Earth-9.9.9-beta.exe", DIGEST))
+        self.assertEqual((v, name, digest), ("9.9.9-beta", "RealNG-9.9.9-beta.exe", DIGEST))
 
     def test_foreign_or_unchecked_assets_refused(self):
         self.assertIsNone(selfupdate.pick(release(url="https://example.com/x.exe"), ".exe"))
@@ -90,7 +90,7 @@ class DownloadTest(unittest.TestCase):
             q.start()
             self.addCleanup(q.stop)
             os.environ.pop(k, None)
-        self.me = os.path.join(self.dir, "BeamNG.Earth-1.5.5-beta.exe")
+        self.me = os.path.join(self.dir, "RealNG-1.5.5-beta.exe")
         open(self.me, "wb").close()
 
     def test_downloads_checks_and_hands_over(self):
@@ -99,7 +99,7 @@ class DownloadTest(unittest.TestCase):
         self.assertEqual(version, "9.9.9-beta")
         with open(path, "rb") as f:
             self.assertEqual(f.read(), DATA)
-        self.assertEqual(selfupdate._downloaded(self.dir), ["BeamNG.Earth-9.9.9-beta.exe"],
+        self.assertEqual(selfupdate._downloaded(self.dir), ["RealNG-9.9.9-beta.exe"],
                          "noted as the updater's own download (prune_old may delete it later, GitHub #900)")
         self.assertEqual(selfupdate.staged("1.5.5-beta", self.me), path, "the old copy hands over")
         self.assertIsNone(selfupdate.staged("9.9.9-beta", path), "the new copy runs itself")
@@ -115,7 +115,7 @@ class DownloadTest(unittest.TestCase):
         self.assertIsNone(selfupdate.staged("1.5.5-beta", self.me))
 
     def appimage_release(self):
-        name = "BeamNG.Earth-9.9.9-beta-x86_64.AppImage"
+        name = "RealNG-9.9.9-beta-x86_64.AppImage"
         rel = release(url=selfupdate.ASSET_PREFIX + "v9.9.9-beta/" + name, name=name)
         rel["assets"] = rel["assets"][1:]        # (the fixture's placeholder AppImage entry: this one instead)
         return rel
@@ -123,7 +123,7 @@ class DownloadTest(unittest.TestCase):
     @unittest.skipUnless(sys.platform.startswith("linux"), "the AppImage's in-place update: Linux only (POSIX file modes, owners, dir fds)")
     def test_a_renamed_appimage_is_replaced_in_place(self):
         # (an AppImage manager renamed the file: the player keeps their own name and gets no second file)
-        for fname in ("BeamNG.Earth-1.5.5-beta-x86_64.appimage", "BeamNG.Earth", "gear_lever_name.AppImage"):
+        for fname in ("RealNG-1.5.5-beta-x86_64.appimage", "RealNG", "gear_lever_name.AppImage"):
             me = os.path.join(self.adir, fname)
             with open(me, "wb") as f:
                 f.write(ELF + b"old")
@@ -144,7 +144,7 @@ class DownloadTest(unittest.TestCase):
             os.remove(me)
         self.assertEqual(os.listdir(self.adir), [], "no second file, no .part, no notes beside it")
         self.assertEqual(os.listdir(self.meta), [])
-        self.assertIsNone(selfupdate.asset_suffix("/a/BeamNG.Earth.tar.gz", {}))
+        self.assertIsNone(selfupdate.asset_suffix("/a/RealNG.tar.gz", {}))
 
     def test_appimage_bad_checksum_leaves_the_old_file(self):
         me = os.path.join(self.adir, "B.AppImage")
@@ -193,7 +193,7 @@ class DownloadTest(unittest.TestCase):
             self.assertEqual(os.path.dirname(note), self.meta)
             self.assertTrue(os.path.isfile(note))
             self.assertNotIn(selfupdate.STAGED, os.listdir(self.dir))
-            other = os.path.join(self.adir, "BeamNG.Earth-1.5.5-beta.exe")
+            other = os.path.join(self.adir, "RealNG-1.5.5-beta.exe")
             Path(other).write_bytes(b"x")
             self.assertNotEqual(self.key(other), note, "two files do not share a note")
             self.assertIsNone(selfupdate.staged("1.5.5-beta", other))
@@ -201,12 +201,12 @@ class DownloadTest(unittest.TestCase):
 
     def test_old_notes_beside_the_file_move_once(self):
         with mock.patch.object(selfupdate, "IS_WIN", False):
-            Path(self.dir, "BeamNG.Earth-9.9.9-beta.exe").write_bytes(DATA)
+            Path(self.dir, "RealNG-9.9.9-beta.exe").write_bytes(DATA)
             old = Path(self.dir, selfupdate.STAGED)
-            old.write_text(json.dumps({"version": "9.9.9-beta", "path": "BeamNG.Earth-9.9.9-beta.exe", "sha256": DIGEST}))
+            old.write_text(json.dumps({"version": "9.9.9-beta", "path": "RealNG-9.9.9-beta.exe", "sha256": DIGEST}))
             Path(self.dir, selfupdate.BLOCKED).write_text(json.dumps({"version": "9.0.0", "by": "x"}))
             Path(self.dir, selfupdate.STAGED + ".tmp").write_text("{")
-            self.assertEqual(selfupdate.staged("1.5.5-beta", self.me), os.path.join(self.dir, "BeamNG.Earth-9.9.9-beta.exe"))
+            self.assertEqual(selfupdate.staged("1.5.5-beta", self.me), os.path.join(self.dir, "RealNG-9.9.9-beta.exe"))
             self.assertEqual(selfupdate.blocked(self.me), {"version": "9.0.0", "by": "x"})
             self.assertFalse(old.exists())
             self.assertFalse(Path(self.dir, selfupdate.BLOCKED).exists())
@@ -245,7 +245,7 @@ class DownloadTest(unittest.TestCase):
     def test_windows_notes_stay_beside_each_install(self):
         with mock.patch.object(selfupdate, "IS_WIN", True):
             other_dir = tempfile.mkdtemp()
-            other = os.path.join(other_dir, "BeamNG.Earth-1.5.5-beta.exe")
+            other = os.path.join(other_dir, "RealNG-1.5.5-beta.exe")
             Path(other).write_bytes(b"x")
             with mock.patch.object(selfupdate, "_open", opener(release())):
                 _v, path = selfupdate.download(FakeNet(), "1.5.5-beta", self.me)
@@ -310,7 +310,7 @@ class DownloadTest(unittest.TestCase):
         os.replace(Path(self.adir, "x").write_bytes(ELF + b"other") and Path(self.adir, "x"), real)   # another file now
         with self.assertRaises(selfupdate.UpdateError) as c:
             selfupdate.verified_appimage(env)
-        self.assertIn("start BeamNG.Earth again", str(c.exception))
+        self.assertIn("start RealNG again", str(c.exception))
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "the AppImage's in-place update: Linux only (POSIX file modes, owners, dir fds)")
     def test_a_shared_folder_is_not_updated_unattended(self):
@@ -424,11 +424,11 @@ class DownloadTest(unittest.TestCase):
 
     def test_not_packaged_messages_name_the_path(self):
         env = {}
-        m = selfupdate.not_packaged_message("/tmp/.mount_BeamNGabc/usr/bin/BeamNG.Earth", env)
-        self.assertIn("/tmp/.mount_BeamNGabc/usr/bin/BeamNG.Earth", m)
+        m = selfupdate.not_packaged_message("/tmp/.mount_BeamNGabc/usr/bin/RealNG", env)
+        self.assertIn("/tmp/.mount_BeamNGabc/usr/bin/RealNG", m)
         self.assertIn("own AppImage", m)
         self.assertIn("extracted", selfupdate.not_packaged_message("/h/squashfs-root/AppRun", env))
-        self.assertIn("Host", selfupdate.not_packaged_message("/h/BeamNG.Earth-Host", env))
+        self.assertIn("Host", selfupdate.not_packaged_message("/h/RealNG-Host", env))
         self.assertIn("/h/foo/start.bin", selfupdate.not_packaged_message("/h/foo/start.bin", env))
         with mock.patch("selfupdate.packaged_path", return_value="/h/squashfs-root/AppRun"):
             with self.assertRaises(selfupdate.UpdateError) as c:
@@ -437,7 +437,7 @@ class DownloadTest(unittest.TestCase):
 
     def test_app_path_survives_a_stripped_environment(self):
         """The mount's binary is what sys.executable is: the AppImage's path comes from BNE_APP_PATH / ARGV0."""
-        mount = "/tmp/.mount_BeamNGx/usr/bin/BeamNG.Earth"
+        mount = "/tmp/.mount_BeamNGx/usr/bin/RealNG"
         self.assertEqual(selfupdate.packaged_path({"BNE_APP_PATH": "/d/B"}, True, mount), "/d/B")
         self.assertEqual(selfupdate.asset_suffix("/d/B", {"BNE_APP_PATH": "/d/B"}), ".AppImage")
         me = os.path.join(self.dir, "B")
@@ -453,7 +453,7 @@ class DownloadTest(unittest.TestCase):
         with mock.patch.object(selfupdate, "_open", opener(release(), body=b"tampered")):
             with self.assertRaises(selfupdate.UpdateError):
                 selfupdate.download(FakeNet(), "1.5.5-beta", self.me)
-        self.assertEqual(sorted(os.listdir(self.dir)), ["BeamNG.Earth-1.5.5-beta.exe"], "nothing left behind")
+        self.assertEqual(sorted(os.listdir(self.dir)), ["RealNG-1.5.5-beta.exe"], "nothing left behind")
         self.assertIsNone(selfupdate.staged("1.5.5-beta", self.me))
 
     def test_up_to_date_and_source(self):
@@ -503,34 +503,34 @@ class PruneTest(unittest.TestCase):
         return sorted(n for n in os.listdir(self.dir) if n not in (selfupdate.KEEP, selfupdate.DOWNLOADED))
 
     def test_keeps_the_previous_and_the_oldest_while_no_shortcut_is_known(self):
-        self.files("BeamNG.Earth-1.8.0-beta.exe", "BeamNG.Earth-1.8.1-beta.exe", "BeamNG.Earth-1.8.1-beta.dev.3.exe",
-                   "BeamNG.Earth-1.8.2-beta.exe", "BeamNG.Earth-1.9.0-beta.exe", "BeamNG.Earth-1.8.0-beta.zip",
-                   "notes.txt", "BeamNG.Earth-1.8.0-beta-x86_64.AppImage")
-        me = os.path.join(self.dir, "BeamNG.Earth-1.8.2-beta.exe")
+        self.files("RealNG-1.8.0-beta.exe", "RealNG-1.8.1-beta.exe", "RealNG-1.8.1-beta.dev.3.exe",
+                   "RealNG-1.8.2-beta.exe", "RealNG-1.9.0-beta.exe", "RealNG-1.8.0-beta.zip",
+                   "notes.txt", "RealNG-1.8.0-beta-x86_64.AppImage")
+        me = os.path.join(self.dir, "RealNG-1.8.2-beta.exe")
         gone = selfupdate.prune_old("1.8.2-beta", me)
-        self.assertEqual(sorted(gone), ["BeamNG.Earth-1.8.1-beta.exe"], "(beta.dev.3 is after beta: the previous)")
-        self.assertEqual(self.left(), ["BeamNG.Earth-1.8.0-beta-x86_64.AppImage", "BeamNG.Earth-1.8.0-beta.exe",
-                                       "BeamNG.Earth-1.8.0-beta.zip", "BeamNG.Earth-1.8.1-beta.dev.3.exe",
-                                       "BeamNG.Earth-1.8.2-beta.exe", "BeamNG.Earth-1.9.0-beta.exe", "notes.txt"],
+        self.assertEqual(sorted(gone), ["RealNG-1.8.1-beta.exe"], "(beta.dev.3 is after beta: the previous)")
+        self.assertEqual(self.left(), ["RealNG-1.8.0-beta-x86_64.AppImage", "RealNG-1.8.0-beta.exe",
+                                       "RealNG-1.8.0-beta.zip", "RealNG-1.8.1-beta.dev.3.exe",
+                                       "RealNG-1.8.2-beta.exe", "RealNG-1.9.0-beta.exe", "notes.txt"],
                          "this copy, a newer one, other kinds of file and the AppImage are left alone")
 
     def test_the_hand_over_source_is_kept_and_the_oldest_then_goes(self):
-        self.files("BeamNG.Earth-1.7.0.exe", "BeamNG.Earth-1.7.4.exe", "BeamNG.Earth-1.8.0-beta.exe",
-                   "BeamNG.Earth-1.8.1-beta.exe", "BeamNG.Earth-1.8.2-beta.exe")
-        me = os.path.join(self.dir, "BeamNG.Earth-1.8.2-beta.exe")
-        selfupdate.note_started_from(os.path.join(self.dir, "BeamNG.Earth-1.7.4.exe"), me)
-        selfupdate.note_started_from(os.path.join(self.dir, "BeamNG.Earth-1.7.4.exe"), me)
-        selfupdate.note_started_from(os.path.join(tempfile.gettempdir(), "BeamNG.Earth-1.0.0.exe"), me)
+        self.files("RealNG-1.7.0.exe", "RealNG-1.7.4.exe", "RealNG-1.8.0-beta.exe",
+                   "RealNG-1.8.1-beta.exe", "RealNG-1.8.2-beta.exe")
+        me = os.path.join(self.dir, "RealNG-1.8.2-beta.exe")
+        selfupdate.note_started_from(os.path.join(self.dir, "RealNG-1.7.4.exe"), me)
+        selfupdate.note_started_from(os.path.join(self.dir, "RealNG-1.7.4.exe"), me)
+        selfupdate.note_started_from(os.path.join(tempfile.gettempdir(), "RealNG-1.0.0.exe"), me)
         self.assertEqual(json.loads(Path(self.dir, selfupdate.KEEP).read_text())["started_from"],
-                         ["BeamNG.Earth-1.7.4.exe"], "noted once, only from this folder")
+                         ["RealNG-1.7.4.exe"], "noted once, only from this folder")
         gone = selfupdate.prune_old("1.8.2-beta", me)
-        self.assertEqual(sorted(gone), ["BeamNG.Earth-1.7.0.exe", "BeamNG.Earth-1.8.0-beta.exe"])
-        self.assertIn("BeamNG.Earth-1.7.4.exe", self.left(), "the shortcut's copy kept")
-        self.assertIn("BeamNG.Earth-1.8.1-beta.exe", self.left(), "the previous version kept")
+        self.assertEqual(sorted(gone), ["RealNG-1.7.0.exe", "RealNG-1.8.0-beta.exe"])
+        self.assertIn("RealNG-1.7.4.exe", self.left(), "the shortcut's copy kept")
+        self.assertIn("RealNG-1.8.1-beta.exe", self.left(), "the previous version kept")
 
     def test_nothing_for_a_source_copy_or_a_single_old_copy(self):
-        self.files("BeamNG.Earth-1.8.1-beta.exe", "BeamNG.Earth-1.8.2-beta.exe")
-        me = os.path.join(self.dir, "BeamNG.Earth-1.8.2-beta.exe")
+        self.files("RealNG-1.8.1-beta.exe", "RealNG-1.8.2-beta.exe")
+        me = os.path.join(self.dir, "RealNG-1.8.2-beta.exe")
         self.assertEqual(selfupdate.prune_old("1.8.2-beta", me), [])
         self.assertEqual(selfupdate.prune_old("1.8.2-beta", os.path.join(self.dir, "start.py")), [])
         self.assertEqual(selfupdate.prune_old("not a version", me), [])
@@ -539,28 +539,38 @@ class PruneTest(unittest.TestCase):
     def test_only_the_updaters_own_downloads_go(self):
         """A copy the player downloaded by hand (a shortcut may point at it before any hand-over noted it), and every
         copy from before the downloaded list existed, stays, even on the first run after an update."""
-        self.files("BeamNG.Earth-1.7.0.exe", "BeamNG.Earth-1.7.4.exe", fetched=False)
-        self.files("BeamNG.Earth-1.8.0-beta.exe", "BeamNG.Earth-1.8.1-beta.exe", "BeamNG.Earth-1.8.2-beta.exe")
-        me = os.path.join(self.dir, "BeamNG.Earth-1.8.2-beta.exe")
+        self.files("RealNG-1.7.0.exe", "RealNG-1.7.4.exe", fetched=False)
+        self.files("RealNG-1.8.0-beta.exe", "RealNG-1.8.1-beta.exe", "RealNG-1.8.2-beta.exe")
+        me = os.path.join(self.dir, "RealNG-1.8.2-beta.exe")
         gone = selfupdate.prune_old("1.8.2-beta", me)
         self.assertEqual(gone, [], "of the two fetched older copies, the previous and the oldest are both kept")
-        self.files("BeamNG.Earth-1.7.9-beta.exe")
+        self.files("RealNG-1.7.9-beta.exe")
         gone = selfupdate.prune_old("1.8.2-beta", me)
-        self.assertEqual(gone, ["BeamNG.Earth-1.8.0-beta.exe"])
-        self.assertIn("BeamNG.Earth-1.7.0.exe", self.left(), "a hand-downloaded copy is never touched")
-        self.assertIn("BeamNG.Earth-1.7.4.exe", self.left())
+        self.assertEqual(gone, ["RealNG-1.8.0-beta.exe"])
+        self.assertIn("RealNG-1.7.0.exe", self.left(), "a hand-downloaded copy is never touched")
+        self.assertIn("RealNG-1.7.4.exe", self.left())
 
     def test_nothing_without_the_downloaded_list(self):
-        self.files("BeamNG.Earth-1.8.0.exe", "BeamNG.Earth-1.8.1.exe", "BeamNG.Earth-1.8.2.exe",
-                   "BeamNG.Earth-1.8.3.exe", fetched=False)
-        me = os.path.join(self.dir, "BeamNG.Earth-1.8.3.exe")
+        self.files("RealNG-1.8.0.exe", "RealNG-1.8.1.exe", "RealNG-1.8.2.exe",
+                   "RealNG-1.8.3.exe", fetched=False)
+        me = os.path.join(self.dir, "RealNG-1.8.3.exe")
         self.assertEqual(selfupdate.prune_old("1.8.3", me), [])
         self.assertEqual(len(self.left()), 4)
 
     def test_a_locked_copy_is_not_reported(self):
-        self.files("BeamNG.Earth-1.8.0.exe", "BeamNG.Earth-1.8.1.exe", "BeamNG.Earth-1.8.2.exe", "BeamNG.Earth-1.8.3.exe")
-        me = os.path.join(self.dir, "BeamNG.Earth-1.8.3.exe")
+        self.files("RealNG-1.8.0.exe", "RealNG-1.8.1.exe", "RealNG-1.8.2.exe", "RealNG-1.8.3.exe")
+        me = os.path.join(self.dir, "RealNG-1.8.3.exe")
         self.assertEqual(selfupdate.prune_old("1.8.3", me, remove=lambda p: None), [])
+
+    def test_legacy_beamng_earth_copies_are_pruned(self):
+        """Older copies left beside a RealNG install keep their upstream filenames; pruning must still find them."""
+        self.files("BeamNG.Earth-1.7.0.exe", "BeamNG.Earth-1.7.4.exe", "BeamNG.Earth-1.8.0-beta.exe",
+                   "BeamNG.Earth-1.8.1-beta.exe", "RealNG-1.8.2-beta.exe")
+        me = os.path.join(self.dir, "RealNG-1.8.2-beta.exe")
+        gone = selfupdate.prune_old("1.8.2-beta", me)
+        self.assertEqual(sorted(gone), ["BeamNG.Earth-1.7.4.exe", "BeamNG.Earth-1.8.0-beta.exe"])
+        self.assertIn("BeamNG.Earth-1.7.0.exe", self.left(), "the oldest legacy copy is kept")
+        self.assertIn("BeamNG.Earth-1.8.1-beta.exe", self.left(), "the previous legacy copy is kept")
 
 
 class UpdateNowTest(unittest.TestCase):
@@ -600,8 +610,8 @@ class UpdateNowTest(unittest.TestCase):
 
     def test_the_shown_version_is_pinned_and_every_status_names_it(self):
         c, run = self.connection()
-        with mock.patch.object(selfupdate, "download", return_value=("9.9.9-beta", "/x/BeamNG.Earth-9.9.9-beta.exe")) \
-                as download, mock.patch.object(selfupdate, "packaged_path", return_value="/x/BeamNG.Earth-1.0.0.exe"):
+        with mock.patch.object(selfupdate, "download", return_value=("9.9.9-beta", "/x/RealNG-9.9.9-beta.exe")) \
+                as download, mock.patch.object(selfupdate, "packaged_path", return_value="/x/RealNG-1.0.0.exe"):
             run(c.update_now("9.9.9-beta"))
         self.assertEqual(download.call_args.kwargs["expected_version"], "9.9.9-beta")
         self.assertEqual([m["state"] for m in c.out], ["progress", "ready"])

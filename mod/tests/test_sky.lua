@@ -185,7 +185,7 @@ run(sky.MISSION_SETUP_S - 0.5)
 check(sky.getMode() == 'real' and tod.time == mine, 'a change: not switched yet, nothing written')
 run(1)
 check(sky.getMode() == 'manual' and #saved == 1 and saved[1] == 'skyMode=manual', 'a change: manual, saved')
-check(#toasts == 1 and toasts[1].title == 'BeamNG.Earth time' and toasts[1].msg:find('Manual', 1, true), 'one toast')
+check(#toasts == 1 and toasts[1].title == 'RealNG time' and toasts[1].msg:find('Manual', 1, true), 'one toast')
 check(sky.status().switched and sky.status().switched.keys[1] == 'time', 'status: what changed')
 now = now + 120
 run(2 * 30 + 1)

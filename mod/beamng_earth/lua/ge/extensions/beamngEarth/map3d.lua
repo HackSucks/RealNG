@@ -1,4 +1,4 @@
--- BeamNG.Earth 3D map mode: GE extension 'beamngEarth_map3d' (the user, 2026-11-07: "Add a 3d map mode, this
+-- RealNG 3D map mode: GE extension 'beamngEarth_map3d' (the user, 2026-11-07: "Add a 3d map mode, this
 -- essentially turns the game into a modern map app like Apple Maps or Google earth ... Keep the screen on the game
 -- and use custom camera movement ... as you enter and exit the 3d map mode make the camera zoom in or out from the
 -- car and fly up like in the vanilla maps. Also keep the 2d map and let players choose between the 2").
@@ -245,7 +245,7 @@ function M.driveHere(lat, lon, name)
   lat, lon = tonumber(lat) or s.lat, tonumber(lon) or s.lon
   if not lat or not lon then return {ok = false, error = 'no place in view'} end
   local stg = rawget(_G, 'beamngEarth_settings')
-  if not stg or not stg.uiMapTeleport then return {ok = false, error = 'BeamNG.Earth not loaded'} end
+  if not stg or not stg.uiMapTeleport then return {ok = false, error = 'RealNG not loaded'} end
   local r = stg.uiMapTeleport(lat, lon, name or '')
   if r and r.ok then
     drive = {at = os.clock(), stage = 'loading'}

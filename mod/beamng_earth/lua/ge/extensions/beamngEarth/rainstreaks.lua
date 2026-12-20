@@ -1,4 +1,4 @@
--- BeamNG.Earth: rain streaks around the camera (the weather plan 4.3 phase B, layer 2; weather phase B). The stock
+-- RealNG: rain streaks around the camera (the weather plan 4.3 phase B, layer 2; weather phase B). The stock
 -- Precipitation drops (weather.lua's bngEarthRain) give the near rain its depth; past ~15 m they thin out, and by day
 -- a storm read as dry (phase A's broker shots: real rain shows as streaks against dark backgrounds and a veil far off).
 -- Here: one TSStatic of three open cylinders around the camera (tools/make_weather_assets.py: bne_rain_shell.cdae,

@@ -785,7 +785,7 @@ pub struct Manifest {
     pub hours: u16,
     /// A cold start (no previous build's state: the S-3 seed 240 h back, then a 240 h run).
     pub cold_start: bool,
-    /// The BeamNG.Earth tag or commit the builder ran.
+    /// The RealNG tag or commit the builder ran.
     pub code_ref: String,
     /// The inputs' names and SHA-256s (the weekly rebuild check), sorted by name.
     pub inputs: Vec<(String, [u8; 32])>,

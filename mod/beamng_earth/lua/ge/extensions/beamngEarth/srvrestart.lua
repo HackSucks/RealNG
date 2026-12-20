@@ -109,7 +109,7 @@ function M.step(r, c)
   if ph == 'asked' and t > M.ASK_S then fail(r, c.clock, 'no answer from the world server')
   elseif ph == 'stopping' and t > M.STOP_S then fail(r, c.clock, 'the world server did not stop')
   elseif ph == 'starting' and t > M.DOWN_S then
-    fail(r, c.clock, 'the world server did not come back: its BeamNG.Earth window says why (start BeamNG.Earth '
+    fail(r, c.clock, 'the world server did not come back: its RealNG window says why (start RealNG '
       .. 'again if it stays away)')
   elseif ph == 'loading' and (c.worldReady or t > M.LOAD_S) then r.phase, r.at = 'done', c.clock
   elseif (ph == 'done' and t > M.DONE_S) or (ph == 'failed' and t > M.FAILED_S) then r.phase = nil end

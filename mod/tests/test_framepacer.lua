@@ -73,9 +73,9 @@ T.check(P.target() == nil and P.step(20.0) == 0, 'slower than 30 fps (a Steam De
 -- automatic since 2026-11-11: paces only where the engine patch dtsmooth is not applied in this session
 T.check(P.ENABLED == nil, 'automatic by default')
 local now = os.time()
-T.check(P.dtsmoothApplied(now .. ' pid 12: applied: steady game speed (BeamNG.Earth level)', now), 'Linux library applied')
+T.check(P.dtsmoothApplied(now .. ' pid 12: applied: steady game speed (RealNG level)', now), 'Linux library applied')
 T.check(P.dtsmoothApplied(now .. ' launcher pid 7: applied: steady game speed (launcher patch)', now), 'Windows launcher applied')
-T.check(not P.dtsmoothApplied(now .. ' pid 12: ready: applied while the BeamNG.Earth level runs', now), 'ready is not applied')
+T.check(not P.dtsmoothApplied(now .. ' pid 12: ready: applied while the RealNG level runs', now), 'ready is not applied')
 T.check(not P.dtsmoothApplied(now .. ' pid 12: off (BNGEARTH_DTSMOOTH_OFF / BNGEARTH_DTSMOOTH=0)', now), 'off')
 T.check(not P.dtsmoothApplied((now - 3600) .. ' pid 9: applied: steady game speed', now), 'an old session\'s line is stale')
 T.check(not P.dtsmoothApplied(nil, now), 'no file')

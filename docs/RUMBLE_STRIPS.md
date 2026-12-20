@@ -1,6 +1,6 @@
 # Rumble strip audio
 
-BeamNG.Earth plays a short, soft rumble when the player's car approaches an edge or centerline that is likely to have
+RealNG plays a short, soft rumble when the player's car approaches an edge or centerline that is likely to have
 longitudinal audio-tactile line marking (ATLM). The setting is **Rumble strip sound** under World settings and is on by
 default.
 

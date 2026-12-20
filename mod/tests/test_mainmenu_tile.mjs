@@ -1,4 +1,4 @@
-// node --test mod/tests/test_mainmenu_tile.mjs: mainMenuTile.js, BeamNG.Earth's tile in Quick-Start's place
+// node --test mod/tests/test_mainmenu_tile.mjs: mainMenuTile.js, RealNG's tile in Quick-Start's place
 import test from "node:test"
 import assert from "node:assert/strict"
 
@@ -41,7 +41,7 @@ function stockTile() {
 test("the tile is the stock one made Earth's: title, globe, picture, no New tag", () => {
   const t = T.makeTile(stockTile())
   assert.equal(t.id, T.TILE_ID)
-  assert.equal(t.querySelector(".label-container .text").textContent, "BeamNG.Earth")
+  assert.equal(t.querySelector(".label-container .text").textContent, "RealNG")
   assert.equal(t.querySelector(".icon-inline").textContent, "\uECA2")
   assert.equal(t.styles["--artwork-image"], `url('${T.PREVIEW}')`)
   assert.ok(t.kids.find(k => k.classSet.has("tag")).removed)

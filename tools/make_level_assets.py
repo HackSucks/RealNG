@@ -24,9 +24,9 @@ def pretty(path, obj):
 # levelinfo.lua BASE, which writes this file over again in the user folder with a spawn point per saved place). size:
 # the equator's 40,075 km by 12,728 km, whose product is the Earth's surface (510,072,000 km2).
 pretty(os.path.join(L, "info.json"), {
-    "title": "BeamNG.Earth",
-    "description": "The whole Earth, streamed around you by the BeamNG.Earth companion server. Start the server, then "
-                   "pick a place below or teleport from the BeamNG.Earth window. Preview: Sentinel-2 cloudless 2016 by "
+    "title": "RealNG",
+    "description": "The whole Earth, streamed around you by the RealNG companion server. Start the server, then "
+                   "pick a place below or teleport from the RealNG window. Preview: Sentinel-2 cloudless 2016 by "
                    "EOX IT Services GmbH (CC BY 4.0).",
     "previews": ["beamng_earth_preview.jpg"],
     "size": [40075017, 12727986],
@@ -36,7 +36,7 @@ pretty(os.path.join(L, "info.json"), {
     "features": "The real planet from open data: terrain, roads, bridges, tunnels, buildings, forests, lakes, seas, "
                 "airports and live weather",
     "country": "Every country",
-    "authors": "BeamNG.Earth",
+    "authors": "RealNG",
     "defaultSpawnPointName": "spawn_default",
     "supportsTraffic": True,      # the stock traffic / parked-car choice at the level start (2026-10-14)
     "supportsTimeOfDay": True,

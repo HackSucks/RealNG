@@ -1,6 +1,6 @@
 # Worldwide position-based country lookup — experiment
 
-Base: BeamNG.Earth 1.7.1-beta, commit
+Base: RealNG 1.7.1-beta, commit
 `8aaf4ebdd0485facadc755a612f4b0a2b55e4c57`. Contribution revision `europe-1.7.1-v4`,
 29 October 2026. Opt-in prototype; see EUROPE_171_REVIEW.md for the current scope.
 
@@ -24,7 +24,7 @@ and placement remain upstream; only the visible STOP label changes in Quebec
 and Turkey after generation. Other Canadian scenery remains stock. Overseas codes such as GF
 remain distinct; they do not automatically receive the metropolitan French kit.
 
-The module does not replace every country-dependent rule in BeamNG.Earth.
+The module does not replace every country-dependent rule in RealNG.
 Driving side, speed units, underground-line probability, existing lighting
 spacing, geocoding and the map's border drawing keep their upstream behaviour.
 Those consumers need their own review before a general country-service PR.

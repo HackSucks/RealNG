@@ -365,7 +365,7 @@ def session(label, cache_dir=None):
     env = dict(os.environ)
     if cache_dir:
         env["BNGE_LAUNCH_EXTRA"] = f"--cache-dir {cache_dir}"
-    for pat in ("python3 /home/tecnagamer/Documents/BeamNG.Earth/[l]auncher", "^python3 [l]auncher.py"):
+    for pat in ("python3 /home/tecnagamer/Documents/RealNG/[l]auncher", "^python3 [l]auncher.py"):
         for pid in subprocess.run(["pgrep", "-f", pat], capture_output=True, text=True).stdout.split():
             subprocess.run(["kill", pid])
     time.sleep(3)

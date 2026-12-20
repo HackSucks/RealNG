@@ -1,4 +1,4 @@
-# BeamNG.Earth v1.1: decoupled terrain-follow, rare origin rebase, dynamic LOD far field
+# RealNG v1.1: decoupled terrain-follow, rare origin rebase, dynamic LOD far field
 
 This supersedes the parts of `docs/V1_SPEC.md` it changes. Everything else in V1_SPEC still holds
 (transport, framing, VFS paths, DEM sources, PNG orientation, winding, UI basics).

@@ -63,7 +63,7 @@ GRAPHICS = {"type": "graphics", "lodScale": 1.0, "treeScale": 1.0, "buildingScal
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", required=True, help="the BeamNG.Earth checkout whose server runs")
+    ap.add_argument("--root", required=True, help="the RealNG checkout whose server runs")
     ap.add_argument("--out", required=True, help="a new folder: net.log, places.jsonl, server.log, cache, user")
     ap.add_argument("--places", nargs="+", default=PLACES, help="label=lat,lon in visiting order")
     ap.add_argument("--python", default=None, help="the server's Python (default ROOT/.venv/bin/python)")

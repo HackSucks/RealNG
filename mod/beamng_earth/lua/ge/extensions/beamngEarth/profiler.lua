@@ -410,7 +410,7 @@ function M.draw(inLevel)
   local scale=im.GetFontSize()/16
   im.SetNextWindowSize(im.ImVec2(1180*scale,820*scale),im.Cond_FirstUseEver)
   im.SetNextWindowSizeConstraints(im.ImVec2(560*scale,480*scale),im.ImVec2(10000,10000))
-  if im.Begin('BeamNG.Earth | Profiler###earth-performance-profiler',openPtr) then
+  if im.Begin('RealNG | Profiler###earth-performance-profiler',openPtr) then
     refresh(now)
     ui.tabs(im,M)
     ui.toolbar(im,M,frozen,view)

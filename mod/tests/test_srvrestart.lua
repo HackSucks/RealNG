@@ -79,8 +79,8 @@ T.check(r.phase == nil, 'the done line goes')
 -- refusals and time limits
 r = sr.new()
 sr.request(r, 0, 's1')
-sr.answer(r, 1, false, 'this world server was not started by the BeamNG.Earth app')
-T.check(r.phase == 'failed' and sr.text(r):find('not started by the BeamNG.Earth app', 1, true) and sr.level(r) == 'warn',
+sr.answer(r, 1, false, 'this world server was not started by the RealNG app')
+T.check(r.phase == 'failed' and sr.text(r):find('not started by the RealNG app', 1, true) and sr.level(r) == 'warn',
   'refused: the reason')
 T.check(sr.step(r, ctx(2)) == false, 'refused: never held')
 -- (Codex r1 P3 on #1484) the failure line is shown every frame for FAILED_S: translated once per failure and language,

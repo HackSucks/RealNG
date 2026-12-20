@@ -11,7 +11,7 @@ Upstream's process-pool timeout starts at executor admission rather than confirm
 worker execution. Its timing regression fails on unchanged upstream in this
 Windows environment and is reported separately from profiler regressions.
 
-Open **Pause menu → BeamNG.Earth → Interface → Detailed performance profiler**.
+Open **Pause menu → RealNG → Interface → Detailed performance profiler**.
 The option starts off each session, including when an older settings file says it
 was enabled. Enabling it starts continuous collection and opens a
 resizable window while the Earth level is loaded. Drag its edges or corner to

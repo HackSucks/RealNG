@@ -33,7 +33,7 @@ function call(script, cb) {
 export function poll() {
   call("uiAddons()", res => {
     if (!res || res.ok === false) {
-      listError.value = (res && res.error) || "BeamNG.Earth is not loaded"
+      listError.value = (res && res.error) || "RealNG is not loaded"
       return
     }
     cards.value = Array.isArray(res.addons) ? res.addons : []
@@ -76,7 +76,7 @@ export function back() {
   consentFor.value = ""
 }
 
-// Install / Update: the first time for an add-on, its notice first (the author, not made by BeamNG.Earth)
+// Install / Update: the first time for an add-on, its notice first (the author, not made by RealNG)
 export function install(card) {
   if (!card.consented && consentFor.value !== card.id) {
     consentFor.value = card.id

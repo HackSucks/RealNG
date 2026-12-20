@@ -1,4 +1,4 @@
-//! The world server's RAM budget (server/budget.py, memwatch.py; the settings page's "Max RAM for BeamNG.Earth"):
+//! The world server's RAM budget (server/budget.py, memwatch.py; the settings page's "Max RAM for RealNG"):
 //! the limit for the whole server (its main process and every worker together), its tier, the desktop's sizes by it,
 //! and the watchdog's step.
 //!

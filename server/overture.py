@@ -414,7 +414,7 @@ class ReleaseGone(OvertureError):
             _GONE_LOGGED.append(True)
             log.error("overture: the map data's release %s is no longer published by Overture (%s): places not "
                       "visited before get no roads or buildings. %s", effective(), args[0] if args else "",
-                      "This build's own release is gone: update BeamNG.Earth." if effective() == RELEASE else
+                      "This build's own release is gone: update RealNG." if effective() == RELEASE else
                       f"The switch file's release is gone: this build's own is {RELEASE}.")
 
 

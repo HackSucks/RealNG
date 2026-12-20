@@ -25,9 +25,9 @@ M.PLACE_PREVIEWS = 'places/'           -- per place: <PLACE_PREVIEWS><previewKey
 -- Earth (stock levels' fields; levelTiles.lua shows size as width x height (area): the equator's 40,075 km by
 -- 12,728 km, whose product is the Earth's surface, 510,072,000 km2)
 M.BASE = {
-  title = 'BeamNG.Earth',
-  description = 'The whole Earth, streamed around you by the BeamNG.Earth companion server. Start the server, then '
-    .. 'pick a place below or teleport from the BeamNG.Earth window. Preview: Sentinel-2 cloudless 2016 by EOX IT '
+  title = 'RealNG',
+  description = 'The whole Earth, streamed around you by the RealNG companion server. Start the server, then '
+    .. 'pick a place below or teleport from the RealNG window. Preview: Sentinel-2 cloudless 2016 by EOX IT '
     .. 'Services GmbH (CC BY 4.0).',
   previews = { M.PREVIEW },
   size = { 40075017, 12727986 },
@@ -38,7 +38,7 @@ M.BASE = {
   features = 'The real planet from open data: terrain, roads, bridges, tunnels, buildings, forests, lakes, seas, '
     .. 'airports and live weather',
   country = 'Every country',
-  authors = 'BeamNG.Earth',
+  authors = 'RealNG',
   defaultSpawnPointName = M.DEFAULT,
   supportsTraffic = true,
   supportsTimeOfDay = true,
@@ -193,7 +193,7 @@ function M.syncRegion(region, cc, makePolice, allMods)
       if okG and type(g) == 'table' and g[1] then data = g end
     end
     if data and write and enc then
-      local group = { type = 'custom', name = 'BeamNG.Earth - Police (' .. region .. ')', tags = { 'beamng_earth', 'police', region },
+      local group = { type = 'custom', name = 'RealNG - Police (' .. region .. ')', tags = { 'beamng_earth', 'police', region },
         data = data, bngEarth = stamp }
       local okE, text = pcall(enc, group)
       local okF, res = false, nil

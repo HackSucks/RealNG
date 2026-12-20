@@ -1,4 +1,4 @@
--- BeamNG.Earth: the clouds seen from space (server spaceclouds.py, 2026-11-06). Above SHOW_M (the camera's height
+-- RealNG: the clouds seen from space (server spaceclouds.py, 2026-11-06). Above SHOW_M (the camera's height
 -- over sea level) the game's volumetric clouds are hidden (weather.lua CLOUD_HIDE_M: up there they composite a stale
 -- picture of themselves into the sky) and the satellite photos are cloud-free, so the Earth looked bare from orbit.
 -- This asks the server for the latest satellite day's clouds round the point under the camera: a curved shell a few km

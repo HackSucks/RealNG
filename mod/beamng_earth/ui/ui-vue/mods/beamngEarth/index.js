@@ -1,6 +1,6 @@
 import { lua } from "@/bridge"
 
-// BeamNG.Earth: a tab of its own in the Pause Menu (the user, 2026-10-28: "its own tab in the pause menu like where
+// RealNG: a tab of its own in the Pause Menu (the user, 2026-10-28: "its own tab in the pause menu like where
 // BeamMP puts it ... and have each page listed in the menu on the side"): ui_pause_actions.registerModTab, then one
 // side button per settings page (EarthSettingsPage.vue with that page; EarthSettingsSide.vue as the tab's second card).
 // The same pages as a full page of their own (EarthSettings.vue, a route: the main menu). Lua side:
@@ -31,7 +31,7 @@ let stopLocaleLabels = null
 function supersede(lifecycle) {
   const running = lifecycle.running
   if (running && (running.label === "unload" || lifecycle.desired !== running.request)) {
-    running.stop(new Error(`BeamNG.Earth: UI ${running.label} superseded`), true)
+    running.stop(new Error(`RealNG: UI ${running.label} superseded`), true)
   }
 }
 // Our files gone (BeamMP unmounted this copy while the loader still lists it): a module request answered 404
@@ -50,7 +50,7 @@ function enqueue(label, operation) {
     let expire
     const expired = new Promise((_, reject) => { expire = reject })
     const run = { active: true, expired, timedOut: false, retried: false, quiet: false,
-      error: new Error(`BeamNG.Earth: UI ${label} timed out after ${LIFECYCLE_TIMEOUT_MS} ms`) }
+      error: new Error(`RealNG: UI ${label} timed out after ${LIFECYCLE_TIMEOUT_MS} ms`) }
     run.stop = (error, quiet) => {
       if (!run.active) return
       run.active = false
@@ -65,7 +65,7 @@ function enqueue(label, operation) {
       // from the beginning; never resume the expired continuation or revive an unloaded/replaced owner.
       if (!run.timedOut || run.retried || lifecycle.desired !== request) return
       run.retried = true
-      enqueue(label, operation).catch(e => console.error("BeamNG.Earth: UI recovery failed", e))
+      enqueue(label, operation).catch(e => console.error("RealNG: UI recovery failed", e))
     }
     const timer = setTimeout(() => {
       if (!run.active) return
@@ -77,13 +77,13 @@ function enqueue(label, operation) {
     } catch (e) {
       if (run.quiet) {
         if (run.gone) {
-          console.warn(`BeamNG.Earth: UI ${label} ended: ${run.gone}`)
+          console.warn(`RealNG: UI ${label} ended: ${run.gone}`)
           // what this load registered before the missing file is rolled back now (its pages cannot open), on a
           // context of its own (this run is over); the removals are sent at once, their replies are not awaited
           if (label === "load" && lifecycle.owner === owner) {
             lifecycle.owner = null
             const cleanup = { active: true, expired: new Promise(() => {}), onReply() {}, error: null }
-            unloadUi(cleanup).catch(err => console.error("BeamNG.Earth: UI rollback failed", err))
+            unloadUi(cleanup).catch(err => console.error("RealNG: UI rollback failed", err))
           }
         }
         return
@@ -108,7 +108,7 @@ async function step(run, action) {
     // a file of ours is gone: the rest would fail the same way (or register pages that cannot open); end quietly
     if (missingFile(e) && run.active) {
       run.gone = String(e?.message ?? e)
-      run.stop(new Error(`BeamNG.Earth: UI files not mounted (${run.gone})`), true)
+      run.stop(new Error(`RealNG: UI files not mounted (${run.gone})`), true)
     }
     run.onReply()
   })
@@ -127,7 +127,7 @@ function mapRoutes(EarthMap, EarthWelcome, EarthSettings, EarthMap3d, translate)
     component: EarthSettings,
     meta: {
       luaRoute: {
-        title: translate("menu.settingsRoute", "BeamNG.Earth settings"),
+        title: translate("menu.settingsRoute", "RealNG settings"),
         backTarget: "menu",
       },
     },
@@ -139,7 +139,7 @@ function mapRoutes(EarthMap, EarthWelcome, EarthSettings, EarthMap3d, translate)
     component: EarthWelcome,
     meta: {
       luaRoute: {
-        title: translate("welcome.welcomeToBeamNGEarth", "Welcome to BeamNG.Earth"),
+        title: translate("welcome.welcomeToBeamNGEarth", "Welcome to RealNG"),
         backTarget: "play",
       },
     },
@@ -150,7 +150,7 @@ function mapRoutes(EarthMap, EarthWelcome, EarthSettings, EarthMap3d, translate)
     component: EarthMap,
     meta: {
       luaRoute: {
-        title: translate("map.beamNGEarthMap", "BeamNG.Earth map"),
+        title: translate("map.beamNGEarthMap", "RealNG map"),
         backTarget: "play",
       },
     },
@@ -162,7 +162,7 @@ function mapRoutes(EarthMap, EarthWelcome, EarthSettings, EarthMap3d, translate)
     component: EarthMap3d,
     meta: {
       luaRoute: {
-        title: translate("menu.map3dRoute", "BeamNG.Earth 3D map"),
+        title: translate("menu.map3dRoute", "RealNG 3D map"),
         backTarget: "play",
       },
     },
@@ -174,7 +174,7 @@ function toLuaRoutes(records) {
   return records.map(record => ({ name: record.name, path: record.path, meta: record.meta }))
 }
 
-// The pause menu's BeamNG.Earth tab: the tab first (its buttons need it), then a side button per settings page
+// The pause menu's RealNG tab: the tab first (its buttons need it), then a side button per settings page
 async function registerPauseTab(run) {
   try {
     const store = await step(run, () => import("./earthSettingsStore.js"))
@@ -183,7 +183,7 @@ async function registerPauseTab(run) {
     await step(run, store.readyLocalization)
     await step(run, () => lua.extensions.ui_pause_actions.registerModTab({
       id: TAB_ID,
-      label: "BeamNG.Earth",
+      label: "RealNG",
       icon: "globe",
       card2ComponentName: `${MOD_ROOT}/EarthSettingsSide.vue`,
     }))
@@ -209,7 +209,7 @@ async function registerPauseTab(run) {
         if (labels.get(button.id) === button.label) continue
         labels.set(button.id, button.label)
         lua.extensions.ui_pause_actions.registerModButton(button).catch(error =>
-          console.warn("BeamNG.Earth: could not update pause button label", error))
+          console.warn("RealNG: could not update pause button label", error))
       }
       menuTile?.refreshTileLanguage?.()
       serversTab?.refreshLanguage?.()
@@ -221,7 +221,7 @@ async function registerPauseTab(run) {
     return store.translateUI
   } catch (e) {
     if (!run.active) throw e
-    console.error("BeamNG.Earth: pause menu tab failed", e)
+    console.error("RealNG: pause menu tab failed", e)
   }
 }
 
@@ -238,11 +238,11 @@ async function registerMapRoute(run, translate = (_key, fallback) => fallback) {
     const result = await step(run, () => lua.extensions.ui_router_routeManager.registerModRoutes(MAP_SOURCE, toLuaRoutes(routes)))
     if (!result?.success) {
       window.bngRoutes.remove([MAP_SOURCE])
-      console.error("BeamNG.Earth: map route not registered", result?.errors)
+      console.error("RealNG: map route not registered", result?.errors)
     }
   } catch (e) {
     if (!run.active) throw e
-    console.error("BeamNG.Earth: map route failed", e)
+    console.error("RealNG: map route failed", e)
   }
 }
 
@@ -257,7 +257,7 @@ async function loadUi(run) {
     const paste = await step(run, () => import("./paste.js"))
     paste.installPaste()
     pasteSupport = paste           // (removed through this at unload: no import then, our files may be gone)
-  } catch (e) { if (!run.active) throw e; console.error("BeamNG.Earth: paste support failed", e) }
+  } catch (e) { if (!run.active) throw e; console.error("RealNG: paste support failed", e) }
   // tell the mod the page exists: its imgui window becomes a compact HUD (settings.lua)
   if (window.bngApi && window.bngApi.engineLua) {
     window.bngApi.engineLua("if beamngEarth_settings then beamngEarth_settings.setPageExists(true) end")
@@ -266,21 +266,21 @@ async function loadUi(run) {
   try { await step(run, () => lua.extensions.ui_pause_actions.unregisterModButton("beamngEarth-map")) }
   catch (e) { if (!run.active) throw e /* otherwise no legacy button */ }
   await registerMapRoute(run, translate)
-  // the BeamNG.Earth servers tab in BeamMP's server browser (earthServers.js); its failure costs nothing else
+  // the RealNG servers tab in BeamMP's server browser (earthServers.js); its failure costs nothing else
   try {
     serversTab = await step(run, () => import("./earthServers.js"))
     serversTab.start()
   } catch (e) {
     if (!run.active) throw e
-    console.error("BeamNG.Earth: servers tab failed", e)
+    console.error("RealNG: servers tab failed", e)
   }
-  // BeamNG.Earth's tile in Quick-Start's place on the main menu (mainMenuTile.js); its failure costs nothing else
+  // RealNG's tile in Quick-Start's place on the main menu (mainMenuTile.js); its failure costs nothing else
   try {
     menuTile = await step(run, () => import("./mainMenuTile.js"))
     menuTile.startTile(undefined, translate)
   } catch (e) {
     if (!run.active) throw e
-    console.error("BeamNG.Earth: main menu tile failed", e)
+    console.error("RealNG: main menu tile failed", e)
   }
 }
 
@@ -303,18 +303,18 @@ async function unloadUi(run) {
   // A missing pause-tab reply must not prevent route cleanup (or a later UI load).
   try {
     if (window.bngRoutes) window.bngRoutes.remove([MAP_SOURCE])
-  } catch (e) { console.error("BeamNG.Earth: map unload failed", e) }
+  } catch (e) { console.error("RealNG: map unload failed", e) }
   if (window.bngApi && window.bngApi.engineLua) {
     window.bngApi.engineLua("if beamngEarth_settings then beamngEarth_settings.setPageExists(false) end")
   }
   const removals = [step(run, () => lua.extensions.ui_pause_actions.unregisterModTab(TAB_ID)).catch(e => {
     if (!run.active) throw e
-    console.error("BeamNG.Earth: pause menu unload failed", e)
+    console.error("RealNG: pause menu unload failed", e)
   })]
   if (lua.extensions.ui_router_routeManager) {
     removals.push(step(run, () => lua.extensions.ui_router_routeManager.unregisterModRoutes(MAP_SOURCE, { fallbackRoute: "play" })).catch(e => {
       if (!run.active) throw e
-      console.error("BeamNG.Earth: map unload failed", e)
+      console.error("RealNG: map unload failed", e)
     }))
   }
   await Promise.all(removals)

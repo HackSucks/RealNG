@@ -1,15 +1,15 @@
-"""BeamMP (multiplayer) started by the BeamNG.Earth app (the user, 2026-10-24: "bundle BeamMP into the earth
+"""BeamMP (multiplayer) started by the RealNG app (the user, 2026-10-24: "bundle BeamMP into the earth
 launcher", the official BeamMP, unmodified). The official BeamMP launcher is found, or on Windows downloaded from
 BeamMP's GitHub releases and checked against the .sha256 published with it, then started with --no-launch before the
 game: it installs or updates BeamMP's mod in the game's mods/multiplayer and waits for the game, which connects to it
 by itself (port 4444). It is stopped when the game closes. BeamMP's code (AGPL-3.0) runs as BeamMP ships it; nothing of
-it is changed or kept in this project. Linux: BeamMP publishes no Linux release, and BeamNG.Earth doesn't hand out
+it is changed or kept in this project. Linux: BeamMP publishes no Linux release, and RealNG doesn't hand out
 BeamMP's program (the user, 2026-10-24: "i dont want to redsribute their launcher. just have our launcher build it
 itelf"): it is built on the player's computer from BeamMP's source (build_linux), at the newest commit of BeamMP's
 master branch whose own Linux build passed ("only use working builds from main"), inside an Ubuntu 24.04 container
 (podman or docker: no compiler needed; SteamOS ships podman). One built by the player is used when found
 (BEAMMP_LAUNCHER, ~/BeamMP-Launcher, a BeamMP-Launcher on the PATH).
-Whether BeamMP starts with BeamNG.Earth is the mod's setting beammpOnLaunch (the settings page; on_launch below).
+Whether BeamMP starts with RealNG is the mod's setting beammpOnLaunch (the settings page; on_launch below).
 """
 import hashlib
 import json
@@ -72,7 +72,7 @@ def declined(data_dir):
 
 
 # The mod's settings file in the game's user folder (settings.lua M.FILE): beammpOnLaunch, the settings page's "Start
-# BeamMP with BeamNG.Earth" (default on). "No, and don't ask again" at the install question turns it off; turning it on
+# BeamMP with RealNG" (default on). "No, and don't ask again" at the install question turns it off; turning it on
 # again in the game asks again at the next start.
 MOD_SETTINGS = os.path.join("settings", "beamngEarth.json")
 ON_LAUNCH = "beammpOnLaunch"
@@ -497,7 +497,7 @@ _JOB = None     # Windows: the job BeamMP's launcher runs in (its handle open fo
 
 def tie_to_app(proc):
     """Windows: BeamMP's launcher (and whatever it starts) in a job object that ends it when this app ends, however it
-    ends: a closed console window gives the app no time for its own stop. It kept running after BeamNG.Earth was
+    ends: a closed console window gives the app no time for its own stop. It kept running after RealNG was
     closed, Steam showing the game as running and the cache's files held open (GitHub #727). True when tied."""
     global _JOB
     try:

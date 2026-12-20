@@ -1,4 +1,4 @@
--- luajit mod/tests/test_beammp_plugin.lua  (BeamNG.Earth's BeamMP server plugin, beammp/Server/BeamNGEarth/main.lua,
+-- luajit mod/tests/test_beammp_plugin.lua  (RealNG's BeamMP server plugin, beammp/Server/BeamNGEarth/main.lua,
 -- its pure part; the server runs Lua 5.3, this file keeps to what both have): every player's anchor and place for
 -- the clients' position conversion, sent at once when an anchor changes; a joining player sent to the others.
 local dir = (arg[0]:match('^(.*)[/\\]') or '.')
@@ -32,7 +32,7 @@ T.check(G.onPose(2, { v = G.PROTO, aLat = 0, aLon = -179.995, lat = 0, lon = -17
 -- the startup notice: the Discord for help, not BeamMP's developers; why the server is hidden from other players
 local notice = table.concat(G.supportNotice(), '\n')
 T.check(notice:find('discord.gg/tgf', 1, true) and notice:find('do NOT contact the BeamMP team', 1, true)
-  and notice:find('hidden from players who do not run BeamNG.Earth', 1, true), 'startup notice: ' .. notice)
+  and notice:find('hidden from players who do not run RealNG', 1, true), 'startup notice: ' .. notice)
 for _, line in ipairs(G.supportNotice()) do T.check(#line <= 80, 'notice lines fit a console: ' .. line) end
 
 -- the first player: alone, nowhere to go; its anchor new: sent at once
@@ -105,7 +105,7 @@ T.check(next(G.tick(0)) == nil, 'no pose for STALE_S: left out')
 G.onLeave(1)
 T.check(G.players[1] == nil, 'left: forgotten')
 
--- the BeamNG.Earth server list: ServerConfig.toml read, what is announced, the background curl
+-- the RealNG server list: ServerConfig.toml read, what is announced, the background curl
 local cfg = G.readConfig('[General]\nName = "Earth # one" # comment\nPort = 30814\nMaxPlayers = 8  # max\nPrivate = true\n')
 T.check(cfg.name == 'Earth # one' and cfg.port == 30814 and cfg.maxPlayers == 8 and cfg.private == true,
   'readConfig: name, port, cap, private (comments left out)')

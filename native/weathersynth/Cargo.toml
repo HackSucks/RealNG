@@ -2,7 +2,7 @@
 name = "weathersynth"
 version = "0.1.0"
 edition = "2021"
-description = "BeamNG.Earth's weather sounds made from physics: thunder from a tortuous lightning channel, rain from drop impacts and bubbles. Offline: renders the mod's .ogg assets"
+description = "RealNG's weather sounds made from physics: thunder from a tortuous lightning channel, rain from drop impacts and bubbles. Offline: renders the mod's .ogg assets"
 license = "MIT"
 
 [dependencies]

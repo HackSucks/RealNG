@@ -1,4 +1,4 @@
-//! BeamNG.Earth's usage telemetry (the user, 2026-11-06: "create a telemetry system. Have it track current players and
+//! RealNG's usage telemetry (the user, 2026-11-06: "create a telemetry system. Have it track current players and
 //! a way to monitor the stress we're putting on the data sources ... I want the statistics to be public, but in a safe
 //! way. Like how steam tracks player count. More details info could be private").
 //!
@@ -523,7 +523,7 @@ impl Telemetry {
         serde_json::json!({"online": o, "playing": p, "peak24h": peak24, "peakAll": peak_all, "peakAllAt": peak_at,
                            "history": hist, "daily": daily, "countries": countries, "sampleSeconds": SAMPLE_S,
                            "unique": self.uniques.view(unix_now),
-                           "onlineMeans": "a BeamNG.Earth app running now; playing: with the game connected"})
+                           "onlineMeans": "a RealNG app running now; playing: with the game connected"})
     }
 
     /// The live numbers (the page asks every few seconds): online, in game, the peaks, the public countries.

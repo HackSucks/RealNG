@@ -4,7 +4,7 @@
 -- kinds, labels and the URL truncation.
 local M = {}
 
-M.REPO = 'TecnaGamer/BeamNG.Earth'
+M.REPO = 'HackSucks/RealNG'
 M.URL_MAX = 7000        -- characters of the whole new-issue URL (GitHub refuses ~8 KB)
 -- ... on Windows less: the game opens the browser through the shell, which takes ~2083 characters of a URL; a longer
 -- one opened nothing (GitHub #743, Windows 11: neither the command nor the in-game report opened the issue)
@@ -216,8 +216,8 @@ function M.formatHardware(hw)
   end
   -- (the release, from the server's VERSION; the mod's own MOD_VERSION never followed the releases: "0.4.0" in a 1.5.4 report)
   local app = (hw.server or {}).appVersion
-  if app and app ~= '' then add('BeamNG.Earth', tostring(app))
-  elseif hw.modVersion then add('BeamNG.Earth', 'mod ' .. tostring(hw.modVersion)) end
+  if app and app ~= '' then add('RealNG', tostring(app))
+  elseif hw.modVersion then add('RealNG', 'mod ' .. tostring(hw.modVersion)) end
   local srv = hw.server or {}
   if next(srv) then
     local sp = {}
@@ -270,7 +270,7 @@ function M.buildIssue(data, hw)
   if link then
     p(string.format('**Location:** %.6f, %.6f ([OpenStreetMap](%s))', data.lat, data.lon, link))
   else
-    p('**Location:** unknown (not in a BeamNG.Earth world?)')
+    p('**Location:** unknown (not in a RealNG world?)')
   end
   local v = data.vehicle
   if type(v) == 'table' and num(v.speedMph) then

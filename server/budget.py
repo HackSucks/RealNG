@@ -108,7 +108,7 @@ def tasks_per_child():
         return LEAN_TASKS_PER_CHILD
 
 
-# The player's Max RAM for BeamNG.Earth (the settings page's maxRamGb; cpupin.apply_player_settings or earthd
+# The player's Max RAM for RealNG (the settings page's maxRamGb; cpupin.apply_player_settings or earthd
 # --max-ram-gb put it in SETTING_ENV, which the worker processes inherit): the whole server's limit (native
 # membudget.rs: Auto = a third of the RAM below 22 GB, at least 1.5 GB; 60 % of it from 22 GB up, at most 24 GB;
 # an explicit one at most 90 % of it), its tier (by the limit:
@@ -196,7 +196,7 @@ GAME_MIN_GB = 16            # BeamNG.drive's own minimum (its Steam page and doc
 
 def memory_notice(gb=None, tier_=None):
     """(title, text) for the player on a lean tier (the launcher at start; the emergency one in the game too: hello
-    memoryNote), or None. Plain words: the RAM, what the game needs, what BeamNG.Earth does about it, what helps."""
+    memoryNote), or None. Plain words: the RAM, what the game needs, what RealNG does about it, what helps."""
     gb = total_gb() if gb is None else gb
     tier_ = tier(gb) if tier_ is None else tier_
     if gb is None or tier_ not in ("lean", "emergency"):
@@ -205,13 +205,13 @@ def memory_notice(gb=None, tier_=None):
     if tier_ == "emergency":
         return ("Not enough memory", (
             f"This computer has {have} of memory. BeamNG.drive needs {GAME_MIN_GB} GB, and the game alone does not fit "
-            f"in {have}: expect long freezes, and the game or BeamNG.Earth may close by itself. BeamNG.Earth runs its "
+            f"in {have}: expect long freezes, and the game or RealNG may close by itself. RealNG runs its "
             "smallest world server, but it cannot make up for the missing memory. Use the Low quality preset, close "
             "every other program before playing, or play on a computer with more memory."))
     return ("Low memory", (
-        f"This computer has {have} of memory; BeamNG.drive asks for {GAME_MIN_GB} GB. BeamNG.Earth runs its "
+        f"This computer has {have} of memory; BeamNG.drive asks for {GAME_MIN_GB} GB. RealNG runs its "
         "low-memory world server, but expect some stutter while the world loads. What helps most: the Low quality "
-        "preset (pause menu > BeamNG.Earth > Graphics; a first start picks it), and closing other programs (web "
+        "preset (pause menu > RealNG > Graphics; a first start picks it), and closing other programs (web "
         "browsers especially)."))
 
 

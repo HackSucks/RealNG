@@ -21,7 +21,7 @@ FIELDS = ("latitude", "longitude", "countroadwaygatearms", "countflashinglightpa
           "countcantileveroverlane")
 PAGE = 50000
 SHARD_ZOOM = 7
-UA = "BeamNG.Earth data build (github.com/TecnaGamer/BeamNG.Earth-data)"
+UA = "RealNG data build (github.com/TecnaGamer/BeamNG.Earth-data)"
 
 
 def kit_of(rec):

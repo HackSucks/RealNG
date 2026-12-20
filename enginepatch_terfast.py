@@ -10,7 +10,7 @@ terfast_win.c compiled to Win64 machine code, a stub, two trampolines, its state
   each starts with; those 15 bytes run from a trampoline when the stock function is wanted), and
 - the hole scan's first instruction in TerrCell::_updateVertexBuffer (cmp eax, 0x40; ja: a 5-byte jump to the stub).
 The replacements compute the same box, radius, layer mask and hole flag row by row. They run the stock code instead
-outside the BeamNG.Earth level (the level flag, <user>/temp/beamngearth_gcpatch_on), for any input they do not
+outside the RealNG level (the level flag, <user>/temp/beamngearth_gcpatch_on), for any input they do not
 expect, and with BNGEARTH_TERFAST_CHECK=1 both run and differences are counted in the status file.
 
 The three functions are found by their whole code (call targets and rip-relative displacements masked; one match
@@ -264,7 +264,7 @@ def _status(user_dir, msg):
 
 
 def report_sticky(user_dir, msg, log=None):
-    """(off / not applied: said again at every start of the BeamNG.Earth level, enginepatch.keep_saying)"""
+    """(off / not applied: said again at every start of the RealNG level, enginepatch.keep_saying)"""
     report(user_dir, msg, log)
     ep.keep_saying(user_dir, STATUS_FILE, msg)
 
@@ -371,7 +371,7 @@ class TerFastWin:
     def line(self, on):
         s = self.stats()
         msg = "%s: cell scans fast %d bounds / %d layers / %d holes, stock %d" % (
-            "applied (BeamNG.Earth level; launcher patch)" if on else "ready (stock outside the BeamNG.Earth level)",
+            "applied (RealNG level; launcher patch)" if on else "ready (stock outside the RealNG level)",
             s["n_bounds"], s["n_mats"], s["n_holes"], s["n_stock"])
         if self.check:
             msg += "; check: %d differences" % s["n_diff"]
@@ -428,7 +428,7 @@ def attach(user_dir, wait_s=600.0, log=None, block=True):
         report_sticky(user_dir, f"not applied: {why}; stock", log)
         proc.close()
         return None
-    report(user_dir, "ready: applied while the BeamNG.Earth level runs (launcher patch, block at %#x)" % t.block, log)
+    report(user_dir, "ready: applied while the RealNG level runs (launcher patch, block at %#x)" % t.block, log)
     if block:
         t.follow()
     else:

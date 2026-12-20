@@ -1,6 +1,6 @@
-# Hosting: BeamNG.Earth's CDN and backend
+# Hosting: RealNG's CDN and backend
 
-This page explains how BeamNG.Earth's own data hosting and backend services are set up: where each file comes from,
+This page explains how RealNG's own data hosting and backend services are set up: where each file comes from,
 who builds it, how it is cached, and what it costs. It is written for two groups of readers:
 
 - people who want to **run their own CDN** (or a private mirror for a group of players), and
@@ -53,7 +53,7 @@ deploy script, service wrapper and unit files).
                 |                                                      v
   +-------------+---------------------------+          +-------------------------------+
   | small always-on Linux box               |          | player's PC                   |
-  |  collector (native/serverlist, Rust)    | <------- |  BeamNG.Earth server (server/)|
+  |  collector (native/serverlist, Rust)    | <------- |  RealNG server (server/)|
   |   behind a TLS reverse proxy:           |  HTTPS   |  - reads the CDN first        |
   |   earth.tgforever.net                   |          |  - falls back to the original |
   |   /servers /telemetry /report           |          |    open sources               |
@@ -66,7 +66,7 @@ deploy script, service wrapper and unit files).
 The main ideas:
 
 - **Static files only.** The CDN is a bucket of immutable files behind Cloudflare's cache. There is no application
-  server in front of the data; the player's own BeamNG.Earth server reads the files.
+  server in front of the data; the player's own RealNG server reads the files.
 - **A fallback for everything.** If a file is missing, the CDN is down or a dataset is switched off, the client uses
   the original open source (Sentinel-2 cloudless 2016 from EOX, Mapterhorn's tile endpoint, Overture's files, and so on).
 - **Builds run in public.** Most data is built by GitHub Actions in the public data repository, so anyone can read
@@ -377,7 +377,7 @@ decision blocks (see below).
 - **Files:** per archive, `<name>.c<CONTENT>.index.json` (written **last**: a client only reads an archive through
   its index), a manifest with sizes and SHA-256s, the parts (PMTiles v3, at most 400 MB each), the attribution files,
   and `_build/` records of the finished shards.
-- **Built by:** `tools/build_bnwt.py`, from a **pinned** BeamNG.Earth release tag or commit, in the data repo's
+- **Built by:** `tools/build_bnwt.py`, from a **pinned** RealNG release tag or commit, in the data repo's
   `bnwt` workflow: thousands of shards spread over many jobs, resumable.
 - **How often:** monthly (the 26th, after Overture's release), plus by hand.
 - **Size:** roughly 200 GB per world release (estimate). Not edge-cached, so every read is an R2 read.
@@ -403,7 +403,7 @@ decision blocks (see below).
   `cip<FORMAT>/<release>/latest.json` (`{"build": ...}`, written **last**: what clients read first), and
   `cip<FORMAT>/<release>/open/<plan key>.json` (`{"build": ...}`: the build a later run of the same code and switches
   resumes).
-- **Built by:** `tools/build_cip.py --world` from a **pinned** BeamNG.Earth release tag or commit, in the data repo's
+- **Built by:** `tools/build_cip.py --world` from a **pinned** RealNG release tag or commit, in the data repo's
   `cip` workflow (after `bnwt`: the builder reads Overture through the release's BNWT archives). Every weekly dataset
   is decided once per build (`--write-pins`; its pin set is part of the build id) and every shard reads exactly those
   builds from their build-addressed folders (`--pins`), so a weekly data build landing during the multi-day planet
@@ -545,7 +545,7 @@ complex code:
   data repo itself (`tools/aerial_ci.py`, `tools/bnwt_ci.py`) and `aws-cli`. The checker rejects the whole artifact
   if any file is not what its record says: a pack's header against its path, a part's size and SHA-256 against its
   shard's record.
-- **Pinned code.** `bnwt` runs BeamNG.Earth's `tools/build_bnwt.py` at one `code_ref` for the whole run: a release
+- **Pinned code.** `bnwt` runs RealNG's `tools/build_bnwt.py` at one `code_ref` for the whole run: a release
   tag or a full commit SHA, never a branch (by default the latest published release, never a dev pre-release).
   `aerial` uses a pinned copy of the builder that lives in the data repo.
 - **Pinned actions.** Third-party actions in these workflows are pinned by full commit SHA, not by tag.
@@ -577,7 +577,7 @@ small always-on Linux box behind a reverse proxy with TLS, at `https://earth.tgf
 
 | endpoint | what |
 |---|---|
-| `POST /announce`, `GET /servers` | the BeamMP server list shown in the game's BeamNG.Earth tab. A server can only list itself: the address is the one the request comes from. Kept in memory only. |
+| `POST /announce`, `GET /servers` | the BeamMP server list shown in the game's RealNG tab. A server can only list itself: the address is the one the request comes from. Kept in memory only. |
 | `POST /telemetry` | the anonymous usage and performance reports ([TELEMETRY.md](../TELEMETRY.md)), added to totals; individual reports are not kept |
 | `GET /players`, `/performance`, `/stats...` | the public statistics pages, built from those totals |
 | `POST /report` | player reports sent from the in-game reporter. **Private** and **rate-limited** (TELEMETRY.md, "Reports you send") |
@@ -796,7 +796,7 @@ with `{"lidarz": {"enabled": true}}` in the switch file once the place's blocks 
 
 ## Client settings (environment variables)
 
-These are read by the BeamNG.Earth server on the player's PC (`server/`). Set them in the environment that starts the
+These are read by the RealNG server on the player's PC (`server/`). Set them in the environment that starts the
 launcher or `run_server.sh` / `run_server.bat`. With the launcher you can also pass them to the server alone as
 `BNGE_SERVER_ENV="NAME=value NAME2=value2"`.
 
