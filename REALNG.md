@@ -193,6 +193,21 @@ complex (a radius) or a feature id. `tools/building_look.py add --lat .. --lon .
 colour from a photo. Its content digest is in the buildings' cache keys. **Not done:** a photo mapped onto the facade
 as a texture (windows, balconies, signage); that needs a material and texture pipeline in the mod.
 
+### 12. Wall colours should come from the real world, automatically
+
+**Finding:** most buildings have no mapped facade colour (OSM's `building:colour` already comes from the prebuilt
+shards, `osmcolours.py`), so they take a procedural regional colour.
+
+**Done in RealNG:** `server/streetlooks.py` (`BNE_STREET_LOOKS`, default `on`) samples Mapillary street photos
+in the background while tiles build: photos 8-60 m from a building and facing it, the part where its wall stands,
+sky and foliage dropped, the median of up to three. One colour per building is kept in `<cache>/streetlooks`; it fills
+`facade_color` only where Overture/OSM have none and no `building_looks.json` entry exists. Needs a free token:
+`MAPILLARY_TOKEN` or the first line of `~/.config/realng/mapillary_token`; without one it stays off and logs why.
+The colours are read once per server start (their digest keys the buildings), so buildings sampled during a run show
+from the next start. **Not tested against the live API** (unit tests use recorded-shape replies and synthetic images);
+colours are approximate (trees, cars, a nearer building in front, the light). **Next:** reject occluded photos with the
+neighbouring footprints, a second source (KartaView), window and balcony rhythm from the same photos.
+
 ## RealNG defaults
 
 The normal entry points (`start.py`, `launcher.py`) now set these before the server starts,
@@ -207,6 +222,7 @@ unless the player set them by hand:
 | `BNE_BLD_LOD_PX` | `1200` | near building meshes keep windows/porches/roof detail farther out (upstream 2700) |
 | `BNE_UNDER_WALLS` | `on` | an underpass dip is re-cut as a full-depth trench with retaining walls |
 | `BNE_COMMUNITY_GATES` | `names` | open lift gates where a road enters a gated residential area (`server/communitygates.py`) |
+| `BNE_STREET_LOOKS` | `on` | wall colours from Mapillary photos where none is mapped (needs `MAPILLARY_TOKEN`) |
 
 These are the same switches the upstream settings page exposes (the first two only by
 environment today). They are in the plan/tile cache keys, so the first start after switching

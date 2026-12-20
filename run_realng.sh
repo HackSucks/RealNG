@@ -25,6 +25,7 @@ fi
 #   BNE_STREET_NAMES=off        no street-name blades
 #   BNE_BLD_LOD_PX=2700         the upstream near-building LOD distance
 #   BNE_UNDER_WALLS=off         plain underpass troughs
+#   BNE_STREET_LOOKS=off        no wall colours from street photos
 #   BNE_COMMUNITY_GATES=off     no inferred gates at gated residential areas (on = tagged only, closed = boom down)
 #   BNE_GRADE_GUARD=off         no last-pass grade/crest guard on roads
 #   BNE_ROAD_FOLLOW=off         roads as the upstream default grades them
@@ -36,6 +37,7 @@ export BNE_STREET_NAMES="${BNE_STREET_NAMES:-on}"
 export BNE_BLD_LOD_PX="${BNE_BLD_LOD_PX:-1200}"
 export BNE_UNDER_WALLS="${BNE_UNDER_WALLS:-on}"
 export BNE_COMMUNITY_GATES="${BNE_COMMUNITY_GATES:-names}"
+export BNE_STREET_LOOKS="${BNE_STREET_LOOKS:-on}"     # needs MAPILLARY_TOKEN or ~/.config/realng/mapillary_token
 for v in BNE_GRADE_GUARD BNE_ROAD_FOLLOW BNE_FAST_DECK_ENDS BNE_FAST_GAP BNE_FAST_DECK_GROUND BNE_FOOT_CLEAR; do
     [ -n "${!v+x}" ] || export "$v=on"
 done

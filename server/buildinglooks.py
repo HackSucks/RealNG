@@ -19,6 +19,8 @@ import os
 
 import numpy as np
 
+import streetlooks
+
 log = logging.getLogger("earthd.buildinglooks")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -96,6 +98,11 @@ def identity():
     return load()[1]
 
 
+def _colour(v):
+    """Is v a colour value (a non-empty string; Overture's missing ones are None / NaN)?"""
+    return isinstance(v, str) and bool(v.strip())
+
+
 def _inside(e, n, x, y):
     """Is (x, y) inside the ring (e, n) (closed or open)? Ray casting."""
     xs, ys = np.asarray(e, np.float64), np.asarray(n, np.float64)
@@ -129,11 +136,21 @@ def apply(at, frame, e, n, ids=()):
     """at (a building's attribute dict) with the matching entries' values set; ids: the feature's ids (id, source
     record). A later entry wins over an earlier one. at is returned unchanged when nothing matches."""
     entries, _digest = load()
-    if not entries:
-        return at
-    ids = {str(i) for i in ids if i is not None}
-    cx, cy = float(np.mean(e[:-1])), float(np.mean(n[:-1]))
+    ids = [str(i) for i in ids if i is not None]
     out = None
+    street = None
+    if streetlooks.ON and ids and not _colour(at.get("facade_color")):
+        street = streetlooks.lookup(ids[0])            # (a mapped colour wins; so does a manual entry, below)
+        if street is None:
+            streetlooks.want(ids[0], frame, e, n)
+    if not entries and street is None:
+        return at
+    ids = set(ids)
+    cx, cy = float(np.mean(e[:-1])), float(np.mean(n[:-1]))
+    if street is not None:
+        out = dict(at)
+        out["facade_color"] = street
+        out["_look"] = "street photos"
     for ent, x, y in _points(frame, entries):
         hit = bool(ent["id"] and ent["id"] in ids)
         if not hit and x is not None:
