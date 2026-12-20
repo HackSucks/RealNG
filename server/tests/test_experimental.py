@@ -493,8 +493,12 @@ class WiringTest(unittest.TestCase):
                 env = popen.call_args.kwargs["env"]
                 got = {k: v for k, v in env.items() if k in ALL_VARS}
                 self.assertEqual(got, want)
-                self.assertEqual({k for k in env if k.startswith("BNE_")} - set(want),
-                                 {k for k in os.environ if k.startswith("BNE_")}, "nothing else added")
+                self.assertEqual({k for k in env if k.startswith("BNE_")} - set(want) - set(launcher.REALNG_ENV),
+                                 {k for k in os.environ if k.startswith("BNE_")} - set(launcher.REALNG_ENV),
+                                 "nothing else added")
+                for k, v in launcher.REALNG_ENV.items():
+                    if not any(e.casefold() == k.casefold() for e in os.environ):
+                        self.assertEqual(env.get(k), v, "RealNG's default")
 
     def test_launcher_failed_read_gives_the_defaults(self):
         import launcher
@@ -506,6 +510,8 @@ class WiringTest(unittest.TestCase):
 
     def test_start_py(self):
         import start
+        import launcher
+        self.assertEqual(start.REALNG_ENV, launcher.REALNG_ENV, "start.py and the launcher share the RealNG defaults")
         with tempfile.TemporaryDirectory() as folder:
             write_settings(folder, {"version": 5, "expAiTunnels": True, "roadSigns": False, "expDropRails": False,
                                     "expCliffWalls": False})

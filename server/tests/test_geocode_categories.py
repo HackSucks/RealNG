@@ -183,7 +183,7 @@ class CategoriesTest(unittest.TestCase):
             self.assertFalse(p.allow_prefetch)
             self.assertTrue(p.interactive_only)
         self.assertEqual(nf.POLICIES['nominatim.openstreetmap.org'].rate, 1)
-        self.assertIn('BeamNG', nf.USER_AGENT)
+        self.assertIn('RealNG', nf.USER_AGENT)
 
     def test_distance_across_date_line_and_global(self):
         self.assertAlmostEqual(g.category_km(0, 179.9, 0, -179.9), 22.239, places=2)

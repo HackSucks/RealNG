@@ -17,6 +17,7 @@ import logging
 import re
 
 import dmath
+import dnp
 import geocode
 import mapcells
 
@@ -44,7 +45,7 @@ def _cells(lat, lon, radius_m, limit):
     # by the distance to the cell's box centre (cheap and good enough to keep the near cells)
     def centre(k):
         clat, clon = k.center()
-        return (clat - lat) ** 2 + ((clon - lon) * dmath.cos(dmath.radians(lat))) ** 2
+        return dnp.sq(clat - lat) + dnp.sq((clon - lon) * dmath.cos(dmath.radians(lat)))
     return sorted(keys, key=centre)[:limit]
 
 
