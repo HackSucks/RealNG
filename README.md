@@ -190,7 +190,9 @@ Before sending code, read [CONTRIBUTING.md](https://github.com/HackSucks/RealNG/
   (`BNE_TUNNEL_CHAINS=off`, `BNE_TUNNEL_BURY=off` for the old behaviour).
 - Water: the sea with real depth (cars sink), lakes, and rivers kept beside the roads.
 - Airports with graded, marked runways; racetracks (circuits, ovals and pit lanes, with their real banking);
-  landmarks such as the pyramids of Giza.
+  landmarks such as the pyramids of Giza and world-famous structures modelled from their published dimensions
+  (the Eiffel Tower, Arc de Triomphe, Big Ben, Colosseum, Statue of Liberty, Taj Mahal, Brandenburg Gate, Burj
+  Khalifa, Sydney Opera House and Sagrada Família).
 
 **Time, weather and physics**
 - **Real time**: the sun, moon and stars are where they really are for the place, the date and the clock

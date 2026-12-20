@@ -142,6 +142,21 @@ Typing reads only cells already on disk; Enter fetches the missing ones. The map
 name Overture Maps too. This is what makes "Bazyan", "Zoya Restaurant" or "White Plus"
 findable without a working Photon.
 
+### 8. Cities still need recognizable real-world buildings
+
+**Finding:** generic procedural buildings (even with regional styles and mapped colours) are not
+enough to make a city read as itself. The upstream landmark registry had only five models (Eiffel
+Tower, Arc de Triomphe, Big Ben, Colosseum, Statue of Liberty).
+
+**Done in RealNG:** added landmark models from published dimensions, driven by their OSM
+`src_record` and footprint (`server/landmarks.py`): the Taj Mahal, Brandenburg Gate, Burj
+Khalifa, Sydney Opera House and Sagrada Família, with near/lite meshes and collision shapes.
+Existing building-part handling still draws structures that already have detailed Overture parts
+(for example the Empire State Building).
+
+**Next:** more real-world facade detail and mapped signage for ordinary buildings, plus more
+landmarks as their OSM footprints allow.
+
 ## RealNG defaults
 
 The normal entry points (`start.py`, `launcher.py`) now set these before the server starts,

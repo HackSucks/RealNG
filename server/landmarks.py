@@ -29,7 +29,8 @@ LANDMARK = "landmark"           # the Spec class of a landmark (its name in Spec
 
 # OSM element ("w" a way, "r" a relation: a footprint with a courtyard) and id -> name
 WAYS = {("w", 5013364): "eiffel", ("w", 226413508): "arc", ("w", 123557148): "bigben", ("r", 1834818): "colosseum",
-        ("w", 32965412): "liberty"}
+        ("w", 32965412): "liberty", ("w", 375257537): "taj", ("w", 518071791): "brandenburg",
+        ("w", 446646206): "burj", ("r", 9596872): "sydney", ("r", 9194723): "sagrada"}
 
 
 def of(src_record):
@@ -709,11 +710,371 @@ def liberty_collision(m, spec, gmin, mat):
     _lbox(m, P, -5.2, 5.2, -4.4, 4.4, gmin + SOL_BASE_Z, gmin + SOL_BASE_Z + 34.0, mat)
 
 
+
+
+# ------------------------------------------------------------------------------------------- shared model helpers
+
+
+def _rect(hx, hy, x=0.0, y=0.0):
+    """A counter-clockwise rectangle in local (u, v) coordinates."""
+    return [(x - hx, y - hy), (x + hx, y - hy), (x + hx, y + hy), (x - hx, y + hy)]
+
+
+def _circle(cx, cy, r, n, rot=0.0, aspect=1.0):
+    """A counter-clockwise, optionally elliptical ring."""
+    return [(cx + r * dmath.cos(rot + 2 * math.pi * k / n),
+             cy + aspect * r * dmath.sin(rot + 2 * math.pi * k / n)) for k in range(n)]
+
+
+def _tube(m, P, ring0, z0, ring1, z1, mat, cap=True, bottom=False):
+    """Side quads between two equal-length local rings, with an optional top and bottom cap."""
+    uv = (0.0, 0.0)
+    n = len(ring0)
+    for k in range(n):
+        a, b = ring0[k], ring0[(k + 1) % n]
+        c, d = ring1[(k + 1) % n], ring1[k]
+        m.quad((*P(*a), z0), (*P(*b), z0), (*P(*c), z1), (*P(*d), z1), uv, uv, uv, uv, mat)
+    if cap:
+        m.poly([(*P(*a), z1) for a in ring1], [uv] * n, mat)
+    if bottom:
+        m.poly([(*P(*a), z0) for a in ring0[::-1]], [uv] * n, mat)
+
+
+def _prism(m, P, ring, z0, z1, mat, cap=True, bottom=False):
+    _tube(m, P, ring, z0, ring, z1, mat, cap=cap, bottom=bottom)
+
+
+def _frustum(m, P, cx, cy, r0, r1, n, z0, z1, mat, rot=0.0, aspect=1.0, cap=True):
+    _tube(m, P, _circle(cx, cy, r0, n, rot, aspect), z0, _circle(cx, cy, r1, n, rot, aspect), z1, mat, cap=cap)
+
+
+def _dome(m, P, cx, cy, profile, z0, mat, n=16, aspect=1.0, rot=0.0, lite=False):
+    """A dome/onion from [(height above z0, radius), ...], closed at the top."""
+    if lite:
+        n = max(6, n // 2)
+    rings = [(_circle(cx, cy, r, n, rot, aspect), z0 + h) for h, r in profile]
+    for (a, za), (b, zb) in zip(rings[:-1], rings[1:]):
+        _tube(m, P, a, za, b, zb, mat, cap=False)
+    top_ring, zt = rings[-1]
+    m.poly([(*P(*a), zt) for a in top_ring], [(0.0, 0.0)] * n, mat)
+
+
+def _gable(m, P, x0, x1, y0, y1, z_eave, z_ridge, mat):
+    """A gable roof over a local rectangle, the ridge along u."""
+    uv = (0.0, 0.0)
+    p = [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)]
+    r0, r1 = P(x0, (y0 + y1) / 2), P(x1, (y0 + y1) / 2)
+    m.quad((p[0][0], p[0][1], z_eave), (p[1][0], p[1][1], z_eave), (r1[0], r1[1], z_ridge),
+           (r0[0], r0[1], z_ridge), uv, uv, uv, uv, mat)
+    m.quad((p[2][0], p[2][1], z_eave), (p[3][0], p[3][1], z_eave), (r0[0], r0[1], z_ridge),
+           (r1[0], r1[1], z_ridge), uv, uv, uv, uv, mat)
+    m.tri((p[0][0], p[0][1], z_eave), (p[3][0], p[3][1], z_eave), (r0[0], r0[1], z_ridge), uv, uv, uv, mat)
+    m.tri((p[1][0], p[1][1], z_eave), (r1[0], r1[1], z_ridge), (p[2][0], p[2][1], z_eave), uv, uv, uv, mat)
+
+
+def _wall_panel(m, P, pts, axis, side, at, mat):
+    """A two-sided polygon on the wall plane axis*at: pts are (across, height)."""
+    out = []
+    for a, z in pts:
+        x, y = (side * at, a) if axis == "x" else (a, side * at)
+        out.append((*P(x, y), z))
+    uv = (0.0, 0.0)
+    m.poly(out, [uv] * len(out), mat)
+    m.poly(out[::-1], [uv] * len(out), mat)
+
+
+# ------------------------------------------------------------------------------------------- the Taj Mahal
+
+# (1632-1653, Ustad Ahmad Lahori: the white Makrana marble mausoleum on its 100 m square plinth, the chamfered
+# square tomb 57 m on a side with its four pishtaq arches, the 73 m onion dome and finial, four chhatris and four
+# 40.6 m minarets at the plinth's corners. The map's OSM way is the whole plinth.)
+TAJ_H = 73.0
+TAJ_COLOUR = (238, 234, 224, 255)
+TAJ_SHADE = (120, 110, 96, 255)
+TAJ_PLINTH_H = 7.0
+TAJ_MAIN_TOP = 29.0
+TAJ_DOME_TOP = 60.0
+TAJ_DRUM_R = 8.6
+TAJ_DOME = ((0.0, 8.6), (1.5, 10.8), (4.2, 11.7), (7.8, 10.2), (11.4, 7.2), (15.0, 4.0), (18.0, 1.4), (22.0, 0.12))
+TAJ_ARCH = ((-8.0, 8.0), (8.0, 8.0), (8.0, 21.0), (5.0, 26.0), (0.0, 29.0), (-5.0, 26.0), (-8.0, 21.0))
+
+
+def taj(m, spec, gmin, mat, lite=False, tokens=None):
+    """The Taj Mahal on its square plinth."""
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    W, D = max(hl, 26.0), max(hw, 26.0)
+    S = min(W, D) * 0.55
+    ch = S * 0.32
+    n = 8 if lite else 20
+    grave = (mat[0], TAJ_SHADE)
+    # the plinth and the chamfered octagonal tomb
+    _lbox(m, P, -W, W, -D, D, gmin - 1.0, gmin + TAJ_PLINTH_H, mat)
+    octo = [(S - ch, -S), (S, -S + ch), (S, S - ch), (S - ch, S), (-S + ch, S), (-S, S - ch),
+            (-S, -S + ch), (-S + ch, -S)]
+    _prism(m, P, octo, gmin + TAJ_PLINTH_H, gmin + TAJ_MAIN_TOP, mat)
+    _prism(m, P, [(x * 1.035, y * 1.035) for x, y in octo], gmin + TAJ_MAIN_TOP - 1.1,
+           gmin + TAJ_MAIN_TOP + 0.8, mat)
+    # the four pishtaq arches (dark recesses)
+    for axis, side, at in (("x", 1, S + 0.05), ("x", -1, S + 0.05), ("y", 1, S + 0.05), ("y", -1, S + 0.05)):
+        pts = [(a, gmin + z) for a, z in TAJ_ARCH]
+        _wall_panel(m, P, pts, axis, side, at, grave)
+    # the drum, onion dome, and finial
+    _frustum(m, P, 0.0, 0.0, TAJ_DRUM_R, TAJ_DRUM_R, n, gmin + TAJ_MAIN_TOP, gmin + TAJ_MAIN_TOP + 9.0, mat)
+    _dome(m, P, 0.0, 0.0, [(TAJ_MAIN_TOP + 9.0 + h, r * (TAJ_DRUM_R / 8.6)) for h, r in TAJ_DOME],
+          gmin, mat, n=n, lite=lite)
+    beam(m, (c[0], c[1], gmin + TAJ_DOME_TOP), (c[0], c[1], gmin + TAJ_H), 0.55 if lite else 0.35, mat,
+         up=(1.0, 0.0, 0.0))
+    if not lite:
+        _frustum(m, P, 0.0, 0.0, 0.55, 0.35, 8, gmin + TAJ_DOME_TOP - 5.0, gmin + TAJ_DOME_TOP - 2.5, mat)
+    # the four chhatris on the roof, at the corners of the main block
+    cs = S * 0.62
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * cs, sy * cs
+            _lbox(m, P, x - 2.2, x + 2.2, y - 2.2, y + 2.2, gmin + TAJ_MAIN_TOP, gmin + TAJ_MAIN_TOP + 3.8, mat)
+            _dome(m, P, x, y, [(0.0, 2.2), (1.6, 2.1), (3.2, 1.3), (4.0, 0.15)],
+                  gmin + TAJ_MAIN_TOP + 3.8, mat, n=8 if not lite else 6, lite=lite)
+    # the four minarets at the plinth corners (40.6 m)
+    moff = min(W, D) - min(W, D) * 0.13
+    mr = max(1.8, min(W, D) * 0.043)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * moff, sy * moff
+            _frustum(m, P, x, y, mr * 1.06, mr * 0.88, n, gmin + TAJ_PLINTH_H, gmin + 36.6, mat)
+            for zb in (17.0, 27.0, 34.0):
+                if not lite:
+                    _frustum(m, P, x, y, mr * 0.88, mr * 1.38, n, gmin + zb, gmin + zb + 0.65, mat)
+                    _frustum(m, P, x, y, mr * 1.38, mr * 1.15, n, gmin + zb + 0.65, gmin + zb + 1.0, mat)
+            _dome(m, P, x, y, [(0.0, mr * 1.15), (1.8, mr * 1.05), (3.2, mr * 0.55), (4.0, 0.12)],
+                  gmin + 36.6, mat, n=8 if not lite else 6, lite=lite)
+
+
+def taj_collision(m, spec, gmin, mat):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    W, D = max(hl, 26.0), max(hw, 26.0)
+    S = min(W, D) * 0.55
+    _lbox(m, P, -W, W, -D, D, gmin - 1.0, gmin + TAJ_PLINTH_H, mat)
+    _lbox(m, P, -S, S, -S, S, gmin + TAJ_PLINTH_H, gmin + TAJ_MAIN_TOP, mat)
+    moff = min(W, D) * 0.87
+    mr = max(1.8, min(W, D) * 0.043)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            _lbox(m, P, sx * moff - mr, sx * moff + mr, sy * moff - mr, sy * moff + mr,
+                  gmin + TAJ_PLINTH_H, gmin + 36.6, mat)
+
+
+# ------------------------------------------------------------------------------------------- Brandenburg Gate
+
+# (Carl Gotthard Langhans, 1788-1791: 26 m high, 35 m wide, the 12 Doric columns in two rows of six, the
+# entablature and attic, and Schadow's Quadriga above. Sandstone, lit at night.)
+BG_H = 26.0
+BG_COLOUR = (203, 190, 160, 255)
+BG_COL_H = 15.0
+BG_ENT_TOP = 20.0
+BG_ATTIC_TOP = 23.0
+
+
+def brandenburg(m, spec, gmin, mat, lite=False, tokens=None):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    W, D = max(hl, 10.0), max(hw, 4.0)
+    # base step
+    _lbox(m, P, -W, W, -D, D, gmin - 1.0, gmin + 0.8, mat)
+    ncol = 6
+    xs = [-(W - 2.2) + 2 * (W - 2.2) * k / (ncol - 1) for k in range(ncol)]
+    rows = (-D * 0.58, D * 0.58)
+    cr = max(0.65, min(W * 0.035, D * 0.12))
+    nc = 8 if not lite else 6
+    for y in rows:
+        for x in xs:
+            _frustum(m, P, x, y, cr, cr * 0.92, nc, gmin + 0.8, gmin + BG_COL_H, mat)
+            if not lite:
+                _lbox(m, P, x - cr * 1.15, x + cr * 1.15, y - cr * 1.15, y + cr * 1.15,
+                      gmin + BG_COL_H - 0.8, gmin + BG_COL_H, mat)
+    _lbox(m, P, -W - 0.3, W + 0.3, -D * 0.86, D * 0.86, gmin + BG_COL_H, gmin + BG_ENT_TOP, mat)
+    _lbox(m, P, -W * 0.97, W * 0.97, -D * 0.78, D * 0.78, gmin + BG_ENT_TOP, gmin + BG_ATTIC_TOP, mat)
+    # the Quadriga: four horses side by side, the chariot behind them and the winged figure
+    z0 = gmin + BG_ATTIC_TOP
+    if lite:
+        _lbox(m, P, -2.8, 2.8, -2.0, 2.0, z0, gmin + BG_H, mat)
+        return
+    for x in (-2.1, -0.7, 0.7, 2.1):
+        _lbox(m, P, x - 0.42, x + 0.42, -2.4, 1.3, z0 + 0.5, z0 + 1.9, mat)       # body
+        _lbox(m, P, x - 0.28, x + 0.28, 1.2, 2.0, z0 + 1.4, z0 + 2.5, mat)       # neck/head
+        for yy in (-2.1, 1.0):
+            _lbox(m, P, x - 0.15, x + 0.15, yy - 0.15, yy + 0.15, z0, z0 + 0.8, mat)
+    _lbox(m, P, -1.9, 1.9, -3.4, -2.2, z0 + 0.2, z0 + 1.8, mat)                   # chariot
+    _lbox(m, P, -0.35, 0.35, -3.0, -2.5, z0 + 1.8, z0 + 2.6, mat)                 # figure and staff
+    beam(m, (c[0], c[1], z0 + 1.6), (c[0], c[1], gmin + BG_H - 0.1), 0.12, mat)
+    # its wings, two flat triangles off the shoulders
+    for sx in (-1, 1):
+        p0 = (*P(sx * 0.3, -2.7), z0 + 2.4)
+        p1 = (*P(sx * 1.5, -2.9), z0 + 2.9)
+        p2 = (*P(sx * 0.6, -2.7), z0 + 2.9)
+        for q0, q1, q2 in ((p0, p1, p2), (p0, p2, p1)):
+            m.tri(q0, q1, q2, (0.0, 0.0), (0.0, 0.0), (0.0, 0.0), mat)
+
+
+def brandenburg_collision(m, spec, gmin, mat):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    W, D = max(hl, 10.0), max(hw, 4.0)
+    cr = max(0.65, min(W * 0.035, D * 0.12))
+    xs = [-(W - 2.2) + 2 * (W - 2.2) * k / 5 for k in range(6)]
+    for y in (-D * 0.58, D * 0.58):
+        for x in xs:
+            _lbox(m, P, x - cr, x + cr, y - cr, y + cr, gmin - 1.0, gmin + BG_COL_H, mat)
+    _lbox(m, P, -W, W, -D * 0.86, D * 0.86, gmin + BG_COL_H, gmin + BG_H, mat)
+
+
+# ------------------------------------------------------------------------------------------- Burj Khalifa
+
+# (Adrian Smith/SOM, 2004-2010: 828 m, the Y-shaped footprint, stepped setbacks and the tapering spire.)
+BURJ_H = 828.0
+BURJ_COLOUR = (176, 190, 204, 255)
+BURJ_TIERS = ((0.0, 140.0, 29.0, 26.0), (140.0, 280.0, 23.2, 21.0), (280.0, 380.0, 19.0, 17.0),
+              (380.0, 480.0, 15.2, 13.2), (480.0, 560.0, 11.8, 9.8), (560.0, 620.0, 8.4, 6.8),
+              (620.0, 680.0, 5.7, 4.3), (680.0, 730.0, 3.5, 2.5), (730.0, 780.0, 2.0, 1.25),
+              (780.0, BURJ_H, 0.82, 0.10))
+
+
+def burj(m, spec, gmin, mat, lite=False, tokens=None):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    n = 6 if lite else 8
+    for z0, z1, r0, r1 in BURJ_TIERS:
+        _frustum(m, P, 0.0, 0.0, r0, r1, n, gmin + z0, gmin + z1, mat, rot=math.pi / n)
+    # four small projecting wings round the base (the Y plan's shoulders)
+    if not lite:
+        for k in range(3):
+            a = 2 * math.pi * k / 3
+            x, y = 18.0 * dmath.cos(a), 18.0 * dmath.sin(a)
+            _lbox(m, P, x - 2.6, x + 2.6, y - 9.0, y + 9.0, gmin, gmin + 95.0, mat)
+
+
+def burj_collision(m, spec, gmin, mat):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    _lbox(m, P, -24.0, 24.0, -24.0, 24.0, gmin - 1.0, gmin + 180.0, mat)
+
+
+# ------------------------------------------------------------------------------------------- Sydney Opera House
+
+# (Jørn Utzon, 1959-1973: the 183 m podium and the white shell roofs, the highest 67 m above the harbour.)
+SYDNEY_H = 67.0
+SYDNEY_COLOUR = (240, 238, 230, 255)
+SYDNEY_PODIUM = (164, 160, 150, 255)
+SYDNEY_PODIUM_H = 8.0
+
+
+def _sail(m, P, cx, cy, a, b, z_base, height, mat, n=14, lite=False):
+    """A white shell: a curved fan from a base arc to a high tip."""
+    if lite:
+        n = 6
+    apex = (cx - a * 0.55, cy, z_base + height)
+    pts = [(cx + a * dmath.cos(t), cy + b * dmath.sin(t)) for t in
+           [(-math.pi / 2) + math.pi * k / n for k in range(n + 1)]]
+    uv = (0.0, 0.0)
+    for p, q in zip(pts[:-1], pts[1:]):
+        a0, a1 = (*P(*p), z_base), (*P(*q), z_base)
+        m.tri(apex, a0, a1, uv, uv, uv, mat)
+        m.tri(apex, a1, a0, uv, uv, uv, mat)
+
+
+def sydney(m, spec, gmin, mat, lite=False, tokens=None):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    W, D = min(max(hl, 30.0), 95.0), min(max(hw, 25.0), 68.0)
+    podium = (mat[0], SYDNEY_PODIUM)
+    _lbox(m, P, -W, W, -D, D, gmin - 1.0, gmin + 4.0, podium)
+    _lbox(m, P, -W * 0.94, W * 0.94, -D * 0.92, D * 0.92, gmin + 4.0, gmin + SYDNEY_PODIUM_H, podium)
+    zb = gmin + SYDNEY_PODIUM_H
+    # the three shell groups: Concert Hall, Opera Theatre, Bennelong
+    groups = ((-0.58, 0.06, 0.18, 0.50, 59.0), (-0.30, -0.04, 0.15, 0.44, 48.0),
+              (0.02, 0.03, 0.13, 0.36, 36.0), (0.38, 0.04, 0.10, 0.27, 24.0),
+              (0.58, -0.06, 0.075, 0.19, 17.0))
+    for fx, fy, fa, fb, h in groups:
+        _sail(m, P, fx * W, fy * D, fa * W, fb * D, zb, h, mat, lite=lite)
+    # the low entry / forecourt on the far side
+    _lbox(m, P, -W * 0.70, W * 0.70, -D * 0.92, -D * 0.72, zb, zb + 3.0, podium)
+
+
+def sydney_collision(m, spec, gmin, mat):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    W, D = min(max(hl, 30.0), 95.0), min(max(hw, 25.0), 68.0)
+    _lbox(m, P, -W, W, -D, D, gmin - 1.0, gmin + SYDNEY_PODIUM_H, mat)
+
+
+# ------------------------------------------------------------------------------------------- Sagrada Familia
+
+# (Antoni Gaudí, begun 1882: the Nativity and Passion facades' eight spires, the four evangelist towers round
+# the crossing and the 172.5 m central tower of Jesus; sandstone, lit at night.)
+SAGRADA_H = 172.5
+SAGRADA_COLOUR = (186, 166, 136, 255)
+SAGRADA_TOWERS = ((0.0, 0.0, 5.2, 172.5, 2.0), (-0.16, -0.16, 4.4, 120.0, 1.6),
+                  (0.16, -0.16, 4.4, 120.0, 1.6), (-0.16, 0.16, 4.4, 120.0, 1.6),
+                  (0.16, 0.16, 4.4, 120.0, 1.6))
+
+
+def sagrada(m, spec, gmin, mat, lite=False, tokens=None):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    W, D = min(max(hl * 0.82, 28.0), 58.0), min(max(hw * 0.82, 22.0), 46.0)
+    # nave and transept
+    _lbox(m, P, -W * 0.55, W * 0.55, -D * 0.36, D * 0.36, gmin - 1.0, gmin + 44.0, mat)
+    _lbox(m, P, -W * 0.24, W * 0.24, -D * 0.62, D * 0.62, gmin - 1.0, gmin + 38.0, mat)
+    _gable(m, P, -W * 0.55, W * 0.55, -D * 0.36, D * 0.36, gmin + 44.0, gmin + 55.0, mat)
+    # apse at the east end
+    _frustum(m, P, W * 0.55, 0.0, D * 0.32, D * 0.28, 12 if not lite else 6, gmin - 1.0, gmin + 34.0, mat)
+    # the four Nativity and four Passion towers
+    for sx in (-1, 1):
+        for fy, h in ((-0.46, 94.0), (-0.16, 108.0), (0.16, 108.0), (0.46, 94.0)):
+            x = sx * W * 0.60
+            _sagrada_tower_named(m, P, c, x, fy * D, max(2.6, W * 0.055), gmin + 0.0, gmin + h, 1.1, mat, lite)
+    # the four evangelist towers around the crossing
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            _sagrada_tower_named(m, P, c, sx * W * 0.20, sy * D * 0.24, max(3.4, W * 0.07),
+                                 gmin + 38.0, gmin + 118.0, 1.5, mat, lite)
+    # the central tower of Jesus, with its cross
+    _sagrada_tower_named(m, P, c, 0.0, 0.0, max(4.6, W * 0.095), gmin + 44.0, gmin + SAGRADA_H - 4.5, 1.9, mat, lite)
+    zt = gmin + SAGRADA_H - 4.5
+    beam(m, (c[0], c[1], zt), (c[0], c[1], gmin + SAGRADA_H), 0.9, mat, up=(1.0, 0.0, 0.0))
+    beam(m, (c[0] - 1.8, c[1], zt + 2.8), (c[0] + 1.8, c[1], zt + 2.8), 0.55, mat)
+
+
+def _sagrada_tower_named(m, P, c, x, y, r, z0, z1, top_r, mat, lite=False):
+    n = 4 if lite else 8
+    px, py = P(x, y)
+    rings = ((r, z0), (r * 0.82, z0 + (z1 - z0) * 0.55), (r * 0.58, z0 + (z1 - z0) * 0.78),
+             (r * 0.34, z0 + (z1 - z0) * 0.92), (top_r, z1))
+    for (ra, za), (rb, zb) in zip(rings[:-1], rings[1:]):
+        _frustum(m, P, x, y, ra, rb, n, za, zb, mat, rot=math.pi / 4)
+    beam(m, (px, py, z1), (px, py, z1 + 4.0), top_r * 1.3, mat, up=(1.0, 0.0, 0.0))
+
+
+def sagrada_collision(m, spec, gmin, mat):
+    c, u, v, hl, hw = _oriented(spec)
+    P = _local(c, u, v)
+    W, D = min(max(hl * 0.82, 28.0), 58.0), min(max(hw * 0.82, 22.0), 46.0)
+    _lbox(m, P, -W * 0.55, W * 0.55, -D * 0.36, D * 0.36, gmin - 1.0, gmin + 44.0, mat)
+    _lbox(m, P, -W * 0.24, W * 0.24, -D * 0.62, D * 0.62, gmin - 1.0, gmin + 38.0, mat)
+    _lbox(m, P, -3.0, 3.0, -3.0, 3.0, gmin + 38.0, gmin + 120.0, mat)
+
+
 BUILDERS = {"eiffel": (eiffel, eiffel_collision, EIFFEL_ANTENNA_Z, EIFFEL_COLOUR, "iron"),
             "arc": (arc, arc_collision, ARC_H, ARC_COLOUR, "floodlit"),
             "bigben": (bigben, bigben_collision, BB_H, BB_COLOUR, "floodlit"),
             "colosseum": (colosseum, colosseum_collision, sum(COL_TIERS) + COL_ATTIC_H, COL_COLOUR, "stone"),
-            "liberty": (liberty, liberty_collision, SOL_TORCH_Z, SOL_COPPER, "stone")}
+            "liberty": (liberty, liberty_collision, SOL_TORCH_Z, SOL_COPPER, "stone"),
+            "taj": (taj, taj_collision, TAJ_H, TAJ_COLOUR, "floodlit"),
+            "brandenburg": (brandenburg, brandenburg_collision, BG_H, BG_COLOUR, "floodlit"),
+            "burj": (burj, burj_collision, BURJ_H, BURJ_COLOUR, "floodlit"),
+            "sydney": (sydney, sydney_collision, SYDNEY_H, SYDNEY_COLOUR, "floodlit"),
+            "sagrada": (sagrada, sagrada_collision, SAGRADA_H, SAGRADA_COLOUR, "floodlit")}
 
 
 # ------------------------------------------------------------------------------------------- the glue

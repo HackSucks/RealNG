@@ -238,6 +238,68 @@ class TileTest(unittest.TestCase):
         self.assertEqual(len(before), 3, "(the parts and the house)")
 
 
+class MoreLandmarksTest(unittest.TestCase):
+    def rect(self, hx, hy, angle=0.0):
+        a = math.radians(angle)
+        u = np.array([math.cos(a), math.sin(a)])
+        v = np.array([-u[1], u[0]])
+        return np.array([u * sx * hx + v * sy * hy for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+
+    def build(self, name, ring):
+        spec = bld.landmark_spec(ring, name)
+        return spec, mesh(spec)[0], mesh(spec, lite=True)[0], mesh(spec, collision=True)[0]
+
+    def test_of_the_new_structures(self):
+        for rec, name in (("w375257537@7", "taj"), ("w518071791@3", "brandenburg"),
+                          ("w446646206@12", "burj"), ("r9596872@9", "sydney"), ("r9194723@47", "sagrada")):
+            with self.subTest(rec=rec):
+                self.assertEqual(landmarks.of(rec), name)
+                self.assertIn(landmarks.material(name), bld.LANDMARK_MATERIALS)
+
+    def test_taj_mahal(self):
+        spec, P, lite, col = self.build("taj", self.rect(52.5, 52.5))
+        self.assertAlmostEqual(P[:, 2].max(), landmarks.TAJ_H, delta=0.5)
+        self.assertLessEqual(np.abs(P[:, :2]).max(), 53.0, "within its plinth footprint")
+        self.assertGreater(P[:, 2].max(), 70.0, "the finial")
+        self.assertLess(len(lite), len(P) * 0.6, "the lite version is lighter")
+        self.assertGreater(col[:, 2].max(), 35.0, "its minarets and plinth collide")
+
+    def test_brandenburg_gate(self):
+        spec, P, lite, col = self.build("brandenburg", self.rect(17.5, 8.3, 20.0))
+        self.assertAlmostEqual(P[:, 2].max(), landmarks.BG_H, delta=0.5)
+        # the central passage is open at car height between the two rows of columns
+        mid = P[(np.hypot(P[:, 0], P[:, 1]) < 2.0) & (P[:, 2] > 1.5) & (P[:, 2] < 14.0)]
+        self.assertEqual(len(mid), 0, "open through the middle")
+        self.assertEqual(len(col[(np.hypot(col[:, 0], col[:, 1]) < 2.0) & (col[:, 2] < 14.0)]), 0,
+                         "driven through the middle")
+        self.assertLess(len(lite), len(P) * 0.6)
+
+    def test_burj_khalifa(self):
+        spec, P, lite, col = self.build("burj", self.rect(30.0, 30.0))
+        self.assertAlmostEqual(P[:, 2].max(), landmarks.BURJ_H, delta=0.5)
+        low = P[P[:, 2] < 5.0]
+        high = P[P[:, 2] > 780.0]
+        self.assertGreater(np.hypot(low[:, 0], low[:, 1]).max(), 20.0, "the broad base")
+        self.assertLess(np.hypot(high[:, 0], high[:, 1]).max(), 3.0, "the tapering spire")
+        self.assertLess(len(lite), len(P))
+
+    def test_sydney_opera_house(self):
+        spec, P, lite, col = self.build("sydney", self.rect(90.0, 60.0))
+        self.assertAlmostEqual(P[:, 2].max(), landmarks.SYDNEY_H, delta=0.5)
+        self.assertLessEqual(np.abs(P[:, 0]).max(), 91.0)
+        self.assertLessEqual(np.abs(P[:, 1]).max(), 61.0)
+        self.assertLess(len(lite), len(P))
+        self.assertGreater(col[:, 2].max(), landmarks.SYDNEY_PODIUM_H - 0.5, "the podium collides")
+
+    def test_sagrada_familia(self):
+        spec, P, lite, col = self.build("sagrada", self.rect(49.5, 59.5, 30.0))
+        self.assertAlmostEqual(P[:, 2].max(), landmarks.SAGRADA_H, delta=0.5)
+        top = P[P[:, 2] > landmarks.SAGRADA_H - 8.0]
+        self.assertGreater(len(top), 0, "the central tower and cross")
+        self.assertLess(len(lite), len(P))
+        self.assertGreater(col[:, 2].max(), 100.0)
+
+
 class MaterialTest(unittest.TestCase):
     def test_its_material_is_shipped_and_lit_at_night(self):
         shapes = os.path.join(ROOT, "mod", "beamng_earth", "levels", "beamng_earth", "art", "shapes", "beamngEarth")
