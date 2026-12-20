@@ -345,8 +345,10 @@ def fuzzy(q, name):
     fq, fn = fold(q).replace(" ", ""), fold(name).replace(" ", "")
     if not fq or not fn:
         return 0.0
-    if fn.startswith(fq) or fq.startswith(fn):
+    if fn.startswith(fq):
         return 0.95
+    if fq.startswith(fn):       # a result with fewer words than asked (Sulaymaniyah for "Sulaymaniyah Heights")
+        return 0.95 * len(fn) / len(fq)
     return difflib.SequenceMatcher(None, fq, fn).ratio()
 
 

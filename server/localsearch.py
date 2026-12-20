@@ -6,12 +6,15 @@ village or the named place the player typed. This module reads the map data the 
 
 - Overture's `divisions` towns/villages/hamlets through `placenames.PlaceNames.search`;
 - Overture's `places` (POIs: restaurants, shops, service stations, and so on) in the map cells around the
-  player, so a specific place is found.
+  player, so a specific place is found;
+- Overture's `land_use` named areas (neighbourhoods, construction sites, parks, industrial and residential
+  areas), so a named area such as a district is found even when it is not a POI.
 
 `full` is the player's Enter: only then are missing cells fetched (a typing search reads what is on disk, so it
 stays fast and never holds a road request). Every result has the geocode result shape plus `local: True`.
 """
 import logging
+import re
 
 import dmath
 import geocode
@@ -26,6 +29,9 @@ TYPING_CELLS = 25               # at most this many cells read while typing
 FULL_CELLS = 80                 # ... and with Enter
 TOWN_LIMIT = 6
 POI_LIMIT = 6
+AREA_LIMIT = 6
+NAME_MIN_SCORE = 0.62           # (a local name in another spelling: Silêmanî / Sulaimani / Sulaymaniah)
+_ALIAS_SPLIT = re.compile(r"\s+[-–—|/;·]\s+|[()]")
 
 
 def _cells(lat, lon, radius_m, limit):
@@ -54,31 +60,131 @@ def _attr(layer, name, i, default=""):
     return str(v) if not isinstance(v, (float,)) else v
 
 
+def name_score(q, name):
+    """How well q matches a map name or one of its language / branch parts, 0..1. Overture names often carry
+    a second language after " - " or a branch in parentheses; matching each part keeps the first language from
+    diluting the score of a query in the other. Pure."""
+    best = 0.0
+    for part in [str(name or "")] + _ALIAS_SPLIT.split(str(name or "")):
+        part = part.strip()
+        if len(part) < geocode.MIN_CHARS:
+            continue
+        score = max(geocode.match(q, part), geocode.fuzzy(q, part))
+        if score > best:
+            best = score
+    return best
+
+
+def _area_label(cls, subtype):
+    """Readable kind of a land-use area, e.g. "construction area" or "park". Pure."""
+    cls = str(cls or "").strip().replace("_", " ")
+    subtype = str(subtype or "").strip().replace("_", " ")
+    word = cls or subtype or "area"
+    if word in ("construction", "residential", "commercial", "industrial", "retail", "institutional",
+                "recreation", "recreation ground", "urban", "rural"):
+        word += " area"
+    return word
+
+
+def _cell_layers(md, key, layers, full, kind):
+    """The asked layers of one cell: while typing only layers already on disk (never fetch); on Enter missing ones
+    are fetched (kind). A failing layer is left out without losing the others."""
+    if not full:
+        have = []
+        for layer in layers:
+            try:
+                if md.has(key, layer):
+                    have.append(layer)
+            except Exception:
+                pass
+        layers = tuple(have)
+        if not layers:
+            return {}
+    try:
+        cell = md.cell(key, layers=layers, kind=kind)
+        return cell.layers or {}
+    except Exception as ex:
+        log.debug("local search: cell %s %s: %s: %s", key, ",".join(layers), type(ex).__name__, ex)
+        if len(layers) == 1:
+            return {}
+    out = {}
+    for layer in layers:
+        try:
+            out[layer] = md.cell(key, layers=(layer,), kind=kind).layers.get(layer)
+        except Exception as ex:
+            log.debug("local search: cell %s %s: %s: %s", key, layer, type(ex).__name__, ex)
+    return out
+
+
+def _valid_point(plat, plon):
+    try:
+        plat, plon = float(plat), float(plon)
+    except (TypeError, ValueError):
+        return None
+    if plat != plat or plon != plon or not (-90.0 <= plat <= 90.0 and -180.0 <= plon <= 180.0):
+        return None
+    return plat, plon
+
+
+def areas(md, q, lat, lon, radius_m, limit, full, kind="demand"):
+    """Overture's named land-use areas around (lat, lon) matching q: [{name, detail, kind: "Area", ...}]."""
+    out = []
+    for key in _cells(lat, lon, radius_m, TYPING_CELLS if not full else FULL_CELLS):
+        layer = _cell_layers(md, key, ("land_use",), full, kind).get("land_use")
+        if layer is None:
+            continue
+        n = len(layer)
+        attrs = layer.attrs
+        names = attrs.get("name", [""] * n)
+        cxs = attrs.get("cx", [None] * n)
+        cys = attrs.get("cy", [None] * n)
+        classes = attrs.get("class", [""] * n)
+        subtypes = attrs.get("subtype", [""] * n)
+        for i in range(n):
+            name = str(names[i] or "").strip() if names[i] == names[i] else ""
+            if not name:
+                continue
+            score = name_score(q, name)
+            if score < NAME_MIN_SCORE:
+                continue
+            point = _valid_point(cys[i], cxs[i])
+            if point is None:
+                continue
+            plat, plon = point
+            dist = geocode.km(lat, lon, plat, plon)
+            label = _area_label(classes[i], subtypes[i])
+            detail = " · ".join(v for v in (label, f"{dist:.1f} km") if v)
+            out.append({"name": name, "detail": detail, "kind": "Area", "lat": plat, "lon": plon,
+                        "score": score, "local": True, "distance": float(dist)})
+    out.sort(key=lambda r: (-r["score"], r["distance"], r["name"]))
+    seen, uniq = set(), []
+    for r in out:               # (two polygons of one named area: the nearest one)
+        key = geocode.fold(r["name"])
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(r)
+        if len(uniq) >= limit:
+            break
+    return uniq
+
+
 def pois(md, q, lat, lon, radius_m, limit, full, kind="demand"):
     """Overture's named places in the cells around (lat, lon) matching q: [{name, detail, kind, lat, lon, ...}]."""
     out = []
     for key in _cells(lat, lon, radius_m, TYPING_CELLS if not full else FULL_CELLS):
-        if not full:
-            try:
-                if not md.has(key, "places"):
-                    continue
-            except Exception:
-                continue
-        try:
-            layer = md.cell(key, layers=("places",), kind=kind).layers.get("places")
-        except Exception as ex:
-            log.debug("local search: places cell %s: %s: %s", key, type(ex).__name__, ex)
-            continue
+        layer = _cell_layers(md, key, ("places",), full, kind).get("places")
         if layer is None:
             continue
         n = len(layer)
-        names = layer.attrs.get("name", [""] * n)
-        brands = layer.attrs.get("brand_name", [""] * n)
-        cats = layer.attrs.get("taxonomy", [""] * n)
-        basics = layer.attrs.get("basic_category", [""] * n)
-        status = layer.attrs.get("operating_status", [""] * n)
-        lats = layer.attrs.get("cy", [None] * n)
-        lons = layer.attrs.get("cx", [None] * n)
+        attrs = layer.attrs
+        names = attrs.get("name", [""] * n)
+        brands = attrs.get("brand_name", [""] * n)
+        cats = attrs.get("taxonomy", [""] * n)
+        basics = attrs.get("basic_category", [""] * n)
+        status = attrs.get("operating_status", [""] * n)
+        lats = attrs.get("cy", [None] * n)
+        lons = attrs.get("cx", [None] * n)
         for i in range(n):
             name = str(names[i] or "").strip()
             brand = str(brands[i] or "").strip()
@@ -87,13 +193,13 @@ def pois(md, q, lat, lon, radius_m, limit, full, kind="demand"):
                 continue
             if str(status[i] or "").lower() in ("closed", "permanently_closed"):
                 continue
-            score = max(geocode.match(q, label), geocode.fuzzy(q, label))
-            if score < 0.62:
+            score = max(name_score(q, name), name_score(q, brand))
+            if score < NAME_MIN_SCORE:
                 continue
-            try:
-                plat, plon = float(lats[i]), float(lons[i])
-            except (TypeError, ValueError):
+            point = _valid_point(lats[i], lons[i])
+            if point is None:
                 continue
+            plat, plon = point
             cat = str(cats[i] or basics[i] or "place").replace("_", " ")
             dist = geocode.km(lat, lon, plat, plon) if all(v is not None for v in (lat, lon)) else None
             detail = " · ".join(v for v in (cat, (f"{dist:.1f} km" if dist is not None else "")) if v)
@@ -136,6 +242,12 @@ def search(server, q, lat, lon, full=False):
             out += pois(md, q, lat, lon, radius, POI_LIMIT, full, kind="demand" if full else "background")
     except Exception as ex:
         log.debug("local search: places: %s: %s", type(ex).__name__, ex)
+    try:
+        md = getattr(server, "mapdata", None)
+        if md is not None:
+            out += areas(md, q, lat, lon, radius, AREA_LIMIT, full, kind="demand" if full else "background")
+    except Exception as ex:
+        log.debug("local search: areas: %s: %s", type(ex).__name__, ex)
     out.sort(key=lambda r: (-r["score"], r.get("distance", float("inf")), r["name"]))
     seen, uniq = set(), []
     for r in out:
