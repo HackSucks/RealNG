@@ -168,6 +168,31 @@ latitude as `billboardsource` expects; a way keeps its centre and a negative id)
 `--from-json` with a saved reply. Run it for the places you drive, then clear the tile cache so already
 built tiles pick the boards up. **Next:** a poster/ad texture set (the one mesh is the drag-strip board).
 
+### 10. No security gates at gated residential areas
+
+**Finding:** gates are drawn only where a `barrier=gate` / `lift_gate` point is mapped
+(`drivefeat.barrier_rows`). A gated complex is usually mapped as a residential polygon with
+`access=private` and no gate node, so its entrance had none.
+
+**Done in RealNG:** `server/communitygates.py` (`BNE_COMMUNITY_GATES`, default `names`) crosses driveable local
+roads (residential, service, unclassified, living street, tertiary) with the boundary of residential polygons
+tagged gated (`gated=yes`, `residential=gated_community`, `landuse=residential` + `access=private/permit/residents`;
+`names` mode adds names such as compound, residence, heights, villas, towers) and hands a lift gate to the existing
+barrier code: open boom, never blocking; `closed` lowers it on roads the AI does not drive. Edges made by the map
+cell clip are ignored, and a mapped gate within 20 m is kept as the only one. **Next:** a guard booth model and
+sliding-gate leaves; check on real cells (the unit tests use synthetic polygons).
+
+### 11. A named building should look like itself
+
+**Finding:** the procedural look comes from Overture's attributes; where they are absent or wrong a building is a
+generic one.
+
+**Done in RealNG:** `building_looks.json` (see `building_looks.example.json`; `server/buildinglooks.py`) sets
+facade/roof colour and material, roof shape, floors and height for a building (a point inside its footprint), a whole
+complex (a radius) or a feature id. `tools/building_look.py add --lat .. --lon .. --wall-photo wall.jpg` reads the wall
+colour from a photo. Its content digest is in the buildings' cache keys. **Not done:** a photo mapped onto the facade
+as a texture (windows, balconies, signage); that needs a material and texture pipeline in the mod.
+
 ## RealNG defaults
 
 The normal entry points (`start.py`, `launcher.py`) now set these before the server starts,

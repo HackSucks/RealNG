@@ -1,0 +1,17 @@
+{
+  "looks": [
+    {
+      "name": "example complex (copy to building_looks.json and edit)",
+      "lat": 35.6069,
+      "lon": 45.4518,
+      "radius_m": 60,
+      "set": {
+        "facade_color": "#d8c3a5",
+        "facade_material": "plaster",
+        "roof_color": "#8a3b2e",
+        "roof_shape": "flat",
+        "num_floors": 9
+      }
+    }
+  ]
+}

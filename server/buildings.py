@@ -26,6 +26,7 @@ import landmarks
 import mapgeom
 import osmml
 import nycmassing
+import buildinglooks
 import osmcolours
 import osmyears
 import ships
@@ -5516,6 +5517,7 @@ def tile_buildings(frame, x0, y0, x1, y1, layers, elev, water=None, part_layers=
                    "roof_direction", "height_src", "roof_rise")}
             if row_cols is not None and row_cols[i] != (None, None):
                 at = osmcolours.fill_from(at, row_cols[i])
+            at = buildinglooks.apply(at, frame, e, n, (key, a["src_record"][i] if a.get("src_record") is not None else None))
             if pp_records and a.get("src_record") is not None:
                 rec_ = str(a["src_record"][i]).split("@", 1)[0]
                 if rec_ in pp_records:     # (a chimney / cooling tower OSM maps as a building: structures_xy)

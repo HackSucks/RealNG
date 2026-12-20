@@ -1075,9 +1075,14 @@ class MapData:
         years' and colours' builds too ("osmyears": osmyears.identity, "osmcolours": osmcolours.identity, each frozen
         per process; "off" / "none" without one)."""
         if buildings:
+            import buildinglooks
             import osmcolours
             import osmyears
-            return dict(self.versions(), osmyears=osmyears.identity(self), osmcolours=osmcolours.identity(self))
+            v = dict(self.versions(), osmyears=osmyears.identity(self), osmcolours=osmcolours.identity(self))
+            looks = buildinglooks.identity()
+            if looks is not None:               # (the overrides file's digest: keyed only while there is one)
+                v["buildinglooks"] = looks
+            return v
         import europewalks
 
         rails = getattr(self, "rail_tags", None)
