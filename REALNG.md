@@ -175,6 +175,19 @@ These are the same switches the upstream settings page exposes (the first two on
 environment today). They are in the plan/tile cache keys, so the first start after switching
 to RealNG rebuilds the affected tiles once.
 
+### Road smoothness switches (set by `run_realng.sh` only)
+
+These are settings-page switches (`expGradeGuard`, `expRoadFollow`, part of `expRoadRevamp`), so they
+are not in `REALNG_ENV` (the launcher test pins the page's own defaults). `run_realng.sh` exports them
+as `on` unless you already set them; start the server another way and use the settings page instead.
+
+| Variable | Why |
+|---|---|
+| `BNE_GRADE_GUARD` | last pass over each tile's road plans: class grade ceilings and the crest/sag window rule |
+| `BNE_ROAD_FOLLOW` | roads below trunk class follow the land (`FOLLOW_MEDIAN_M`) |
+| `BNE_FAST_DECK_ENDS`, `BNE_FAST_GAP`, `BNE_FAST_DECK_GROUND` | the ski-ramp fixes: deck ends, range bookkeeping, deck-over-ground crests |
+| `BNE_FOOT_CLEAR` | footways over roads keep their clearance |
+
 ## Diagnostics added in RealNG
 
 ```sh
