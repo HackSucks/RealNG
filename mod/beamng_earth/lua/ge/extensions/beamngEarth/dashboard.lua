@@ -1,4 +1,4 @@
--- Satellite imagery on the vehicle's own BeamNavigator WebView while RealNG is active, with the server's road
+-- Satellite imagery on dedicated vehicle navigation displays while RealNG is active, with the server's road
 -- graph drawn over it as lines (the user, 2026-11-12, London: "Nav screeb blurry mess": the photo alone, 1 m a pixel
 -- from 10 m Sentinel-2 imagery in most of the world, showed no road to follow).
 -- BeamNavigator calls ui_uinavi.requestVehicleDashboardMap with the screen's actual material tag;
@@ -154,6 +154,13 @@ end
 
 local function applyScreen(rec)
   if rec.applied or rec.restoring then return end
+  -- gauges/genericGauges' navigationData module registers the gauge material with
+  -- initMap. That material is the whole instrument-cluster texture, not a map-only
+  -- WebView; replacing it paints over the speedometer, warnings and the rest of the
+  -- tachometer. Leave that integrated screen on BeamNG's native map renderer. A
+  -- beamNavigator screen (radio/navigation display) has no initMap and is a
+  -- dedicated map surface, so it remains eligible for the satellite page.
+  if rec.initmap ~= nil then return end
   if rec.vehicleId ~= playerVehicleId() then return end
   local target = vehicleFor(rec.vehicleId)
   if not target or type(target.queueJSUITexture) ~= 'function' then return end
