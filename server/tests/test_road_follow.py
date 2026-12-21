@@ -32,6 +32,19 @@ class FollowTest(unittest.TestCase):
             self.assertEqual(grading.profile_sigma(roads.Spec(4.0, "gravel", False, "track")),
                              grading.DIRT_SIGMA_MINOR_M)      # dirt roads as before
 
+    def test_coarse_global_elevation_keeps_the_smoothed_profile(self):
+        # (the short follow smoothing rides the 30 m global model's noise: follow only where the DEM is detailed)
+        with mock.patch.object(grading, "FOLLOW_ON", True):
+            for kw in ({}, {"coarse_terrain": True}):
+                coarse = kw.get("coarse_terrain", False)
+                self.assertEqual(grading.profile_sigma(spec("tertiary"), **kw),
+                                 grading.CLASS_SIGMA_M["tertiary"] if coarse else 6.0)
+                self.assertEqual(grading.profile_sigma(spec("primary"), **kw),
+                                 40.0 if coarse else 12.0)
+            self.assertEqual(grading.profile_sigma(spec("tertiary"), coarse=True), 20.0)
+            self.assertEqual(grading.profile_sigma(spec("unclassified"), coarse=True, coarse_terrain=False), 5.0)
+            self.assertEqual(grading.profile_sigma(roads.Spec(4.0, "gravel", False, "track")), grading.DIRT_SIGMA_MINOR_M)
+
     def test_median_shorter_below_trunk_roads_only(self):
         with mock.patch.object(grading, "FOLLOW_ON", False):
             self.assertEqual(grading.profile_median(spec("tertiary")), grading.MEDIAN_M)
@@ -42,6 +55,7 @@ class FollowTest(unittest.TestCase):
             self.assertEqual(grading.profile_median(spec("motorway")), grading.MEDIAN_M)
             self.assertEqual(grading.profile_median(spec("trunk")), grading.MEDIAN_M)
             self.assertEqual(grading.profile_median(roads.Spec(4.0, "gravel", False, "track")), grading.DIRT_MEDIAN_M)
+            self.assertEqual(grading.profile_median(spec("tertiary"), coarse_terrain=True), grading.MEDIAN_M)
         self.assertEqual(grading.MEDIAN_M, float(os.environ.get("BNE_GRADE_MEDIAN", "24")))   # (never changed in place)
 
     def test_on_keeps_a_100m_dip(self):

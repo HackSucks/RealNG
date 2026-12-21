@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -16,6 +17,7 @@ import geodesy  # noqa: E402
 import grading  # noqa: E402
 import heightmap  # noqa: E402
 import l0roads  # noqa: E402
+import roads  # noqa: E402
 from test_roads import LAT, LON, features  # noqa: E402
 
 FRAME = geodesy.EnuFrame(LAT, LON)
@@ -46,6 +48,16 @@ def corridor(lines, core, sigma=14.0, median=24.0, rank=3.0):
 def roughness(z):
     """RMS of the second difference along a line of 1 m samples (m): bumps, not the grade."""
     return float(np.sqrt(np.mean(np.diff(z, 2) ** 2)))
+
+
+class ParamsTest(unittest.TestCase):
+    def test_follow_is_for_detailed_elevation_only(self):
+        spec = roads.Spec(7.0, "paved", False, "tertiary")
+        with mock.patch.object(grading, "FOLLOW_ON", True):
+            fine = l0roads._params(spec)
+            coarse = l0roads._params(spec, True)
+        self.assertEqual(fine[1:3], (grading.FOLLOW_CLASS_SIGMA_M["tertiary"], grading.FOLLOW_MEDIAN_M))
+        self.assertEqual(coarse[1:3], (grading.CLASS_SIGMA_M["tertiary"], grading.MEDIAN_M))
 
 
 class FlattenTest(unittest.TestCase):

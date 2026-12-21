@@ -41,17 +41,17 @@ JOIN_MAX_DZ_M = 1.5         # m: a road end this near a main road's height takes
                             # ramp, left as it is; the grading's plans know more and snap up to JUNCTION_MAX_M)
 
 
-def _params(spec):
+def _params(spec, coarse_terrain=False):
     """(core half width m, sigma m, median window m, rank) of a road spec: the grading's own rules (grading.py)."""
     import grading
     core = float(spec.width) / 2 + grading.shoulder(spec)
-    sigma = grading.profile_sigma(spec)
-    median = grading.profile_median(spec)
+    sigma = grading.profile_sigma(spec, coarse_terrain=coarse_terrain)
+    median = grading.profile_median(spec, coarse_terrain)
     rank = float(grading.JUNCTION_RANK.get(spec.cls, 0)) - (0.5 if getattr(spec, "link", False) else 0.0)
     return core, float(sigma), float(median), max(rank, 0.0)
 
 
-def corridors(frame, feats_list, urban_fn, lat, lon):
+def corridors(frame, feats_list, urban_fn, lat, lon, coarse_terrain=False):
     """The ground roads of feats_list (the "roads" Features of the cells round the block, as surface.paint_roads takes
     them) near the block's points (lat, lon): (pts (m, 2) ENU of frame, starts (k + 1,), core, sigma, median, rank (k,)),
     or None when there are none."""
@@ -85,7 +85,7 @@ def corridors(frame, feats_list, urban_fn, lat, lon):
                 if len(ring) < 2:
                     continue
                 if prm is None:
-                    prm = _params(sp)
+                    prm = _params(sp, coarse_terrain)
                 rings.append(ring[:, :2])
                 params.append(prm)
     if not rings:
@@ -129,7 +129,11 @@ def post_for(frame, surface, cx, cy, size, stages=None):
         t0 = time.perf_counter()
         try:
             feats, _ = surface.roads(keep["lat"], keep["lon"])
-            cor = corridors(frame, feats, surface.urban, keep["lat"], keep["lon"]) if feats else None
+            md = getattr(surface, "md", None)
+            dem = getattr(surface, "dem", None) or getattr(md, "dem", None)
+            coarse = bool(hasattr(dem, "coarse_at") and dem.coarse_at(float(np.mean(keep["lat"])),
+                                                                      float(np.mean(keep["lon"]))))
+            cor = corridors(frame, feats, surface.urban, keep["lat"], keep["lon"], coarse_terrain=coarse) if feats else None
             xs, ys = heightmap.sample_coords(cx, cy, size)
             n, dmax, joins = flatten_grid(u, xs, ys, cor) if cor is not None else (0, 0.0, 0)
         except fast.NativeMissing:

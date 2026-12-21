@@ -249,6 +249,36 @@ class ArchRaise(unittest.TestCase):
         self.assertEqual(out[4], 12.0, "past its portal as it was")
         self.assertTrue(np.array_equal(roads.arch_raise([part], {}, px, py, z), z), "a full tunnel: nothing")
 
+    def test_a_low_arch_far_from_the_anchor_uses_the_frame_s_datum(self):
+        """block_arch_raise takes geodetic ground heights while the tunnel's floor is in the anchor frame's
+        ENU z, which Earth's curvature lowers by metres kilometres from the anchor: the ground must still be
+        raised over the vault (and cut at the mouth) by the kernel's ENU height, not compared in geodetic m."""
+        import geodesy
+        frame = geodesy.EnuFrame(35.57, 45.43)
+        la0, lo0 = 35.61616, 45.46588
+        e, n, _ = frame.geodetic_to_enu(np.array([la0]), np.array([lo0]), 0.0)
+        e, n = float(e[0]), float(n[0])
+        # a 100 m tube heading east, its floor at a geodetic height of 1210 m all along
+        xy = np.array([[e, n], [e + 100.0, n]])
+        ela, elo, _ = frame.enu_to_geodetic(xy[:, 0], xy[:, 1], np.zeros(2))
+        floor_en = np.asarray(frame.geodetic_to_enu(ela, elo, np.full(2, 1210.0))[2], np.float64)
+        part = ("t.0#0", Spec(7.0, "paved", False, "residential"), xy, floor_en, lo0)
+        tun = types.SimpleNamespace(parts=lambda cells, box: [part], heights={"t.0#0": 5.0},
+                                    mouths={"t.0#0": (True, False)}, subsea=frozenset())
+        # points 1 m (mouth), 50 m (over the vault) and 400 m (away) east of the tube's start
+        ds = np.array([1.0, 50.0, 400.0])
+        px = e + ds
+        py = np.full(3, n)
+        pla, plo, _ = frame.enu_to_geodetic(px, py, 0.0)
+        z = np.array([1212.0, 1209.9, 1209.9])
+        box = (e - 10.0, n - 10.0, e + 110.0, n + 10.0)
+        with mock.patch.object(roads, "MOUTH_HANDOVER", False):
+            got = roads.block_arch_raise(tun, lambda key: None, frame, pla, plo, z, box)
+        self.assertAlmostEqual(float(got[0]), 1210.0 - 0.02, places=2, msg="the mouth is cut flat at the floor")
+        self.assertAlmostEqual(float(got[1]), 1210.0 + 5.0 + roads.ARCH_SOIL_MIN, places=2,
+                               msg="the ground is raised over the vault in the anchor's datum")
+        self.assertAlmostEqual(float(got[2]), 1209.9, places=6, msg="away from it unchanged")
+
     def test_adjacent_box_fill_keeps_the_graded_lane_at_a_box_mouth(self):
         sp = Spec(7., "paved", False, "motorway")
         road = ("a", sp, np.array([[0., 0.], [30., 0.]]), np.zeros(2), 0.)

@@ -12640,10 +12640,21 @@ def _block_arch_raise(tunnels, cell_fn, frame, la, lo, z, box):
         parts = tunnels.parts(cells, box)
         if not parts or not tunnels.heights:
             return z
-        e, n, _ = frame.geodetic_to_enu(np.asarray(la, np.float64).ravel(), np.asarray(lo, np.float64).ravel(), 0.0)
-        return arch_raise(parts, tunnels.heights, np.asarray(e), np.asarray(n),
-                          np.asarray(z, np.float64).ravel(), getattr(tunnels, "mouths", None),
-                          _subsea_of(tunnels) if MOUTH_HANDOVER else None).reshape(np.shape(z))
+        # (the parts' floor heights are in this anchor frame's ENU z; the caller's z is a geodetic height.
+        # At a distance from the anchor Earth's curvature puts the ENU height metres below the geodetic one, so
+        # comparing them directly let the mountain stand above a tunnel's roof near its mouth. Convert the
+        # ground's height into the frame for the kernel, then shift the caller's geodetic height by the same
+        # amount: the kernel changes the ENU height by dz, and the geodetic height changes by dz as well.)
+        la_ = np.asarray(la, np.float64).ravel()
+        lo_ = np.asarray(lo, np.float64).ravel()
+        z_ = np.asarray(z, np.float64).ravel()
+        e, n, _ = frame.geodetic_to_enu(la_, lo_, 0.0)
+        u = np.asarray(frame.geodetic_to_enu(la_, lo_, z_)[2], np.float64)
+        raised = arch_raise(parts, tunnels.heights, np.asarray(e), np.asarray(n), u,
+                            getattr(tunnels, "mouths", None),
+                            _subsea_of(tunnels) if MOUTH_HANDOVER else None)
+        out = np.where(raised == u, z_, z_ + (raised - u))
+        return out.reshape(np.shape(z))
     except Exception as ex:         # no raise rather than no block (a network error quietly; a bug where it shows)
         (log.debug if isinstance(ex, OSError) else log.warning)("arch raise: %s: %s", type(ex).__name__, ex)
         import revisit

@@ -756,6 +756,18 @@ UNDER_CHAIN_MAX_M = UNDER_MAX_BRIDGE_M   # m: such a chain spans this at most (O
 UNDER_STUB_M = 2 * APPROACH_MIN_CROSS_M     # m: a part this short (the carriageways' fork a deck ends on, 3 m stubs on the
                                             # M1's) joined to a span leaves it a single span
 UNDER_RUN_MIN_M = 2.0
+UNDER_RUN_SPREAD = {"primary", "secondary"}   # arterial roads spread their dip along the joined network on coarse
+                                              # elevation too: kept to a short piece between junctions it could not fit
+                                              # (a 2 m dip under a 115 m overpass left 1.8 m under its girders)
+UNDER_NET_MAJOR = set(APPROACH_SKIP) | UNDER_RUN_SPREAD
+
+
+def _under_net_major(cls):
+    """Is this road class part of the major roads' dip network? A local dead-end street joined to a primary road
+    caps the dip's depth through underpass_offsets' loose-end fade over the whole joined network (a 6 m dip under a
+    short overpass cut to 4.2 m by a service lane's dead end 190 m away); major roads' dips run on the major
+    network, local streets keep theirs (and their own street runs on coarse elevation)."""
+    return str(cls or "").removesuffix("_link") in UNDER_NET_MAJOR
 ABUT_UNDER_GRADE = 0.08     # past a road's abutment end, over the deck, its ground falls at this grade (grade_points)
 ABUT_NEAR_M = 14.0          # m from the bridge end the road is checked ...
 ABUT_FAR_M = 40.0           # ... against its grade from ABUT_NEAR_M to this far
@@ -1056,7 +1068,8 @@ def field_heights(frame, elev, xy, r, sigma):
 
 
 def plan_roads(frame, parts, elev, abut=None, ext=None, pins=None, cuts=True, coarse=False, obs=None, decks=None,
-               rings=None, landings=None, part_ids=None, ext_ids=None, bank_through=None, rough=None):
+               rings=None, landings=None, part_ids=None, ext_ids=None, bank_through=None, rough=None,
+               coarse_terrain=None):
     """plan_road for many (lonlat, spec) parts with one elev call (its cost is per call); abut: per part (start, end)
     flags, the ends leading onto a bridge (fill_abutment); ext: per part (before, after), the lines (k, 2) in the frame
     from its start / end outward along the part the road goes on in (Grader._extensions), or None: their ground is in
@@ -1106,7 +1119,7 @@ def plan_roads(frame, parts, elev, abut=None, ext=None, pins=None, cuts=True, co
                 bank_side.append(resample(np.asarray(out, np.float64), step)[0][1:])
                 # Extra bank geometry must not change longitudinal DEM sampling
                 # or the bridge solver's established approach/underpass profiles.
-                reach = 3.0 * profile_sigma(spec, coarse) + PROFILE_STEP
+                reach = 3.0 * profile_sigma(spec, coarse, coarse_terrain) + PROFILE_STEP
                 arc = np.r_[0., np.cumsum(dnp.norm(np.diff(out, axis=0), axis=1))]
                 if arc[-1] > reach + 1e-8:
                     out = np.vstack([np.asarray(out)[arc < reach], _point_along(out, reach)])
@@ -1210,6 +1223,7 @@ def plan_roads(frame, parts, elev, abut=None, ext=None, pins=None, cuts=True, co
         p = _plan(xy, zx, spec, ab, (nb, na), step, bank_xy=bank_xy,
                   bank_ext=(len(bank_before), len(bank_after)),
                   banked=not (RING_LEVEL_ON and rings is not None and rings[j]), coarse=coarse,
+                  coarse_terrain=coarse_terrain,
                   bank_abut=(ab[0] and not thr[0], ab[1] and not thr[1]) if thr != (False, False) else None,
                   rough=None if rough is None else rough[j])
         # (road roughness, PR #639 by subformatdnb: off unless BNE_BUMPS > 0; cached plans keep whatever they were
@@ -1337,18 +1351,21 @@ def _point_along(line, d):
     return np.array([float(line[-1][0]), float(line[-1][1])])
 
 
-def profile_median(spec):
+def profile_median(spec, coarse_terrain=False):
     """m: the median window of a road's profile before profile_sigma's smoothing: MEDIAN_M (a dirt road's DIRT_MEDIAN_M);
-    with FOLLOW_ON FOLLOW_MEDIAN_M below trunk roads, the roads profile_sigma follows the land on."""
+    with FOLLOW_ON FOLLOW_MEDIAN_M below trunk roads where the elevation is detailed enough to follow (not the coarse
+    global model, whose 30 m cells are noisy along a street)."""
     if spec.kind not in roadsmod.BUILT:
         return DIRT_MEDIAN_M
-    if FOLLOW_ON and spec.cls not in ("motorway", "trunk"):
+    if FOLLOW_ON and not coarse_terrain and spec.cls not in ("motorway", "trunk"):
         return min(MEDIAN_M, FOLLOW_MEDIAN_M)
     return MEDIAN_M
 
 
-def profile_sigma(spec, coarse=False):
-    """m: the profile smoothing of a road of this spec (coarse: on the coarse global elevation, plan_roads)."""
+def profile_sigma(spec, coarse=False, coarse_terrain=None):
+    """m: the profile smoothing of a road of this spec (coarse: on the coarse global elevation, plan_roads;
+    coarse_terrain: the same for FOLLOW_ON's shorter lidar-place smoothing; default: coarse). On the coarse global
+    model roads keep the smoothed profile: the short follow sigma rode its 1-3 m per-cell noise as bumps."""
     if spec.kind not in roadsmod.BUILT:
         if coarse:
             return max(DIRT_SIGMA_COARSE_M, DIRT_SIGMA_M)
@@ -1360,7 +1377,8 @@ def profile_sigma(spec, coarse=False):
             return max(SIGMA_M, CLASS_SIGMA_M.get(spec.cls, SIGMA_M))
         return DIRT_SIGMA_MINOR_M        # a track keeps more of the ground's own shape
     link = getattr(spec, "link", False)
-    if FOLLOW_ON and spec.cls not in ("motorway", "trunk"):
+    follow_coarse = coarse if coarse_terrain is None else coarse_terrain
+    if FOLLOW_ON and not follow_coarse and spec.cls not in ("motorway", "trunk"):
         return FOLLOW_LINK_SIGMA_M if link else FOLLOW_CLASS_SIGMA_M.get(spec.cls, FOLLOW_CLASS_SIGMA_M["service"])
     if spec.cls in MAJOR_CLASSES and not link:
         return max(SIGMA_M, SIGMA_MAJOR_M)
@@ -1512,13 +1530,14 @@ def dirt_bumps(xy, spec, n, ext=(0, 0), step=PROFILE_STEP, gain=None):
 
 
 def _plan(xy, z, spec, abut=(False, False), ext=(0, 0), step=PROFILE_STEP, bank_xy=None, bank_ext=None, banked=True,
-          coarse=False, bank_abut=None, rough=None):
+          coarse=False, bank_abut=None, rough=None, coarse_terrain=None):
     """ext: (before, after), samples of z past the part's ends (plan_roads): smoothed with it, then dropped. step: m
     between the samples. bank_xy: the matching extended geometry, trimmed after the curvature/runoff pass. banked
     False: level across (a roundabout's ring)."""
     built = spec.kind in roadsmod.BUILT
-    zs = smooth_profile(median_profile(z, step, profile_median(spec)), step,
-                        profile_sigma(spec, coarse))[ext[0]:len(z) - ext[1]]
+    zs = smooth_profile(median_profile(z, step, profile_median(spec, bool(coarse if coarse_terrain is None
+                                                                         else coarse_terrain))), step,
+                        profile_sigma(spec, coarse, coarse_terrain))[ext[0]:len(z) - ext[1]]
     bumps = dirt_bumps(xy, spec, len(z), ext, step, rough)
     if bumps is not None:                       # (not smoothed again: a pothole's edge is sharp, that is the point)
         damage = bumps[ext[0]:len(z) - ext[1]].copy()
@@ -3048,14 +3067,15 @@ class _Planner:
                     log.debug("grading: fast deck ends of %s: %s: %s", key, type(e).__name__, e)
             pclip = []
             pparts = []                         # (fid, spec, lon/lat ring) of each plan (roadcorners.grade_rows)
-            coarse = COARSE_EASE_ON and self._coarse(key)
+            coarse_terrain = self._coarse(key)
+            coarse = COARSE_EASE_ON and coarse_terrain
             through = self._deck_end_simple if roadshape.DECKS else None
             for fid, part, cl, p in zip(ids, parts, clipped, plan_roads(self.frame, parts, self.elev, abut, ext, pins,
                                                                          coarse=coarse, obs=self._obs(key),
                                                                          decks=self._decks_near(key), rings=rings,
                                                                          landings=landings, part_ids=pids,
                                                                          ext_ids=ext_ids, bank_through=through,
-                                                                         rough=rough)):
+                                                                         rough=rough, coarse_terrain=coarse_terrain)):
                 if p is not None:
                     p.rid = road_id(fid)
                     import lanesections
@@ -3319,10 +3339,11 @@ class _Planner:
                 allr = np.concatenate([r for _, r, _g in rows])
                 e, n, _ = self.frame.geodetic_to_enu(allr[:, 1], allr[:, 0], 0.0)
                 en = np.stack([np.asarray(e, np.float64), np.asarray(n, np.float64)], axis=1)
+                coarse_terrain = self._coarse(key)
                 k0 = 0
                 for i, ring, gj in rows:
-                    out.append((en[k0:k0 + len(ring)], profile_sigma(specs[i]), road_id(str(feats.ids[i])), ring,
-                                specs[i], str(feats.ids[i]), gj))
+                    out.append((en[k0:k0 + len(ring)], profile_sigma(specs[i], coarse_terrain=coarse_terrain),
+                                road_id(str(feats.ids[i])), ring, specs[i], str(feats.ids[i]), gj))
                     k0 += len(ring)
         with self.lock:
             if len(memo) > 64:
@@ -3350,7 +3371,7 @@ class _Planner:
         for (lonlat, spec), fid in zip(parts, ids):
             xy = axy[k0:k0 + len(lonlat)]
             k0 += len(lonlat)
-            sg = profile_sigma(spec)
+            sg = profile_sigma(spec, coarse_terrain=self._coarse_ll(lonlat))
             for end in (0, 1):
                 line = xy if end == 0 else xy[::-1]          # from this end inward
                 p = _point_along(line, CHAIN_LOOK_M)
@@ -3417,12 +3438,13 @@ class _Planner:
         f64 = np.float64
         q_node, q_cell, q_who = [], [], []
         for j, ((lonlat, spec), fid) in enumerate(zip(parts, ids)):
+            sg = profile_sigma(spec, coarse_terrain=self._coarse_ll(lonlat))
             for end in (0, 1):
                 if ext is not None and ext[j][end] is not None:
                     continue
                 ll = lonlat[-1] if end else lonlat[0]
                 q_node.append((float(ll[1]), float(ll[0])))         # (lat, lon: converted below, all at once)
-                q_who.append((j, end, profile_sigma(spec), road_id(fid)))
+                q_who.append((j, end, sg, road_id(fid)))
         if q_node:
             qa = np.asarray(q_node, f64)
             q_cell = mapcells.cells_of(qa[:, 0], qa[:, 1])
@@ -3513,19 +3535,21 @@ class _Planner:
                 log.debug("grading: pin heights at once: %s: %s", type(e).__name__, e)
 
     def _strong_args(self, cell, part):
-        """plan_roads' coarse / obs / decks for a _stronger_z plan of lon/lat part: the cell being planned's, as its own
-        plans' (_make_cell_roads), or without a cell the part's own (its middle's cell)."""
+        """plan_roads' coarse / coarse_terrain / obs / decks for a _stronger_z plan of lon/lat part: the cell being
+        planned's, as its own plans' (_make_cell_roads), or without a cell the part's own (its middle's cell)."""
         if hasattr(cell, "bounds"):
-            return {"coarse": COARSE_EASE_ON and self._coarse(cell), "obs": self._obs(cell),
+            coarse = self._coarse(cell)
+            return {"coarse": COARSE_EASE_ON and coarse, "coarse_terrain": coarse, "obs": self._obs(cell),
                     "decks": self._decks_near(cell)}
-        return {"coarse": COARSE_EASE_ON and self._coarse_ll(part), "obs": self._obs(None, part),
+        coarse = self._coarse_ll(part)
+        return {"coarse": COARSE_EASE_ON and coarse, "coarse_terrain": coarse, "obs": self._obs(None, part),
                 "decks": self._decks_ll(part)}
 
     def _strong_ctx(self, part):
         """_strong_args' context of a part without a cell: its coarse elevation (and so its measured heights, _obs) and
         its middle's cell (its decks, _decks_ll). Parts of one context are planned in one call."""
         mid = np.asarray(part, np.float64)[len(part) // 2] if len(part) else None
-        return (bool(COARSE_EASE_ON and self._coarse_ll(part)),
+        return (self._coarse_ll(part),
                 None if mid is None else str(mapcells.cell_of(float(mid[1]), float(mid[0]))))
 
     @staticmethod
@@ -3820,7 +3844,8 @@ class _Planner:
 
     def _coarse(self, key):
         """Is cell key's elevation only the coarse global model (dem.coarse_at its centre)? False without a DEM."""
-        dem = getattr(self, "dem", None) or getattr(self.md, "dem", None)
+        md = getattr(self, "md", None)
+        dem = getattr(self, "dem", None) or getattr(md, "dem", None)
         if dem is None or not hasattr(dem, "coarse_at"):
             return False
         lon0, lat0, lon1, lat1 = key.bounds()
@@ -3831,7 +3856,8 @@ class _Planner:
 
     def _coarse_ll(self, lonlat):
         """dem.coarse_at the middle of a part's (lon, lat) points (the pins' and chains' own plans sample as the cell's)."""
-        dem = getattr(self, "dem", None) or getattr(self.md, "dem", None)
+        md = getattr(self, "md", None)
+        dem = getattr(self, "dem", None) or getattr(md, "dem", None)
         if dem is None or not hasattr(dem, "coarse_at") or not len(lonlat):
             return False
         lon, lat = np.asarray(lonlat, np.float64)[len(lonlat) // 2][:2]
@@ -4425,7 +4451,7 @@ class _Planner:
         zc = self._under_ground(lines, [ground[g][1:3] for g in gids], cands, None if coarse else _Decks(over))
         dem = getattr(self, "dem", None) or getattr(self.md, "dem", None)
         lidar = UNDER_LIDAR_ON and not coarse and dem is not None and hasattr(dem, "coarse_at")
-        requirements, xs_floor = [], []
+        requirements, xs_floor, req_targets = [], [], []
         floor = seatiles.SEA_E + UNDER_SEA_M
         for n_c, ((i, sc, top), (deck, fixed), z, (bi, pt), top_cw) in enumerate(zip(cands, decks, zc, cand_xs,
                                                                                          cand_cw)):
@@ -4445,6 +4471,7 @@ class _Planner:
                               deck, target)
                 if target < z - 0.1:
                     requirements.append((i, sc, z - target))
+                    req_targets.append(None)
                     xs_floor.append((np.asarray(pt, f64), target, _road_fids(i, lines, [ground[g][3] for g in gids],
                                                                             gids), 8.0 + _xs.UNDER_GAP_M))
                 continue
@@ -4463,6 +4490,7 @@ class _Planner:
                         target = max(target, floor)
                     if target < z - 0.1:
                         requirements.append((i, sc, z - target))
+                        req_targets.append(None)
                         xs_floor.append((np.asarray(pt, f64), target, _road_fids(i, lines, [ground[g][3] for g in gids],
                                                                                 gids), sol["reach"]))
                     continue
@@ -4480,12 +4508,41 @@ class _Planner:
                 target = max(target, floor)     # (not under the sea's surface: its water tiles would flood it)
             if target < z - 0.1:
                 requirements.append((i, sc, z - target))
+                req_targets.append((np.asarray(pt, f64), float(target), float(z)))
         if not requirements:
             return
         # each plan on its road's line (of its feature's parts, the nearest)
         by_fid = {}
         for n, (fid, _j) in enumerate(gids):
             by_fid.setdefault(fid, []).append(n)
+        # The dip is an offset added to the plan's own z there, while its depth was measured from the ground
+        # beside it: where the plan is raised above or lowered below that ground (a graded approach, a junction
+        # blend), the plan's crossing still has to reach the target height, so take the depth from the plan's z.
+        plan_xy = {}
+        for fid, p in plans:
+            if fid in plan_xy:
+                continue
+            xy = np.asarray(p.xy, f64)[:, :2]
+            if len(xy) >= 2:
+                plan_xy[fid] = (xy, np.asarray(p.z, f64))
+        for k, at in enumerate(req_targets):
+            if at is None:
+                continue
+            pt, target, _zg = at
+            i, sc, depth = requirements[k]
+            got = plan_xy.get(gids[i][0])
+            if got is None:
+                continue
+            xy, zz = got
+            a_, b_ = xy[:-1], xy[1:]
+            ab = b_ - a_
+            L2 = np.maximum((ab * ab).sum(1), 1e-12)
+            t_ = np.clip(((pt - a_) * ab).sum(1) / L2, 0.0, 1.0)
+            dd = dnp.hypot(*(a_ + t_[:, None] * ab - pt).T)
+            j_ = int(np.argmin(dd))
+            if float(dd[j_]) <= 5.0:
+                zp = float(zz[j_] + t_[j_] * (zz[j_ + 1] - zz[j_]))
+                requirements[k] = (i, sc, max(0.0, zp - target))
         queries, which = [], []
         inside = []
         for n, (fid, p) in enumerate(plans):
@@ -4511,7 +4568,28 @@ class _Planner:
         if UNDER_SPEED:         # (a fast road's own dips on speed-based curves: under_speed_grade)
             net = [(i, sc, d, under_speed_grade(ground[gids[int(i)]][3], ground[gids[int(i)]][1], d))
                    for i, sc, d in net]
-        offsets = underpass_offsets(lines, net, queries)
+        gclasses = [ground[g][3] for g in gids]
+        major = np.array([_under_net_major(c) for c in gclasses], bool)
+        net_major = [r for r in net if major[int(r[0])]]
+        net_other = [r for r in net if not major[int(r[0])]]
+        offsets = [np.zeros(len(q), f64) for _l, q in queries]
+        if net_major:
+            ids = np.flatnonzero(major)
+            remap = {int(old): new for new, old in enumerate(ids.tolist())}
+            lines_major = [lines[old] for old in ids.tolist()]
+            req_major = [(remap[int(r[0])],) + tuple(r[1:]) for r in net_major]
+            q_major, q_idx = [], []
+            for k, (ln, q) in enumerate(queries):
+                ni = remap.get(int(ln))
+                if ni is not None:
+                    q_major.append((ni, q))
+                    q_idx.append(k)
+            if q_major:
+                for k, got in zip(q_idx, underpass_offsets(lines_major, req_major, q_major)):
+                    offsets[k] = np.minimum(offsets[k], got)
+        if net_other:
+            for k, got in enumerate(underpass_offsets(lines, net_other, queries)):
+                offsets[k] = np.minimum(offsets[k], got)
         for rxy, members, reqs in runs:
             on = [k for k, (ln, _q) in enumerate(queries) if ln in members]
             if on:
@@ -5466,6 +5544,7 @@ class _Planner:
                         # GitHub #324)
                         rail_g += [np.asarray(r, np.float64) for r in rings if len(r) >= 2]
         bridges, ground_l, ends, end_of, bcls, ground_ids, bids, blevels, bhalf = [], [], [], [], [], [], [], [], []
+        coarse_terrain = self._coarse(k)
         bparts = []                     # (per bridge: its part key, roads.part_keys': _struct_parts' one copy a part)
         ground_link = []                # (per ground part: a freeway's link: the junction raise, _end_lift_raw)
         items = sorted(parts.items())
@@ -5490,7 +5569,8 @@ class _Planner:
                 bcls.append(cls + "_link" if cls is not None and _is_link(sp) else cls)
             else:
                 ground_l.append((line, sp.width / 2 + shoulder(sp), sp.cls))
-                ground_ids.append((fid, j, profile_sigma(sp), profile_median(sp)))
+                ground_ids.append((fid, j, profile_sigma(sp, coarse_terrain=coarse_terrain),
+                                   profile_median(sp, coarse_terrain)))
                 ground_link.append(_is_link(sp))
         rail_xy, rail_gxy = [], []
         if rail or rail_g:
@@ -9869,7 +9949,8 @@ def street_runs(lines, classes, requirements):
     net, runs = [], {}
     for i, sc, depth in requirements:
         i = int(i)
-        if classes[i] in APPROACH_SKIP:
+        cls_i = str(classes[i] or "")
+        if classes[i] in APPROACH_SKIP or cls_i.removesuffix("_link") in UNDER_RUN_SPREAD:
             net.append((i, sc, depth))
             continue
         xy, sx, at, ring = run_of(i)
