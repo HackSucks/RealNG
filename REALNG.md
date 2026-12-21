@@ -102,9 +102,10 @@ signs are not implemented at all.** Mapped zebra/stop-line paint, gates/bollards
 calming and railway signals are env-only and off.
 
 **Done in RealNG:** street-name blades at junctions in every country (`server/streetnames.py`,
-`BNE_STREET_NAMES=on`), and mapped gates/barriers + stop/give-way/zebra paint on by default for
-launcher/`start.py` runs. **Next:** expose the remaining env-only furniture in the settings
-page, then widen the sign-country coverage / add a generic international fallback.
+`BNE_STREET_NAMES=on`), and mapped gates/barriers, stop/give-way/zebra paint and traffic calming
+(`BNE_CALMING=on`) on by default for launcher/`start.py` runs. **Next:** expose the remaining
+env-only furniture in the settings page, then widen the sign-country coverage / add a generic
+international fallback.
 
 ### 6. `texfast` (texkeep/terfast) does not apply on Linux native 0.40.1
 
@@ -177,10 +178,14 @@ built tiles pick the boards up. **Next:** a poster/ad texture set (the one mesh 
 **Done in RealNG:** `server/communitygates.py` (`BNE_COMMUNITY_GATES`, default `names`) crosses driveable local
 roads (residential, service, unclassified, living street, tertiary) with the boundary of residential polygons
 tagged gated (`gated=yes`, `residential=gated_community`, `landuse=residential` + `access=private/permit/residents`;
-`names` mode adds names such as compound, residence, heights, villas, towers) and hands a lift gate to the existing
-barrier code: open boom, never blocking; `closed` lowers it on roads the AI does not drive. Edges made by the map
-cell clip are ignored, and a mapped gate within 20 m is kept as the only one. **Next:** a guard booth model and
-sliding-gate leaves; check on real cells (the unit tests use synthetic polygons).
+`names` mode adds names such as compound, residence, heights, villas, towers) and hands a boom gate (`lift_gate`)
+to the existing barrier code: raised by default, never blocking a driven road; `closed` lowers the boom on roads the
+AI does not drive. Residential complexes often have vehicle boom barriers rather than double-leaf gates, so inferred
+complex entrances use the cabinet-and-boom model; mapped `barrier=gate` / `swing_gate` points on residential/local
+roads still get stone pillars (`dp_hpost`) with wrought-iron leaves (`dp_hgate`) swung along the edges, and ordinary
+gates keep the field-gate leaf. The checkpoint/speedtable props were removed. Edges made by the map cell clip are
+ignored, and a mapped gate within 20 m is kept as the only one. **Next:** a guard booth model and a check on real
+cells (the unit tests use synthetic polygons).
 
 ### 11. A named building should look like itself
 
@@ -190,23 +195,59 @@ generic one.
 **Done in RealNG:** `building_looks.json` (see `building_looks.example.json`; `server/buildinglooks.py`) sets
 facade/roof colour and material, roof shape, floors and height for a building (a point inside its footprint), a whole
 complex (a radius) or a feature id. `tools/building_look.py add --lat .. --lon .. --wall-photo wall.jpg` reads the wall
-colour from a photo. Its content digest is in the buildings' cache keys. **Not done:** a photo mapped onto the facade
-as a texture (windows, balconies, signage); that needs a material and texture pipeline in the mod.
+colour from a photo. Its content digest is in the buildings' cache keys. Photo facade textures from Mapillary are now
+handled by issue 12; fully bespoke signs/balcony meshes for named buildings are still future work.
 
 ### 12. Wall colours should come from the real world, automatically
 
 **Finding:** most buildings have no mapped facade colour (OSM's `building:colour` already comes from the prebuilt
 shards, `osmcolours.py`), so they take a procedural regional colour.
 
-**Done in RealNG:** `server/streetlooks.py` (`BNE_STREET_LOOKS`, default `on`) samples Mapillary street photos
-in the background while tiles build: photos 8-60 m from a building and facing it, the part where its wall stands,
-sky and foliage dropped, the median of up to three. One colour per building is kept in `<cache>/streetlooks`; it fills
-`facade_color` only where Overture/OSM have none and no `building_looks.json` entry exists. Needs a free token:
-`MAPILLARY_TOKEN` or the first line of `~/.config/realng/mapillary_token`; without one it stays off and logs why.
-The colours are read once per server start (their digest keys the buildings), so buildings sampled during a run show
-from the next start. **Not tested against the live API** (unit tests use recorded-shape replies and synthetic images);
-colours are approximate (trees, cars, a nearer building in front, the light). **Next:** reject occluded photos with the
-neighbouring footprints, a second source (KartaView), window and balcony rhythm from the same photos.
+**Done in RealNG:** `server/streetlooks.py` (`BNE_STREET_LOOKS`, default `on`) samples Mapillary street photos in
+the background while tiles build: photos 8-60 m from a building and facing it. A 128 px facade crop and its image
+key, creator, camera pose and capture year are kept in `<cache>/streetlooks` (cache format v2). The cached crops are
+packed into a session `streetlooks_atlas.png` before near building tiles are built (including cache hits), and near
+building meshes map the crop onto the wall facing that camera with a `bne_bld_photo_atlas` material (`bldPhoto` in
+the tile JSON); other walls and the lite mesh keep their material. A photo colour also fills `facade_color` where
+Overture/OSM have none and no `building_looks.json` entry exists. Needs a free token with read/write permissions:
+`MAPILLARY_TOKEN` or the first line of `~/.config/realng/mapillary_token`; without one it uses cached samples but
+does not fetch new ones, and logs why. Samples are frozen per server run so the building mesh and atlas slots stay
+deterministic. Per-image creator names and links are written to `streetlooks_attribution.json` in the session
+folder, and the in-game credits line points to that file. If the atlas file is missing the mod refuses to swap the
+material and logs it. Unit tests cover the sampler, cache/atlas, attribution, wall UVs and Lua material loading, and
+cached session tiles contain the atlas material; in-game visual confirmation is still the final check. Crops may
+include a tree, car, nearby wall or lighting cast; camera-pose rectification and occlusion checks remain future
+improvements.
+
+### 13. Overpasses nearly touch the ground, and mountain ground blocks tunnels
+
+**Finding:** the Sulaymaniyah interchange (`35.580-35.582, 45.445-45.448`) probe reported only **4.03 m** top
+clearance under a road deck (its physical underside ~1.8 m high). The lower road's dip was capped to a 106 m piece
+on coarse elevation, and its depth was applied from ground rather than the elevated plan height, while a nearby
+dead-end service lane faded the dip deeper over the whole joined network. Separately, tunnel-portal height
+conversion compared geodetic elevation with the anchor frame's ENU heights (~3 m apart 6 km from the anchor), so the
+terrain over a low arch could rise into the bore and block the tunnel.
+
+**Done in RealNG:** primary/secondary roads spread their underpass dip over the joined major-road network (local
+dead-ends no longer cap it), requirement depths are measured from the plan height toward the target, and
+`roads._block_arch_raise` converts the caller's geodetic height into the frame before raising it over tunnel
+archives, then back. Regression tests cover both (`server/tests/test_grading.py`, `test_tunnels.py`). The bridge-area
+probe now reports no clearance blockers/defects and a lowest crossing ~7.3 m top clearance. **Next:** verify the
+tunnel mouths and overpasses in game.
+
+### 14. No speedbumps, and glitchy/low-poly roads in some areas
+
+**Finding:** mapped `traffic_calming` nodes were implemented (`calming.py`) but `BNE_CALMING` defaulted **off**, so
+speed humps, tables and cushions never reached the graded road profile. The town probe also showed `BNE_ROAD_FOLLOW`
+applying short (4-12 m sigma) smoothing on coarse 30 m global DEM, which rode the model's 1-3 m noise into bumps;
+follow was intended for detailed/lidar elevation. Enabling the full upstream road revamp blindly made probe bridge
+steps and spikes worse.
+
+**Done in RealNG:** `BNE_CALMING=on` is now a RealNG default, and road-follow smoothing/median is used only where
+the DEM is detailed (not `dem.coarse_at`), including provisional L0 road flattening; coarse areas keep the longer
+smoothing. Tests cover the coarse gate. **Next:** check the remaining reported road areas against the probe and tune
+bridge/deck smoothness with the existing `BNE_FAST_DECK_*`/`BNE_FOOT_CLEAR` switches rather than enabling the whole
+revamp.
 
 ## RealNG defaults
 
@@ -215,18 +256,19 @@ unless the player set them by hand:
 
 | Variable | Value | Why |
 |---|---|---|
-| `BNE_ROAD_BARRIERS` | `on` | mapped gates, lift gates, bollards and gated-community entrances |
+| `BNE_ROAD_BARRIERS` | `on` | mapped gates, lift gates, bollards and gated-community boom gates |
 | `BNE_NODE_MARKINGS` | `on` | mapped stop / give-way / zebra paint at the same OSM nodes |
+| `BNE_CALMING` | `on` | mapped speed humps, tables, cushions, dips and kerbed calming in the road profile and mesh |
 | `BNE_FARPACK_STYLE` | `lite` | far building packs use the lite mesh (windows, roofs, porches) instead of flat sky boxes |
 | `BNE_STREET_NAMES` | `on` | street-name blades at junctions in every country (new, `server/streetnames.py`) |
 | `BNE_BLD_LOD_PX` | `1200` | near building meshes keep windows/porches/roof detail farther out (upstream 2700) |
 | `BNE_UNDER_WALLS` | `on` | an underpass dip is re-cut as a full-depth trench with retaining walls |
-| `BNE_COMMUNITY_GATES` | `names` | open lift gates where a road enters a gated residential area (`server/communitygates.py`) |
-| `BNE_STREET_LOOKS` | `on` | wall colours from Mapillary photos where none is mapped (needs `MAPILLARY_TOKEN`) |
+| `BNE_COMMUNITY_GATES` | `names` | open boom gates where a road enters a gated residential complex (`server/communitygates.py`) |
+| `BNE_STREET_LOOKS` | `on` | Mapillary facade textures and fallback wall colours (needs `MAPILLARY_TOKEN`) |
 
-These are the same switches the upstream settings page exposes (the first two only by
-environment today). They are in the plan/tile cache keys, so the first start after switching
-to RealNG rebuilds the affected tiles once.
+Most are also exposed by the upstream settings page; the drive-feature switches (barriers,
+markings, calming, community gates) are environment-only today. They are in the plan/tile
+cache keys, so the first start after switching to RealNG rebuilds the affected tiles once.
 
 ### Road smoothness switches (set by `run_realng.sh` only)
 
@@ -237,7 +279,7 @@ as `on` unless you already set them; start the server another way and use the se
 | Variable | Why |
 |---|---|
 | `BNE_GRADE_GUARD` | last pass over each tile's road plans: class grade ceilings and the crest/sag window rule |
-| `BNE_ROAD_FOLLOW` | roads below trunk class follow the land (`FOLLOW_MEDIAN_M`) |
+| `BNE_ROAD_FOLLOW` | roads below trunk class follow the land on detailed/lidar DEM (`FOLLOW_MEDIAN_M`); coarse global DEM keeps the longer smoothing |
 | `BNE_FAST_DECK_ENDS`, `BNE_FAST_GAP`, `BNE_FAST_DECK_GROUND` | the ski-ramp fixes: deck ends, range bookkeeping, deck-over-ground crests |
 | `BNE_FOOT_CLEAR` | footways over roads keep their clearance |
 
