@@ -19,6 +19,7 @@ import os
 
 import numpy as np
 
+import dnp
 import streetlooks
 
 log = logging.getLogger("earthd.buildinglooks")
@@ -132,34 +133,50 @@ def _points(frame, entries):
     return got
 
 
-def apply(at, frame, e, n, ids=()):
+def apply(at, frame, e, n, ids=(), origin=(0.0, 0.0)):
     """at (a building's attribute dict) with the matching entries' values set; ids: the feature's ids (id, source
     record). A later entry wins over an earlier one. at is returned unchanged when nothing matches."""
     entries, _digest = load()
     ids = [str(i) for i in ids if i is not None]
     out = None
     street = None
-    if streetlooks.ON and ids and not _colour(at.get("facade_color")):
-        street = streetlooks.lookup(ids[0])            # (a mapped colour wins; so does a manual entry, below)
-        if street is None:
+    if streetlooks.MODE_ON and ids:
+        # Street photos provide a real facade crop as well as a colour. The mapped
+        # colour remains useful on roofs, side walls and photo-less buildings.
+        street = streetlooks.lookup(ids[0])
+        info = streetlooks.photo_info(ids[0])
+        if info is None and streetlooks.ON:
             streetlooks.want(ids[0], frame, e, n)
-    if not entries and street is None:
+    else:
+        info = None
+    if not entries and street is None and info is None:
         return at
     ids = set(ids)
     cx, cy = float(np.mean(e[:-1])), float(np.mean(n[:-1]))
-    if street is not None:
+    if street is not None and not _colour(at.get("facade_color")):
         out = dict(at)
         out["facade_color"] = street
         out["_look"] = "street photos"
+    if info is not None:
+        if out is None:
+            out = dict(at)
+        cx, cy, _ = frame.geodetic_to_enu(info["camera"][0], info["camera"][1], 0.0)
+        out["_street_photo_slot"] = info["slot"]
+        out["_street_photo_camera"] = (float(cx) - float(origin[0]), float(cy) - float(origin[1]))
+        out["_street_photo_heading"] = info["heading"]
+        out.setdefault("_look", "street photos")
     for ent, x, y in _points(frame, entries):
         hit = bool(ent["id"] and ent["id"] in ids)
         if not hit and x is not None:
             if ent["radius_m"] > 0:
-                hit = (cx - x) ** 2 + (cy - y) ** 2 <= ent["radius_m"] ** 2
+                hit = dnp.sq(cx - x) + dnp.sq(cy - y) <= dnp.sq(ent["radius_m"])
             else:
                 hit = _inside(e, n, x, y)
         if hit:
             out = dict(at) if out is None else out
             out.update(ent["set"])
+            out.pop("_street_photo_slot", None)
+            out.pop("_street_photo_camera", None)
+            out.pop("_street_photo_heading", None)
             out["_look"] = ent["name"] or "override"
     return at if out is None else out

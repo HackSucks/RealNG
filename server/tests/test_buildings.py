@@ -1492,6 +1492,37 @@ class NightWindowsTest(unittest.TestCase):
                 self.assertEqual(len(m.M), 2 * len(mid0))
                 self.assertTrue(np.allclose(np.array(m.P).reshape(-1, 4, 3), P0))
 
+    def test_street_photo_replaces_only_the_camera_facing_wall(self):
+        from unittest import mock
+        import streetlooks
+        slot, side = 5, streetlooks.ATLAS_SIDE * streetlooks.ATLAS_CELL_PX
+        col, row = slot % streetlooks.ATLAS_SIDE, slot // streetlooks.ATLAS_SIDE
+        u0, u1 = (col * streetlooks.ATLAS_CELL_PX + 1.0) / side, ((col + 1) * streetlooks.ATLAS_CELL_PX - 1.0) / side
+        v0, v1 = 1.0 - ((row + 1) * streetlooks.ATLAS_CELL_PX - 1.0) / side, 1.0 - (row * streetlooks.ATLAS_CELL_PX + 1.0) / side
+        kw = dict(street_photo_slot=slot, street_photo_camera=(15.0, -20.0), street_photo_heading=0.0)
+        m = self._wall(**kw)
+        mi = bld.MATERIALS.index(bld.PHOTO_FACADE)
+        M = np.asarray(m.M, np.int64)
+        T = np.asarray(m.T, np.int64).reshape(-1, 3)
+        P = np.asarray(m.P, np.float64).reshape(-1, 3)
+        UV = np.asarray(m.UV, np.float64).reshape(-1, 2)
+        sel = M == mi
+        self.assertTrue(sel.any(), "the photographed wall uses the photo material")
+        xyz = P[T[sel]].reshape(-1, 3)
+        self.assertTrue(np.allclose(xyz[:, 1], 0.0, atol=1e-6), "only the south wall faces the camera")
+        uv = UV[T[sel]].reshape(-1, 2)
+        self.assertGreaterEqual(uv[:, 0].min(), u0 - 1e-9)
+        self.assertLessEqual(uv[:, 0].max(), u1 + 1e-9)
+        self.assertGreaterEqual(uv[:, 1].min(), v0 - 1e-9)
+        self.assertLessEqual(uv[:, 1].max(), v1 + 1e-9)
+        self.assertAlmostEqual(uv[:, 0].max() - uv[:, 0].min(), u1 - u0, places=6,
+                               msg="one crop spans the wall, not repeated tiles")
+        self.assertAlmostEqual(uv[:, 1].max() - uv[:, 1].min(), v1 - v0, places=6, msg="the photo spans the wall's height")
+        lite = self._wall(lite=True, **kw)
+        self.assertNotIn(mi, np.asarray(lite.M, np.int64), "far LOD keeps the cheap procedural wall")
+        no_photo = self._wall()
+        self.assertNotIn(mi, np.asarray(no_photo.M, np.int64))
+
     def test_runs_keep_the_wall(self):
         """Near tiles: a floor wider than two band lengths cut into runs that cover it exactly, at the sheet's scale,
         a run no longer than two band lengths; a narrow wall's floors not cut."""

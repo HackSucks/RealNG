@@ -98,7 +98,8 @@ class StateTest(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.TemporaryDirectory()
         self.addCleanup(self.d.cleanup)
-        for k, v in (("_snap", {}), ("_digest", None), ("_queue", {}), ("_seen", set()), ("ON", False)):
+        for k, v in (("_snap", {}), ("_photo_info", {}), ("_digest", None), ("_queue", {}), ("_seen", set()),
+                     ("ON", False), ("_atlas_written", set()), ("_thread", None)):
             p = mock.patch.object(sl, k, v)
             p.start()
             self.addCleanup(p.stop)
@@ -126,29 +127,79 @@ class StateTest(unittest.TestCase):
                 mock.patch.object(sl, "TOKEN_FILE", os.path.join(self.d.name, "none")):
             self.assertFalse(sl.configure(self.d.name))
 
-    def test_sampler_writes_a_colour_and_remembers_a_miss(self):
+    def test_sampler_writes_a_crop_and_remembers_a_miss(self):
+        import io
+        from PIL import Image
         sl._dir = os.path.join(self.d.name, "streetlooks")
-        photos = [photo(0, -30, 0.0, id="a")]
-        wall = np.tile(np.array([200, 170, 130], np.uint8), (400, 1)).reshape(20, 20, 3)
+        photos = [photo(0, -30, 0.0, id="a", creator="Ann")]
+        buf = io.BytesIO()
+        Image.new("RGB", (256, 192), (200, 170, 130)).save(buf, format="PNG")
+        png = buf.getvalue()
         with mock.patch.object(sl, "ON", True), mock.patch.object(sl, "_photos_in", return_value=photos), \
-                mock.patch.object(sl, "_pixels", return_value=wall), mock.patch.object(sl.time, "sleep"):
+                mock.patch.object(sl, "_get", return_value=png), mock.patch.object(sl.time, "sleep"):
             sl.want("w1", FRAME, *SQ)
             sl.want("w1", FRAME, *SQ)                               # once
             sl.want("tiny", FRAME, np.array([0, 3, 3, 0, 0.0]), np.array([0, 0, 3, 3, 0.0]))     # a shed: not asked
             self.assertEqual(list(sl._queue), ["w1"])
             sl._thread.join(5)
             doc = sl._read(sl._cell_of(CLAT, CLON))
-            self.assertEqual(doc["c"]["w1"][0][:2], "#c")
+            rec = doc["c"]["w1"]
+            self.assertEqual(rec["color"], "#c8aa82")
+            self.assertEqual(rec["photo"], "a")
+            self.assertEqual(rec["creator"], "Ann")
+            self.assertEqual(len(rec["camera"]), 2)
+            self.assertAlmostEqual(rec["heading"], 0.0)
+            self.assertTrue(os.path.isfile(sl._photo_path("w1")))
+            with Image.open(sl._photo_path("w1")) as im:
+                self.assertEqual(im.size, (sl.ATLAS_CELL_PX, sl.ATLAS_CELL_PX))
         with mock.patch.object(sl, "ON", True), mock.patch.object(sl, "_photos_in", return_value=[]), \
                 mock.patch.object(sl.time, "sleep"):
             sl._queue["w2"] = (CLAT, CLON, RING)
             sl._run()
-        self.assertIsNone(sl._read(sl._cell_of(CLAT, CLON))["c"]["w2"][0])
+        self.assertIsNone(sl._read(sl._cell_of(CLAT, CLON))["c"]["w2"]["color"])
+
+    def test_v2_cache_packs_a_frozen_atlas_with_attribution(self):
+        import io
+        from PIL import Image
+        root = os.path.join(self.d.name, "streetlooks")
+        os.makedirs(os.path.join(root, "photos"))
+        Image.new("RGB", (128, 128), (200, 170, 130)).save(os.path.join(root, "photos", "b1.png"))
+        with open(os.path.join(root, "1_2.json"), "w") as f:
+            json.dump({"v": 2, "c": {
+                "b1": {"color": "#c8aa82", "photo": "p1", "creator": "Ann", "camera": [CLAT, CLON],
+                       "heading": 10.0, "captured": "2023", "at": 1.0},
+                "b2": {"color": None, "at": 1.0}}}, f)
+        env = {k: v for k, v in os.environ.items() if k != "MAPILLARY_TOKEN"}
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sl, "MODE_ON", True), \
+                mock.patch.object(sl, "TOKEN_FILE", os.path.join(self.d.name, "none")), \
+                mock.patch.object(sl, "ATLAS_SIDE", 2), mock.patch.object(sl, "ATLAS_CELL_PX", 8), \
+                mock.patch.object(sl, "ATLAS_CAP", 4):
+            self.assertFalse(sl.configure(self.d.name), "no token: cached crops still load, fetching is off")
+            self.assertEqual(sl.lookup("b1"), "#c8aa82")
+            self.assertIsNone(sl.lookup("b2"))
+            info = sl.photo_info("b1")
+            self.assertEqual((info["slot"], info["source"], info["creator"], info["heading"]), (0, "p1", "Ann", 10.0))
+            self.assertIsNotNone(sl.identity())
+            out = os.path.join(self.d.name, "session")
+            tex = sl.write_atlas(out, "/temp/beamngEarth/s")
+            self.assertEqual(tex, "/temp/beamngEarth/s/streetlooks_atlas.png")
+            with Image.open(os.path.join(out, "streetlooks_atlas.png")) as atlas:
+                self.assertEqual(atlas.size, (16, 16))
+                self.assertEqual(atlas.convert("RGB").getpixel((2, 2)), (200, 170, 130))
+            with open(os.path.join(out, "streetlooks_attribution.json")) as f:
+                credits = json.load(f)
+            self.assertEqual(credits["license"], "CC BY-SA 4.0")
+            self.assertEqual(credits["images"][0]["image"], "p1")
+            self.assertEqual(credits["images"][0]["creator"], "Ann")
+            self.assertIn("Ann", sl.attribution("/temp/beamngEarth/s"))
+            self.assertEqual(sl.write_atlas(out, "/temp/beamngEarth/s"), tex)
 
 
 class FillOrderTest(unittest.TestCase):
     def test_street_colour_only_where_none_is_mapped_and_manual_wins(self):
-        with mock.patch.object(sl, "ON", True), mock.patch.object(sl, "_snap", {"w1": "#112233"}), \
+        with mock.patch.object(sl, "MODE_ON", True), mock.patch.object(sl, "ON", True), \
+                mock.patch.object(sl, "photo_info", return_value=None), mock.patch.object(sl, "want"), \
+                mock.patch.object(sl, "_snap", {"w1": "#112233"}), \
                 mock.patch.object(buildinglooks, "load", return_value=([], None)):
             got = buildinglooks.apply({"facade_color": None}, FRAME, *SQ, ids=("w1",))
             self.assertEqual(got["facade_color"], "#112233")
@@ -161,12 +212,14 @@ class FillOrderTest(unittest.TestCase):
                 self.assertEqual(buildinglooks.apply({}, FRAME, *SQ, ids=("w1",))["facade_color"], "#abcdef")
 
     def test_unknown_building_is_queued_off_is_not(self):
-        with mock.patch.object(sl, "ON", True), mock.patch.object(sl, "_snap", {}), \
-                mock.patch.object(sl, "want") as want, mock.patch.object(buildinglooks, "load", return_value=([], None)):
+        with mock.patch.object(sl, "MODE_ON", True), mock.patch.object(sl, "ON", True), \
+                mock.patch.object(sl, "photo_info", return_value=None), \
+                mock.patch.object(sl, "_snap", {}), mock.patch.object(sl, "want") as want, \
+                mock.patch.object(buildinglooks, "load", return_value=([], None)):
             buildinglooks.apply({}, FRAME, *SQ, ids=("w9",))
             want.assert_called_once()
-        with mock.patch.object(sl, "ON", False), mock.patch.object(sl, "want") as want, \
-                mock.patch.object(buildinglooks, "load", return_value=([], None)):
+        with mock.patch.object(sl, "MODE_ON", False), mock.patch.object(sl, "ON", False), \
+                mock.patch.object(sl, "want") as want, mock.patch.object(buildinglooks, "load", return_value=([], None)):
             at = {}
             self.assertIs(buildinglooks.apply(at, FRAME, *SQ, ids=("w9",)), at)
             want.assert_not_called()

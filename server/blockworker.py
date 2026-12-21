@@ -1679,6 +1679,12 @@ def _roads_tile_cached(aid, lat, lon, zoom, tx, ty, out_dir, vfs_dir, sidewalks,
     import revisit
     import roads as roadsmod      # (ROADS_IN_GROUND: a helper's per-client setting, init())
     import threedmr
+    if buildings:
+        # The process-frozen Mapillary crops are shared by all near building
+        # tiles. Create the session atlas before a revisit-cache hit can return a
+        # shape that references it.
+        import streetlooks
+        streetlooks.write_atlas(out_dir, vfs_dir)
     from cliffsettings import SETTINGS as cliff_settings
     de = ()                         # (the German junction signs on near Germany: the border data in use too)
     if de_junctions:

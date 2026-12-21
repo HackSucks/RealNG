@@ -1253,6 +1253,51 @@ do
   roads.reset()
 end
 
+-- a building tile's facade photo atlas: the Material takes the session texture before its shape loads, reloads only
+-- when the session's atlas changes, and its attribution goes to the in-game credits
+do
+  roads.reset()
+  local source = createObject('Material')
+  source:setField('baseColorMap', 0, '/assets/materials/trim/plaster/t_highrise_plaster/t_highrise_plaster_b.color.png')
+  source:setFilename('/levels/beamng_earth/art/shapes/beamngEarth/buildings.materials.json')
+  source:registerObject('bne_bld_facade')
+  local credits = require('beamngEarth/credits')
+  local attribution = 'Mapillary facade photos (CC BY-SA 4.0)'
+  local function tile(atlas)
+    return { anchorId = 21, key = '0_0', data = { chunks = {}, bldPhoto = {
+      texture = atlas, attribution = attribution } } }
+  end
+  S.calls.reload_Material = 0
+  T.check(roads.onTile(tile('/temp/beamngEarth/2026/streetlooks_atlas.png'), 21),
+    'tile with a facade photo atlas accepted')
+  local m = scenetree.findObject('bne_bld_photo_atlas')
+  T.check(m ~= nil and m.fields.name == 'bne_bld_photo_atlas' and m.fields.mapTo == 'bne_bld_photo_atlas',
+    'facade atlas Material made, named and mapped')
+  T.check(m.fields.baseColorMap == '/temp/beamngEarth/2026/streetlooks_atlas.png',
+    'facade atlas Material points at the session texture')
+  T.check(m.fields.emissiveFactor == '0 0 0', 'photo facade is not emissive')
+  T.check(S.calls.reload_Material == 1, 'material loaded once it takes the atlas')
+  T.check(credits.extraText() and credits.extraText():find(attribution, 1, true) ~= nil,
+    'photo attribution reaches the credits')
+  roads.reset()
+  roads.onTile(tile('/temp/beamngEarth/2026/streetlooks_atlas.png'), 21)
+  T.check(S.calls.reload_Material == 1, 'same atlas on the next tile: no reload')
+  roads.reset()
+  roads.onTile(tile('/temp/beamngEarth/2027/streetlooks_atlas.png'), 21)
+  T.check(m.fields.baseColorMap == '/temp/beamngEarth/2027/streetlooks_atlas.png'
+    and S.calls.reload_Material == 2, 'a restarted server\'s atlas replaces it and reloads')
+  roads.reset()
+  local oldExists = FS.fileExists
+  FS.fileExists = function(_, p) return p ~= '/temp/beamngEarth/2028/missing.png' end
+  T.check(roads.loadPhotoFacade('/temp/beamngEarth/2028/missing.png') == false
+    and m.fields.baseColorMap == '/temp/beamngEarth/2027/streetlooks_atlas.png',
+    'a missing atlas file is refused without changing the Material')
+  FS.fileExists = oldExists
+  m:delete()
+  source:delete()
+  roads.reset()
+end
+
 -- Dynamic sign text is one render-only mesh; resend/drop clean up the same way as wires.
 roads.reset(); gov.allow = nil
 files['/t/signs.json'] = '{ chunks = {}, signs = { shape = "/t/signs_3_0_0.cdae", pos = {0,0,0} } }'

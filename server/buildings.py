@@ -144,6 +144,7 @@ BRICK_WALL = "bne_bld_brick"    # plain red brick (the stock brick_plain): a gar
 CONCRETE = "bne_bridge_concrete"  # plain concrete (tunnel.materials.json): a precast garage's skin
 SKY_WALL = "bne_bld_sky"    # the skyline's walls: plain (vertex colours), their windows lit at night (_sky_mesh)
 SKY_WALL_DAY = "bne_bld_skywin"     # ... with windows by day too (the far packs' sky style, PACK_STYLE: bne_sky_day_b)
+PHOTO_FACADE = "bne_bld_photo_atlas"  # session Mapillary photo atlas, assigned only to its photographed wall
 LANDMARK_IRON = "bne_lm_iron"   # a landmark's painted iron (landmarks.py; vertex colours), lit at night (nightlights.lua)
 LANDMARK_STONE = "bne_lm_stone"     # ... its stone (vertex colours), dark at night (lit by its lamps: the Colosseum)
 LANDMARK_FLOODLIT = "bne_lm_floodlit"   # ... its floodlit stone, glowing at night (the Arc de Triomphe, Big Ben)
@@ -153,7 +154,7 @@ MATERIALS = (FACADE, SHOP, OFFICE, ROOF_FLAT, ROOF_SLATE, ROOF_SHINGLE, SIDING, 
              STONE, MARBLE, BRICK_WALL, CONCRETE, SKY_WALL, LANDMARK_IRON, LANDMARK_STONE, LANDMARK_LAMP,
              LANDMARK_FLOODLIT, LANDMARK_DIAL) + francehouses.MATERIALS + (GLASSHOUSE, ROOF_TILES, LOBBY, ROOF_SLATE_ROUND,
                                                                   ROOF_SLATE_DARK, ROOF_WOOD, STONE_RUBBLE, CINDER,
-                                                                  SKY_WALL_DAY, ROOF_CORRUGATED)
+                                                                  SKY_WALL_DAY, ROOF_CORRUGATED, PHOTO_FACADE)
 LOOKS = {
     "bne_bridge_steel": (METALWALL, (0.50, 0.52, 0.54)),
     "bne_marble": (MARBLE, (1.0, 1.0, 1.0)),
@@ -880,6 +881,7 @@ class Spec:
     """What is built for one footprint (decided by plan())."""
     __slots__ = ("ring", "floors", "floor_h", "height", "roof", "roof_mat", "facade", "band", "shop", "plain", "min_h", "wall", "door", "windows", "front", "steeple", "stoop",
                  "sign", "porch", "cls", "seed", "deck", "pitch", "portal", "gring", "ship", "fr_house", "across", "hi",
+                 "street_photo_slot", "street_photo_camera", "street_photo_heading",
                  "roof_h", "hf", "holes", "skel", "skel_cap", "tank", "street", "slope_dir", "ml", "eave", "pp")
 
     def __init__(self, **kw):
@@ -1767,7 +1769,10 @@ def plan(ring, attrs, neighbours=0, lat=None, lon=None, look=None, town=False, d
                 deck=garage and roof == "flat",
                 pitch=math.degrees(dmath.atan2(dome_rise(roof, hw, rh), max(float(hw), 0.1))) if roof in DOME_ROOFS
                 else (mapped_pitch(roof, shw, attrs.get("roof_height")) or style.pitch),
-                across=across, hi=hi, roof_h=mapped_roof_h(roof, attrs.get("roof_height")), hf=hf, skel=skel,
+                across=across, hi=hi, street_photo_slot=attrs.get("_street_photo_slot"),
+                street_photo_camera=attrs.get("_street_photo_camera"),
+                street_photo_heading=attrs.get("_street_photo_heading"),
+                roof_h=mapped_roof_h(roof, attrs.get("roof_height")), hf=hf, skel=skel,
                 skel_cap=skel_cap, slope_dir=_slope_dir(roof, attrs.get("roof_direction")), eave=eave)
     if skel:
         spec.pitch = skel_pitch
@@ -1855,6 +1860,65 @@ def _walls(m, spec, ring, z0, z_eave, mat_idx, lite=False, hole=False):
         WIN_CELLS if spec.wall else [],
         [-1] if hole else [int(e) for e in (spec.street or ())],    # (a shop's ground floor on its street walls: doors())
         LOBBY_BAND if lobby else None)
+    # A photographed wall replaces the procedural sheet on just the outward-facing
+    # facade. Use one continuous UV rectangle across its bays and floors so the
+    # photo's windows, trim and materials read as one real wall instead of repeated
+    # square patches. Other sides keep the mapped/procedural facade material.
+    if not lite and spec.street_photo_slot is not None and spec.street_photo_camera is not None and len(mid):
+        p4 = np.asarray(P, np.float64).reshape(-1, 4, 3)
+        m4 = np.asarray(mid, np.int64).copy()
+        candidates = np.flatnonzero(m4 == 0)
+        if len(candidates):
+            rxy = np.asarray(ring, np.float64)[:, :2]
+            area2 = float(np.sum(rxy[:, 0] * np.roll(rxy[:, 1], -1) - np.roll(rxy[:, 0], -1) * rxy[:, 1]))
+            sign = 1.0 if area2 >= 0.0 else -1.0
+            camera = np.asarray(spec.street_photo_camera, np.float64)
+            normals, centres, edges = [], [], []
+            for qi in candidates:
+                edge = p4[qi, 1, :2] - p4[qi, 0, :2]
+                length = float(dnp.hypot(edge[0], edge[1]))
+                if length <= 1e-5:
+                    normals.append((0.0, 0.0)); centres.append(p4[qi, :, :2].mean(axis=0)); edges.append((0.0, 0.0))
+                    continue
+                unit = edge / length
+                normal = sign * np.array([unit[1], -unit[0]])
+                normals.append(normal); centres.append(p4[qi, :, :2].mean(axis=0)); edges.append(unit)
+            normals = np.asarray(normals, np.float64)
+            centres = np.asarray(centres, np.float64)
+            to_camera = camera[None, :] - centres
+            d = np.maximum(dnp.norm(to_camera, axis=1), 1e-9)
+            facing = np.sum(normals * (to_camera / d[:, None]), axis=1)
+            best = float(facing.max())
+            chosen = candidates[facing >= best - 0.025] if best > 0.2 else np.empty(0, np.int64)
+            if len(chosen):
+                edge = np.asarray(edges[int(np.flatnonzero(candidates == chosen[0])[0])], np.float64)
+                # The crop is viewed along the recorded compass heading; image right
+                # in the map's east/north frame is (cos heading, -sin heading).
+                hr = math.radians(float(spec.street_photo_heading or 0.0))
+                if float(dnp.dot(edge, [dmath.cos(hr), -dmath.sin(hr)])) < 0.0:
+                    edge = -edge
+                points = p4[chosen].reshape(-1, 3)
+                along = dnp.dot(points[:, :2], edge)
+                lo, hi = float(along.min()), float(along.max())
+                zlo, zhi = float(z0), float(z_eave)
+                if hi - lo > 1e-4 and zhi - zlo > 1e-4:
+                    import streetlooks
+                    slot = int(spec.street_photo_slot)
+                    col, row = slot % streetlooks.ATLAS_SIDE, slot // streetlooks.ATLAS_SIDE
+                    side = streetlooks.ATLAS_SIDE * streetlooks.ATLAS_CELL_PX
+                    u0 = (col * streetlooks.ATLAS_CELL_PX + 1.0) / side
+                    u1 = ((col + 1) * streetlooks.ATLAS_CELL_PX - 1.0) / side
+                    v0 = 1.0 - ((row + 1) * streetlooks.ATLAS_CELL_PX - 1.0) / side
+                    v1 = 1.0 - (row * streetlooks.ATLAS_CELL_PX + 1.0) / side
+                    photo_uv = np.asarray(UV, np.float64).reshape(-1, 4, 2).copy()
+                    for qi in chosen:
+                        uv_i = photo_uv[qi]
+                        xyz = p4[qi]
+                        uv_i[:, 0] = u0 + (dnp.dot(xyz[:, :2], edge) - lo) / (hi - lo) * (u1 - u0)
+                        uv_i[:, 1] = v0 + (xyz[:, 2] - zlo) / (zhi - zlo) * (v1 - v0)
+                        m4[qi] = 3
+                    UV, mid = photo_uv.reshape(-1, 2), m4
+                    mats.append((MATERIALS.index(PHOTO_FACADE), (255, 255, 255, 255)))
     if len(mid):
         m.quads(P, UV, mid, mats)
 
@@ -1931,7 +1995,7 @@ BALCONY_MAX_BAYS = 5
 def _face(m, pts, outward, mat):
     """A quad facing outward (the normal compared with a rough outward vector; reversed when it faces in)."""
     p0, p1, p2 = np.asarray(pts[0]), np.asarray(pts[1]), np.asarray(pts[2])
-    if float(np.dot(np.cross(p1 - p0, p2 - p0), np.asarray(outward, np.float64))) < 0:
+    if float(dnp.dot(np.cross(p1 - p0, p2 - p0), np.asarray(outward, np.float64))) < 0:
         pts = pts[::-1]
     uv = (0.0, 0.0)
     m.quad(tuple(pts[0]), tuple(pts[1]), tuple(pts[2]), tuple(pts[3]), uv, uv, uv, uv, mat)
@@ -5677,7 +5741,9 @@ def tile_buildings(frame, x0, y0, x1, y1, layers, elev, water=None, part_layers=
                    "roof_direction", "height_src", "roof_rise")}
             if row_cols is not None and row_cols[i] != (None, None):
                 at = osmcolours.fill_from(at, row_cols[i])
-            at = buildinglooks.apply(at, frame, e, n, (key, a["src_record"][i] if a.get("src_record") is not None else None))
+            at = buildinglooks.apply(at, frame, e, n,
+                                     (key, a["src_record"][i] if a.get("src_record") is not None else None),
+                                     origin=(x0, y0))
             if pp_records and a.get("src_record") is not None:
                 rec_ = str(a["src_record"][i]).split("@", 1)[0]
                 if rec_ in pp_records:     # (a chimney / cooling tower OSM maps as a building: structures_xy)
@@ -7595,9 +7661,18 @@ def road_tile(
         items = _suppress_under_models(items, radii, x0, y0)
     if props is not None and lines:
         props.extend(doors(items, lines, x0, y0))
+    photo_texture = None
+    photo_items = [s for s, _gmin, _gmax in items if s.street_photo_slot is not None]
+    if out_dir and vfs_dir and photo_items:
+        import streetlooks
+        photo_texture = streetlooks.write_atlas(out_dir, vfs_dir)
+    if photo_items and not photo_texture:
+        for s in photo_items:
+            s.street_photo_slot = None
     meshes = build_parts(items, with_lod=True)
     bld = (
-        (meshes, collider_boxes(items, x0, y0), collision_mesh(items))
+        (meshes, collider_boxes(items, x0, y0), collision_mesh(items),
+         {"texture": photo_texture, "attribution": streetlooks.attribution(vfs_dir)} if photo_texture else None)
         if meshes
         else None
     )

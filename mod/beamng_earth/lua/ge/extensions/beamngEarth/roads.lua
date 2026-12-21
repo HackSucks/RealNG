@@ -433,6 +433,42 @@ local function loadMaterials()
   loadedMaterials = true
 end
 
+local PHOTO_FACADE_MATERIAL = 'bne_bld_photo_atlas'
+local photoFacadeTexture = nil
+local function loadPhotoFacade(texture, attribution)
+  if type(texture) ~= 'string' or texture == '' then return false end
+  if FS and FS.fileExists and not FS:fileExists(texture) then
+    log('W', 'beamngEarth', 'photo facade atlas missing: ' .. texture)
+    return false
+  end
+  loadMaterials()
+  local m = scenetree.findObject(PHOTO_FACADE_MATERIAL)
+  if not m then
+    local source = scenetree.findObject('bne_bld_facade')
+    if not source then return false end
+    m = createObject('Material')
+    m:assignFieldsFromObject(source)
+    m:setFilename(source:getFilename())
+    m:setField('name', 0, PHOTO_FACADE_MATERIAL)
+    m:setField('mapTo', 0, PHOTO_FACADE_MATERIAL)
+    m.canSave = false
+    m:registerObject(PHOTO_FACADE_MATERIAL)
+  end
+  if photoFacadeTexture ~= texture then
+    m:setField('baseColorMap', 0, texture)
+    -- The base plaster sheet's night emissive map uses its original sheet UVs.
+    -- Photo UVs address the atlas instead, so keep the photo naturally lit.
+    m:setField('emissiveFactor', 0, '0 0 0')
+    pcall(function() m:flush(); m:reload() end)
+    photoFacadeTexture = texture
+  end
+  if type(attribution) == 'string' and attribution ~= '' then
+    require('beamngEarth/credits').setExtra('mapillary', attribution)
+  end
+  return true
+end
+M.loadPhotoFacade = loadPhotoFacade
+
 local function tileKey(aid, k) return tostring(aid) .. ':' .. tostring(k) end
 
 -- Pooled shape files (server/matslots.py, 2026-10-16: the engine's frame cost grows with every distinct shape file it
@@ -2055,6 +2091,9 @@ function M.onTile(msg, currentAnchor, a)
   -- left out; the user, 2026-10-29: "the third canopy is a building"): its far building tile, which has every outline,
   -- is hidden as by a building mesh
   tiles[key].bldNone = data.bldNone == true or nil
+  if type(data.bldPhoto) == 'table' then
+    loadPhotoFacade(data.bldPhoto.texture, data.bldPhoto.attribution)
+  end
   -- a lean collision mesh ("bldcol", "walkcol", "railcol": server cdae collision_only) makes the drawn ones render-only
   -- (railcol: the track's bed and decks without its rails and sleepers, server railways.collision_mesh; mpsteppe's, from
   -- Madderose's PR #41)

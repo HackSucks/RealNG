@@ -47,6 +47,13 @@ function S.newObject(class)
   end
   function o:setField(k, _, v) self.fields[k] = v end
   function o:getField(k) return self.fields[k] end
+  function o:assignFieldsFromObject(src)
+    self.fields = {}
+    for k, v in pairs(src.fields or {}) do self.fields[k] = v end
+    self.filename = src.filename or src:getFilename()
+  end
+  function o:getFilename() return self.filename end
+  function o:setFilename(v) self.filename = v end
   function o:flush() S.count('flush_' .. class) end
   function o:reload() S.count('reload_' .. class) end
   function o:setPosition(p) self.pos = vec3(p.x, p.y, p.z) end
