@@ -218,5 +218,49 @@
       {},
       {}
     ]
+  },
+  "bne_dp_stone": {
+    "name": "bne_dp_stone",
+    "mapTo": "bne_dp_stone",
+    "class": "Material",
+    "version": 1.5,
+    "persistentId": "29632816-924e-5c50-bddf-380d5cf54dcc",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.68,
+          0.65,
+          0.59,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "bne_dp_gold": {
+    "name": "bne_dp_gold",
+    "mapTo": "bne_dp_gold",
+    "class": "Material",
+    "version": 1.5,
+    "persistentId": "af0d444a-c48a-5f91-981a-9b46ba237b4f",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.76,
+          0.6,
+          0.18,
+          1.0
+        ],
+        "metallicFactor": 0.7,
+        "roughnessFactor": 0.35
+      },
+      {},
+      {},
+      {}
+    ]
   }
 }

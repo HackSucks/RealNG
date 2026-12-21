@@ -3,9 +3,11 @@
 drivefeat draws a gate only where one is mapped as an infrastructure point. Most gated apartment complexes and
 compounds are mapped as a residential polygon with access=private (or gated=yes), with no gate node at the road
 that enters it, so they had no gate at all. Here, where a driveable road crosses the boundary of such a polygon,
-a lift gate is made at the crossing and handed to drivefeat.barrier_rows with the mapped points: the same road
-test, the same cabinet-at-the-edge placement, the same models. Open by default (boom up): a gate across a road
-the AI drives is never closed, and a player is not locked out of a complex either.
+a boom gate (barrier=lift_gate, the yellow cabinet and striped boom) is made at the crossing and handed to
+drivefeat.barrier_rows with the mapped points: the same road test, the same edge placement, the same models. Open
+by default (the boom raised): a gate across a road the AI drives is never closed, and a player is not locked out of
+a complex either. Residential complexes commonly have vehicle boom barriers rather than double-leaf gates; mapped
+residential gates (barrier=gate / swing_gate) still get the pillars and wrought-iron leaves.
 
   BNE_COMMUNITY_GATES=off      none (the upstream behaviour)
   BNE_COMMUNITY_GATES=on       polygons tagged as gated: gated=yes, residential=gated_community, or
@@ -22,6 +24,7 @@ import os
 
 import numpy as np
 
+import dnp
 import mapgeom
 
 log = logging.getLogger("earthd.communitygates")
@@ -165,7 +168,7 @@ def crossings(line, a, b):
 
 
 def gate_points(md, frame, keys, roads, mapped=()):
-    """drivefeat.infra_points-shaped [(x, y, "lift_gate", tags, id)] of the gates at gated areas' road entrances.
+    """drivefeat.infra_points-shaped [(x, y, "lift_gate", tags, id)] of the boom gates at gated areas' road entrances.
     roads: build_tile's roads_out rows (fid, spec, pts, lon); mapped: the mapped infra points (a gate near a
     crossing is theirs)."""
     if not ON or not roads:
@@ -187,11 +190,12 @@ def gate_points(md, frame, keys, roads, mapped=()):
                 found.append((pid, x, y))
     out, kept = [], []
     for pid, x, y in sorted(found, key=lambda f: (f[0], round(f[1], 1), round(f[2], 1))):
-        if any((x - fx) ** 2 + (y - fy) ** 2 < MAPPED_NEAR_M ** 2 for fx, fy in fixed):
+        if any(dnp.sq(x - fx) + dnp.sq(y - fy) < dnp.sq(MAPPED_NEAR_M) for fx, fy in fixed):
             continue
-        if any((x - kx) ** 2 + (y - ky) ** 2 < MERGE_M ** 2 for kx, ky in kept):
+        if any(dnp.sq(x - kx) + dnp.sq(y - ky) < dnp.sq(MERGE_M) for kx, ky in kept):
             continue
         kept.append((x, y))
         tags = {"access": "private"} if CLOSED else {}
-        out.append((x, y, "lift_gate", tags, f"community-gate-{pid}-{int(round(x * 10))}-{int(round(y * 10))}"))
+        out.append((x, y, "lift_gate", tags,
+                    f"community-gate-{pid}-{int(round(x * 10))}-{int(round(y * 10))}"))
     return out

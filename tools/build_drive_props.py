@@ -10,6 +10,9 @@ Each model stands on the ground at its origin, Z up, metres, with two levels of 
   bne_dp_liftgate_up    the same, the boom raised (open)
   bne_dp_gate           a five-bar field gate's leaf (barrier=gate / swing_gate): its hinge post at the origin, the leaf
                         3.6 m along +X (the server turns it across the road, closed, or along its edge, open)
+  bne_dp_hgate          a residential wrought-iron gate leaf: vertical bars, rails and finials, 3.0 m along +X, hinge at
+                        the origin (closed across the entrance, or open along the edge)
+  bne_dp_hpost          a residential gate pillar: 0.54 m stone pier with a cap and finial, 2.05 m tall
   bne_dp_hr4 .. hr10    a height restrictor's frame for a road of 4 / 6 / 8 / 10 m: posts at +-w/2 on X, the beam
                         (red and white) at 2.2 m under its bottom edge (the commonest posted clearance)
   bne_dp_bollard        a 0.95 m steel bollard with a reflective band
@@ -45,9 +48,13 @@ COLOURS = {
     "bne_dp_lens_green": ((0.05, 0.55, 0.25), 0.0, 0.1),
     "bne_dp_lens_yellow": ((0.85, 0.55, 0.05), 0.0, 0.1),
     "bne_dp_grey": ((0.45, 0.46, 0.45), 0.2, 0.7),
+    "bne_dp_stone": ((0.68, 0.65, 0.59), 0.0, 0.8),
+    "bne_dp_gold": ((0.76, 0.60, 0.18), 0.7, 0.35),
 }
 BOOM_L, BOOM_Z = 4.6, 0.95
 GATE_L, GATE_H = 3.6, 1.2
+HGATE_L, HGATE_H = 3.0, 1.55
+HPOST_H = 2.05
 HR_WIDTHS = (4, 6, 8, 10)
 HR_CLEAR = 2.2
 STRIPE = 0.5
@@ -125,6 +132,36 @@ def bollard(segs, detail=True):
     return m
 
 
+def residential_gate(segs, detail=True):
+    """A residential double-gate leaf: dark steel frame, uprights and decorative finials."""
+    m = rx.Mesh(segs)
+    m.box("bne_dp_dark", (0.03, 0.0, HGATE_H / 2), (0.04, 0.045, HGATE_H / 2))        # hinge stile
+    for z, hz in ((0.20, 0.035), (HGATE_H - 0.14, 0.035)):
+        m.box("bne_dp_dark", (0.06 + HGATE_L / 2, 0.0, z), (HGATE_L / 2, 0.032, hz))
+    bars = 11 if detail else 4
+    for k in range(bars):
+        x = 0.20 + (HGATE_L - 0.34) * k / max(1, bars - 1)
+        m.box("bne_dp_dark", (x, 0.0, HGATE_H / 2 + 0.03), (0.018, 0.018, HGATE_H / 2 - 0.08))
+        if detail and k % 2 == 0:
+            m.box("bne_dp_gold", (x, 0.0, HGATE_H - 0.015), (0.035, 0.035, 0.045))   # finial
+    if detail:
+        m.box("bne_dp_dark", (0.06 + HGATE_L / 2, 0.0, 0.82), (HGATE_L / 2, 0.024, 0.024))
+        m.box("bne_dp_gold", (HGATE_L - 0.05, 0.0, 0.95), (0.05, 0.05, 0.15))       # latch plate
+    return m
+
+
+def residential_post(segs, detail=True):
+    """A stone residential gate pillar with a cap and small finial (top HPOST_H)."""
+    m = rx.Mesh(segs)
+    body_h = HPOST_H - 0.20
+    m.box("bne_dp_stone", (0.0, 0.0, body_h / 2), (0.27, 0.27, body_h / 2))
+    m.box("bne_dp_stone", (0.0, 0.0, body_h + 0.06), (0.33, 0.33, 0.06))
+    m.box("bne_dp_dark", (0.0, 0.0, body_h + 0.135), (0.20, 0.20, 0.035))
+    if detail:
+        m.box("bne_dp_gold", (0.0, 0.0, HPOST_H - 0.04), (0.075, 0.075, 0.04))
+    return m
+
+
 def rail_signal(segs, detail=True):
     m = rx.Mesh(segs)
     m.cylinder("bne_dp_grey", 0.0, 0.0, 0.0, 4.6, 0.08)                  # the mast
@@ -178,6 +215,10 @@ def collision(kind, w=0.0):
         m.box("bne_dp_grey", (0.0, 0.0, 0.4), (0.15, 0.1, 0.4))
     elif kind == "point":
         m.box("bne_dp_grey", (0.0, 0.0, 0.18), (0.55, 0.2, 0.18))
+    elif kind == "hgate":
+        m.box("bne_dp_dark", (0.03 + HGATE_L / 2, 0.0, HGATE_H / 2), (HGATE_L / 2, 0.05, HGATE_H / 2))
+    elif kind == "hpost":
+        m.box("bne_dp_stone", (0.0, 0.0, HPOST_H / 2), (0.27, 0.27, HPOST_H / 2))
     return m
 
 
@@ -198,6 +239,8 @@ def models():
         "bne_dp_liftgate_up": ([(64, liftgate(16, True)), (8, liftgate(6, True, False))], collision("liftgate")),
         "bne_dp_gate": ([(64, field_gate(16)), (8, field_gate(6, False))], collision("gate")),
         "bne_dp_bollard": ([(64, bollard(12)), (8, bollard(6, False))], collision("bollard")),
+        "bne_dp_hgate": ([(64, residential_gate(16)), (8, residential_gate(6, False))], collision("hgate")),
+        "bne_dp_hpost": ([(64, residential_post(16)), (8, residential_post(6, False))], collision("hpost")),
         "bne_dp_rsignal": ([(64, rail_signal(16)), (8, rail_signal(6, False))], collision("signal")),
         "bne_dp_rsignal_dwarf": ([(64, dwarf_signal(12)), (8, dwarf_signal(6, False))], collision("dwarf")),
         "bne_dp_point": ([(64, point_machine(8)), (8, point_machine(6, False))], collision("point")),

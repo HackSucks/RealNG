@@ -418,6 +418,9 @@ BARRIER_CLASSES = ("gate", "lift_gate", "swing_gate", "bollard", "height_restric
 BARRIER_ON_M = 1.0
 CLOSED_ACCESS = ("private", "no")
 GATE_LEAF_M = 3.6           # tools/build_drive_props.py's field gate leaf
+HGATE_LEAF_M = 3.0          # ... and residential gate leaf
+HGATE_H = 1.55              # ... its height
+HPOST_H = 2.05              # ... its gate pillar's height
 BOOM_M = 4.6                # ... and lift gate boom
 HR_WIDTHS = (4, 6, 8, 10)
 EDGE_PAD_M = 0.35           # m outside the carriageway's edge a post / cabinet / moved bollard stands
@@ -493,8 +496,10 @@ def _on_roads(roads, pts):
 def barrier_rows(frame, box, points, roads, elev, routed):
     """Forest rows of the barriers on the roads (points: infra_points of BARRIER_CLASSES; roads: build_tile's roads_out
     rows (fid, spec, pts (k, 3), lon); routed: routed_of) with their point in box (x0, y0, x1, y1): a gate's leaf (two
-    leaves on a road wider than one), a lift gate's cabinet and boom, a height restrictor's frame (the narrowest
-    HR_WIDTHS one spanning the road), bollards. Open / closed as the module says. Cattle grids: cattle_grid_chunks."""
+    leaves on a road wider than one; residential/local roads get stone pillars and wrought-iron leaves instead of
+    the field-gate leaf), a lift gate's cabinet and boom (also the inferred boom gates at gated residential
+    complexes, communitygates.py), a height restrictor's frame (the narrowest HR_WIDTHS one spanning the road),
+    bollards. Open / closed as the module says. Cattle grids: cattle_grid_chunks."""
     import numpy as np
     import dnp
     import areaprops
@@ -521,16 +526,35 @@ def barrier_rows(frame, box, points, roads, elev, routed):
         yaw_left = yaw_u + 90.0
         r01 = round(0.3 * areaprops._h01(fid, "r"), 4)
         if cls in ("gate", "swing_gate"):
-            n = 1 if 2 * half <= GATE_LEAF_M + 0.4 else 2
-            leaf = min(1.25, max(0.8, (2 * half / n) / GATE_LEAF_M))
-            for k in range(n):
-                side = -1.0 if k == 0 else 1.0          # (hinged at the right edge, and the left for a pair)
-                hinge = c + left * side * (half + EDGE_PAD_M)
-                if closed:
-                    yaw = yaw_left + (0.0 if side < 0 else 180.0)       # the leaf across, toward the middle
-                else:
-                    yaw = yaw_u + (180.0 if side < 0 else 180.0)        # swung open along the edge, back from the road
-                rows.append(["dp_gate", hinge, yaw % 360.0, 1.35 * leaf, r01])
+            res = str(getattr(spec, "cls", "")) in ("residential", "living_street", "tertiary", "unclassified")
+            if res:
+                # A residential entrance: stone pillars at the carriageway's edges and metal double leaves, swung
+                # open along the edges (never blocking a driven road) or closed across it where nobody drives.
+                for side in (-1.0, 1.0):
+                    post = c + left * side * (half + EDGE_PAD_M + 0.28)
+                    rows.append(["dp_hpost", post, yaw_u % 360.0, HPOST_H, r01])
+                width = 2.0 * half + 0.5
+                n = 1 if width <= HGATE_LEAF_M + 0.6 else 2
+                scale = min(1.25, max(0.8, (width / n) / HGATE_LEAF_M))
+                for k in range(n):
+                    side = -1.0 if k == 0 else 1.0
+                    hinge = c + left * side * (half + EDGE_PAD_M)
+                    if closed:
+                        yaw = yaw_left + (0.0 if side < 0 else 180.0)
+                    else:
+                        yaw = yaw_u + 180.0
+                    rows.append(["dp_hgate", hinge, yaw % 360.0, HGATE_H * scale, r01])
+            else:
+                n = 1 if 2 * half <= GATE_LEAF_M + 0.4 else 2
+                leaf = min(1.25, max(0.8, (2 * half / n) / GATE_LEAF_M))
+                for k in range(n):
+                    side = -1.0 if k == 0 else 1.0          # (hinged at the right edge, and the left for a pair)
+                    hinge = c + left * side * (half + EDGE_PAD_M)
+                    if closed:
+                        yaw = yaw_left + (0.0 if side < 0 else 180.0)       # the leaf across, toward the middle
+                    else:
+                        yaw = yaw_u + 180.0                                  # swung open along the edge, back from the road
+                    rows.append(["dp_gate", hinge, yaw % 360.0, 1.35 * leaf, r01])
         elif cls == "lift_gate":
             cab = c - left * (half + EDGE_PAD_M)
             if closed:

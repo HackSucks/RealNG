@@ -294,6 +294,36 @@ class TileShapesTest(unittest.TestCase):
         private = drivefeat.barrier_rows(frame, (-100, -100, 100, 100), pts, roads, ground, {"r1": False})
         self.assertIn("dp_liftgate", [r[0] for r in private])
 
+    def test_residential_gates_and_complex_booms(self):
+        roads = self._roads(6.0)
+        # mapped barrier=gate on a residential street: stone pillars and wrought-iron leaves
+        pts = [(40.0, 0.0, "gate", {}, "g1")]
+        ground = lambda la, lo: np.zeros(len(np.atleast_1d(la)))      # noqa: E731
+        import geodesy
+        frame = geodesy.EnuFrame(51.5, 0.0)
+        opened = drivefeat.barrier_rows(frame, (-100, -100, 100, 100), pts, roads, ground, {"r1": True})
+        groups = [r[0] for r in opened]
+        self.assertEqual(groups.count("dp_hpost"), 2, "a stone pillar at each edge")
+        self.assertEqual(groups.count("dp_hgate"), 2, "two gate leaves")
+        self.assertNotIn("dp_liftgate", groups)
+        self.assertNotIn("dp_checkpoint", groups)
+        posts = [r for r in opened if r[0] == "dp_hpost"]
+        self.assertTrue(all(abs(r[2]) > 3.0 for r in posts), "pillars outside the carriageway")
+        # where nobody drives and access is private, the leaves shut across the road and turn from the hinges
+        closed = drivefeat.barrier_rows(frame, (-100, -100, 100, 100),
+                                        [(40.0, 0.0, "gate", {"access": "private"}, "g1")],
+                                        roads, ground, {"r1": False})
+        leaves = [r for r in closed if r[0] == "dp_hgate"]
+        self.assertEqual(len(leaves), 2)
+        self.assertEqual(len({round((r[4] % 180.0), 1) for r in leaves}), 1,
+                         "the two leaves face opposite ways across the road")
+        # communitygates' inferred entrances at residential complexes are lift gates (booms), not leaves
+        boom = drivefeat.barrier_rows(frame, (-100, -100, 100, 100),
+                                      [(40.0, 0.0, "lift_gate", {}, "community-gate-1")], roads, ground,
+                                      {"r1": True})
+        self.assertEqual([r[0] for r in boom], ["dp_liftgate_up"])
+        self.assertNotIn("dp_hgate", [r[0] for r in boom])
+
     def test_turning_circle_only_at_a_dead_end(self):
         import geodesy
         frame = geodesy.EnuFrame(33.3, -111.86)

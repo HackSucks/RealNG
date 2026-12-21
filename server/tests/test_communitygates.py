@@ -76,7 +76,8 @@ class GatedTest(unittest.TestCase):
         self.assertEqual(len(pts), 2)                     # in at x=0 and out at x=100
         xs = sorted(round(p[0]) for p in pts)
         self.assertEqual(xs, [0, 100])
-        self.assertTrue(all(p[2] == "lift_gate" and p[3] == {} for p in pts))
+        self.assertTrue(all(p[2] == "lift_gate" and p[3] == {} for p in pts),
+                        "gated residential complexes get boom gates")
 
     def test_deterministic_and_ids_stable(self):
         md = MD(landuse({"landuse": "residential", "gated": "yes"}))
